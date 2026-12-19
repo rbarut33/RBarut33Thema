@@ -144,14 +144,16 @@
     var f = document.querySelector('.post-footer-meta');
     if (f && !isItem()) { var os = f.querySelector('.rb-star'); if (os) os.remove(); }
     if (f && isItem()) {
-      var titleBox = document.querySelector('main .post-title-container.item-page');
-      if (titleBox) {
-        var h = titleBox.querySelector('.entry-title');
-        if (h && !titleBox.querySelector('.rb-star')) {
-          var st = mkStar();
-          st.className = 'rb-star rb-star-inline';
-          h.parentNode.insertBefore(st, h);
-        }
+      var st = f.querySelector('.rb-star.rb-star-inline');
+      if (!st) { st = mkStar(); st.className = 'rb-star rb-star-inline'; }
+      var mobile = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+      var likeRow = document.querySelector('.rb-yr-top .rb-yr-l');
+      if (mobile && likeRow) {
+        likeRow.appendChild(st);
+        st.style.setProperty('margin-left', 'auto', 'important');
+      } else {
+        f.insertBefore(st, f.firstChild);
+        st.style.removeProperty('margin-left');
       }
     }
   }
