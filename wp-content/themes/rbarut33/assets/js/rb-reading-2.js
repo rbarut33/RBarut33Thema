@@ -397,7 +397,7 @@
     try { new MutationObserver(again).observe(host, { childList: true, subtree: true }); } catch (e) {}
     window.addEventListener('load', function () { align(); grid(); marq(); setTimeout(function () { align(); grid(); marq(); }, 600); setTimeout(function () { align(); grid(); cookieNote(); }, 1800); });
     document.addEventListener('load', function (ev) { if (ev.target && ev.target.tagName === 'IMG') { clearTimeout(tm); tm = setTimeout(function () { align(); grid(); }, 150); } }, true);
-    window.addEventListener('resize', function () { align(); grid(); fitPanel(); marq(); });
+    window.addEventListener('resize', function () { injectStars(); align(); grid(); fitPanel(); marq(); });
     try { if (window.visualViewport) window.visualViewport.addEventListener('resize', fitPanel); } catch (e) {}
     try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { align(); grid(); marq(); }); } catch (e) {}
   }
