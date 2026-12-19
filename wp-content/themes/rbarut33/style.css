@@ -6523,6 +6523,8 @@ img.wp-smiley, img.emoji { display: inline-block !important; width: 1.15em !impo
   .rb-yr-top .rb-yr-l { display:flex !important; align-items:center !important; width:100% !important; min-width:0 !important; gap:8px !important; }
   .rb-yr-top .rb-yr-l > .rb-star.rb-star-inline { flex:0 0 34px !important; margin-left:auto !important; order:99 !important; }
   .post-title-container.item-page > .rb-star.rb-star-inline { display:none !important; }
+  .post-footer-meta.rb-topic-meta { display:flex !important; flex-wrap:wrap !important; align-items:center !important; }
+  .post-footer-meta.rb-topic-meta .share-container { order:99 !important; flex:0 0 100% !important; margin:6px 0 0 !important; }
 }
 @media (min-width: 768px) {
   .post-footer-meta.rb-topic-meta { display:flex !important; align-items:center !important; }
