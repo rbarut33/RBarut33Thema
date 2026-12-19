@@ -6516,3 +6516,16 @@ html:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) body .toc-it
 /* v1.226: WordPress'in kendi yüz ifadeleri (wp-includes/images/smilies) ve yükleniyor gif'i */
 img.wp-smiley, img.emoji { display: inline-block !important; width: 1.15em !important; height: 1.15em !important; margin: 0 .1em !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; vertical-align: -.2em; background: none !important; }
 .rb-wp-spin { display: block; margin: 8px auto; width: 20px; height: 20px; }
+
+
+/* RBarut33 responsive feedback placement */
+@media (max-width: 767px) {
+  .rb-yr-top .rb-yr-l { display:flex !important; align-items:center !important; width:100% !important; min-width:0 !important; gap:8px !important; }
+  .rb-yr-top .rb-yr-l > .rb-star.rb-star-inline { flex:0 0 34px !important; margin-left:auto !important; order:99 !important; }
+  .post-title-container.item-page > .rb-star.rb-star-inline { display:none !important; }
+}
+@media (min-width: 768px) {
+  .post-footer-meta.rb-topic-meta { display:flex !important; align-items:center !important; }
+  .post-footer-meta.rb-topic-meta > .rb-star.rb-star-inline { order:0 !important; margin:0 10px 0 0 !important; flex:0 0 34px !important; }
+  .post-footer-meta.rb-topic-meta .share-container { margin-left:auto !important; }
+}
