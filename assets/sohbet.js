@@ -15,6 +15,10 @@
     if (acik) panelKapat();
   }
   if (maddiDestekAc) maddiDestekAc.addEventListener('click', function () { maddiDestekGoster(true); });
+  if ($('rb-maddi-destek-ac-ic')) $('rb-maddi-destek-ac-ic').addEventListener('click', function () {
+    if ($('rb-destek')) $('rb-destek').hidden = true;
+    maddiDestekGoster(true);
+  });
   if ($('rb-maddi-destek-kapat')) $('rb-maddi-destek-kapat').addEventListener('click', function () { maddiDestekGoster(false); });
 
   function oku(k, v) { try { var x = JSON.parse(localStorage.getItem(k)); return x == null ? v : x; } catch (e) { return v; } }
