@@ -461,60 +461,48 @@ html body.rb-tema #comments a:not(.rb-cip),html body.rb-tema .comment-metadata,h
  .rb-code-copy{min-height:34px;padding:6px 10px}
 }
 
-/* Destek bağlantıları: cam görünümlü, mavi vurgulu ve hafif hareketli. */
+
+/* Maddi destek bağlantıları ve sohbet içi destek paneli. */
 .rb-yan a.rb-destek-menu{
-  position:relative;
-  margin:7px 3px;
-  padding:10px 12px;
-  color:#b9d9ff;
-  border:1px solid rgba(105,169,235,.34);
-  background:linear-gradient(110deg,rgba(43,91,145,.22),rgba(255,255,255,.035));
+  position:relative;margin:7px 3px;padding:10px 12px;color:#f2d59a;
+  border:1px solid rgba(232,183,90,.48);
+  background:linear-gradient(110deg,rgba(128,0,32,.30),rgba(255,255,255,.035));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 5px 16px rgba(0,0,0,.16);
   transition:background .22s ease,border-color .22s ease,transform .22s ease,color .22s ease;
 }
-.rb-yan a.rb-destek-menu svg{color:#8fc5ff}
-.rb-yan a.rb-destek-menu:hover{
-  color:#fff;
-  background:linear-gradient(110deg,rgba(65,133,205,.42),rgba(255,255,255,.09));
-  border-color:rgba(143,197,255,.72);
-  transform:translateX(3px);
+.rb-yan a.rb-destek-menu svg{color:#e8b75a}
+.rb-yan a.rb-destek-menu:hover{color:#fff;background:linear-gradient(110deg,rgba(128,0,32,.58),rgba(255,255,255,.09));border-color:#e8b75a;transform:translateX(3px)}
+.rb-destek-panel-sec{
+  display:flex;align-items:center;gap:10px;width:100%;margin:8px 0;padding:11px 10px;
+  color:#f2d59a;text-align:left;font-weight:700;border:1px solid rgba(232,183,90,.42);
+  background:linear-gradient(110deg,rgba(128,0,32,.30),rgba(255,255,255,.035));
+  cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease;
 }
-.rb-destek-cta{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:7px;
-  min-height:34px;
-  padding:6px 12px;
-  color:#c7e2ff!important;
-  font-size:13px;
-  font-weight:700;
-  white-space:nowrap;
-  border:1px solid rgba(105,169,235,.48);
-  border-radius:999px;
-  background:linear-gradient(115deg,rgba(42,91,145,.34),rgba(255,255,255,.055));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 14px rgba(0,0,0,.18);
-  transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease;
-  animation:rb-destek-parilti 4.8s ease-in-out infinite;
-}
-.rb-destek-cta svg{width:17px;height:17px;color:#8fc5ff}
-.rb-destek-cta:hover{
-  color:#fff!important;
-  background:linear-gradient(115deg,rgba(66,133,205,.58),rgba(255,255,255,.12));
-  border-color:#8fc5ff;
-  transform:translateY(-2px);
-  box-shadow:0 7px 20px rgba(35,104,177,.22);
-}
-.rb-abone-btn svg{width:17px;height:17px;vertical-align:middle;margin-right:5px}
-@keyframes rb-destek-parilti{
-  0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 14px rgba(0,0,0,.18)}
-  50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 5px 18px rgba(62,130,199,.18)}
+.rb-destek-panel-sec svg{width:20px;height:20px;color:#e8b75a;flex:none}
+.rb-destek-panel-sec:hover{background:rgba(128,0,32,.55);border-color:#e8b75a;transform:translateX(2px);color:#fff}
+#rb-maddi-destek-view{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--yuzey)}
+#rb-maddi-destek-view[hidden]{display:none}
+.rb-maddi-destek-baslik{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--cizgi);background:var(--yuzey2)}
+.rb-maddi-destek-baslik strong{display:flex;align-items:center;gap:9px;color:#f2d59a;font-size:15px}
+.rb-maddi-destek-baslik strong svg{width:22px;height:22px;color:#e8b75a}
+.rb-maddi-destek-baslik p{margin:3px 0 0 31px;color:var(--soluk);font-size:12px}
+#rb-maddi-destek-view iframe{display:block;flex:1;width:100%;height:100%;min-height:0;border:0;background:#fff}
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere{min-width:0}
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>.rb-zil-satiri,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-duyuru,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-sabit-mesaj,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-sohbet-ara-sonuc,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-destek,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-bos,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-mesajlar,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-durum,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-yanit,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-emoji,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-yaz{display:none!important}
+@media(max-width:700px){
+ .rb-maddi-destek-baslik{padding:9px 10px}
+ .rb-maddi-destek-baslik strong{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
-  .rb-destek-cta{animation:none;transition:none}
-  .rb-yan a.rb-destek-menu{transition:none}
-}
-@media(max-width:520px){
-  .rb-destek-cta{min-height:32px;padding:5px 9px;font-size:12px}
-  .rb-destek-cta svg{width:15px;height:15px}
+ .rb-yan a.rb-destek-menu,.rb-destek-panel-sec{transition:none}
 }
