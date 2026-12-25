@@ -25,6 +25,7 @@
     <button type="button" class="rb-yuvarlak" id="rb-ara-btn" aria-label="Aramayı aç" aria-expanded="false" aria-controls="rb-arama-input"><?php echo rb_ikon('ara'); ?></button>
     <?php if ($bolum === 'web'): ?>
       <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('rastgele')); ?>" title="Rastgele konu" aria-label="Rastgele konu"><?php echo rb_ikon('zar'); ?></a>
+      <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('youtube')); ?>" title="YouTube bölümü" aria-label="YouTube bölümü"><?php echo rb_ikon('oynat'); ?></a>
     <?php else: ?>
       <a id="rb-canli-rozet" href="<?php echo esc_url(rb_url('canli')); ?>" hidden><span class="rb-zil">🔔</span><i>▶</i> CANLI</a>
       <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('web')); ?>" title="Web sitesi" aria-label="Web sitesi"><?php echo rb_ikon('ev'); ?></a>
