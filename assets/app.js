@@ -66,14 +66,15 @@
     okuma.style.width = (t > 0 ? Math.min(100, h.scrollTop / t * 100) : 0) + '%';
   }, { passive: true });
 
-  var boyut = 17;
-  try { boyut = +localStorage.getItem('rb_boyut') || 17; } catch (e) {}
+  var boyut = 17, siteCfg = window.RB_SITE || {};
+  try { boyut = +siteCfg.boyut || +localStorage.getItem('rb_boyut') || 17; } catch (e) {}
   function uygula() { document.documentElement.style.setProperty('--okuma', boyut + 'px'); }
   uygula();
   document.querySelectorAll('[data-boyut]').forEach(function (d) {
     d.onclick = function () {
       boyut = Math.max(14, Math.min(24, boyut + +d.dataset.boyut)); uygula();
       try { localStorage.setItem('rb_boyut', boyut); } catch (e) {}
+      if (siteCfg.nonce && siteCfg.tercih) fetch(siteCfg.tercih, {method:'POST',credentials:'same-origin',headers:{'X-WP-Nonce':siteCfg.nonce,'Content-Type':'application/json'},body:JSON.stringify({boyut:boyut})}).catch(function(){});
     };
   });
 
