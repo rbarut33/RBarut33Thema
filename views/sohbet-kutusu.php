@@ -40,7 +40,7 @@
     <div id="rb-sohbet-ara-sonuc" class="rb-sohbet-ara-sonuc" hidden></div>
     <div id="rb-destek" hidden>
       <button type="button" class="rb-cip" id="rb-destek-kapat">Kapat</button>
-      <p><a class="rb-abone-btn" href="<?php echo esc_url(rb_destek_url()); ?>"><?php echo rb_ikon('para'); ?> Maddi destek sayfası</a></p>
+      <p><button type="button" class="rb-abone-btn" id="rb-maddi-destek-ac-ic"><?php echo rb_ikon('para'); ?> Maddi destek sayfasını aç</button></p>
       <h3>Topluluk kuralları</h3><p>Kavga, laf atma, hakaret, spam yasak.</p>
       <h3>Sohbet gizliliği</h3><p>Sohbet yalnızca onaylı üyelere açıktır. Mesajlar sunucuda saklanır. Güvenlik ve IP yasağı için son bağlantı IP adresin kaydedilir. Şikayet edilen mesajları yetkililer görür.</p>
       <h3>Web gizliliği</h3><p>İçerikler herkese açık. Yorumun ve kullanıcı adın herkese görünür.</p>
