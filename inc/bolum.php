@@ -10,6 +10,30 @@ function rb_menu_ogeleri() {
     if (rb_bolum() === 'yt') return [['youtube', 'oynat', 'Videolar'], ['canli', 'canli', 'Canlı']];
     return [['web', 'ev', 'Ana sayfa']];
 }
+
+/* Sohbet içindeki maddi destek paneli için sayfanın yalnızca içerik bölümünü sun. */
+add_action('template_redirect', function () {
+    if (!isset($_GET['rb_destek_embed']) || $_GET['rb_destek_embed'] !== '1') return;
+    $sayfa = get_post(1101);
+    if (!$sayfa || $sayfa->post_status !== 'publish') {
+        status_header(404);
+        exit('Destek sayfası bulunamadı.');
+    }
+    nocache_headers();
+    header('Content-Type: text/html; charset='.get_option('blog_charset'));
+    setup_postdata($sayfa);
+    $icerik = apply_filters('the_content', $sayfa->post_content);
+    wp_reset_postdata();
+    echo '<!doctype html><html lang="tr"><head><meta charset="'.esc_attr(get_option('blog_charset')).'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maddi Destek | RBarut33</title><style>
+      *{box-sizing:border-box}body{margin:0;padding:22px;background:#faf3e0;color:#24151a;font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+      main{max-width:900px;margin:0 auto}h1,h2,h3{color:#800020;line-height:1.25}a{color:#174b80;text-decoration:underline;text-underline-offset:3px}
+      img{max-width:100%;height:auto}figure{margin:18px auto;text-align:center}button,.wp-block-button__link{display:inline-block;padding:10px 16px;background:#800020;color:#fff!important;text-decoration:none;border:1px solid #a64a62}
+      table{width:100%;border-collapse:collapse}td,th{padding:8px;border:1px solid #c9b99b}
+      @media(max-width:600px){body{padding:14px;font-size:15px}}
+    </style></head><body><main><h1>Maddi Destek</h1>'. $icerik .'</main></body></html>';
+    exit;
+}, 0);
+
 /* Destek sayfası: Özelleştirici alanı boşsa sitenin Destekle sayfasını kullan. */
 function rb_destek_url() {
     return 'https://rbarut33.lxi.be/?page_id=1101';
