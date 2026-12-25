@@ -56,9 +56,7 @@
   <?php foreach (rb_menu_ogeleri() as $o): ?>
     <a class="<?php echo $aktif === $o[0] ? 'secili' : ''; ?>"<?php echo $aktif === $o[0] ? ' aria-current="page"' : ''; ?> href="<?php echo esc_url(rb_url($o[0])); ?>"><?php echo rb_ikon($o[1]); ?><span><?php echo esc_html($o[2]); ?></span><?php if ($o[0] === 'mesajlar') echo '<em class="rb-sayac" data-rozet="mesajlar" hidden></em>'; ?></a>
   <?php endforeach; ?>
-  <?php if (get_theme_mod('rb_destek_url')): ?>
-    <a href="<?php echo esc_url(get_theme_mod('rb_destek_url')); ?>"><?php echo rb_ikon('kalp'); ?><span>Destek ol</span></a>
-  <?php endif; ?>
+  <a class="rb-destek-menu" href="<?php echo esc_url(rb_destek_url()); ?>" title="RBarut33'e destek ol"><?php echo rb_ikon('kalp'); ?><span>Destek ol</span></a>
   </div>
   <?php if ($bolum === 'web'): ?>
     <div class="rb-grup"><h4>Konular</h4>
