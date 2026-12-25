@@ -14,10 +14,25 @@
     }
   };
   if (perde) perde.onclick = kapat;
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') kapat(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { kapat(); aramaKapat(); } });
 
-  var ara = q('#rb-ara-btn');
-  if (ara) ara.onclick = function () { if (b.classList.toggle('rb-ara-acik')) q('.rb-arama input').focus(); };
+  var ara = q('#rb-ara-btn'), arama = q('.rb-arama'), aramaAlan = q('#rb-arama-input');
+  function aramaKapat() {
+    b.classList.remove('rb-ara-acik');
+    if (ara) ara.setAttribute('aria-expanded', 'false');
+  }
+  if (ara && arama) ara.onclick = function () {
+    var acik = b.classList.toggle('rb-ara-acik');
+    ara.setAttribute('aria-expanded', acik ? 'true' : 'false');
+    if (acik && aramaAlan) window.setTimeout(function () { aramaAlan.focus(); }, 40);
+  };
+  if (arama) arama.addEventListener('submit', function (e) {
+    if (!aramaAlan || !aramaAlan.value.trim()) { e.preventDefault(); if (aramaAlan) aramaAlan.focus(); return; }
+    aramaKapat();
+  });
+  document.addEventListener('click', function (e) {
+    if (b.classList.contains('rb-ara-acik') && arama && !arama.contains(e.target) && ara && !ara.contains(e.target)) aramaKapat();
+  });
 
   var paylas = q('#rb-paylas');
   if (paylas) paylas.onclick = function () {
