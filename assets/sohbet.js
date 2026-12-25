@@ -161,6 +161,7 @@
   function baslik() { $('rb-oda-adi').textContent = ozel ? '🔒 ' + (ozelAd || 'Özel mesaj') : mesajModu ? 'Mesajlar' : '# ' + C.odalar[oda]; }
   function sifirla() {
     son = 0; akis.textContent = ''; altta = true; durum(''); yanitKapat();
+    if (aramaSonuc) { aramaSonuc.hidden = true; aramaSonuc.textContent = ''; }
     baslik(); odalariCiz(); panelKapat(); cek();
   }
   function ozeleGec(k) {
