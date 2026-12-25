@@ -1,0 +1,36 @@
+name: Tema ZIP paketi
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'rbarut33/**'
+      - '.github/workflows/theme-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: theme-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tema sürümünü ve ZIP paketini hazırla
+        id: package
+        run: |
+          version=$(sed -n 's/^Version:[[:space:]]*//p' rbarut33/style.css | head -n 1 | tr -d '\r')
+          test -n "$version"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          zip -qr rbarut33.zip rbarut33
+      - name: Release paketini yayımla
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.package.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" rbarut33.zip --clobber
+            gh release edit "$TAG" --latest
+          else
+            gh release create "$TAG" rbarut33.zip --target "$GITHUB_SHA" --title "RBarut33 $TAG" --notes "WordPress tema kurulum paketi." --latest
+          fi
