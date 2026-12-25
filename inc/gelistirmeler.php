@@ -43,7 +43,7 @@ function rb_profil_foto_yukle($uid) {
     if ($path && function_exists('wp_get_image_editor')) {
         $editor = wp_get_image_editor($path);
         if (!is_wp_error($editor)) {
-            $editor->resize(512, 512, false);
+            $editor->resize(512, 512, true);
             $webp = $editor->save($path.'.webp', 'image/webp');
             if (!is_wp_error($webp) && !empty($webp['path'])) {
                 $up = wp_upload_dir();
