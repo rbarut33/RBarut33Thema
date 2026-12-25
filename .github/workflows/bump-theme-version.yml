@@ -1,0 +1,63 @@
+name: Bump theme version
+
+on:
+  push:
+    branches:
+      - master
+    paths-ignore:
+      - '.github/workflows/bump-theme-version.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  bump-version:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out theme source
+        uses: actions/checkout@v4
+        with:
+          ref: master
+      - name: Increment patch version
+        id: version
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          style_path = Path('style.css')
+          style = style_path.read_text(encoding='utf-8')
+          match = re.search(r'(?m)^Version:\s*(\d+)\.(\d+)(?:\.(\d+))?\s*$', style)
+          if not match:
+              raise SystemExit('Could not parse the Theme Version header in style.css')
+          major, minor, patch = match.groups()
+          new_version = f'{major}.{minor}.{int(patch or 0) + 1}'
+          style = style[:match.start()] + f'Version: {new_version}' + style[match.end():]
+          style_path.write_text(style, encoding='utf-8')
+
+          functions_path = Path('functions.php')
+          functions = functions_path.read_text(encoding='utf-8')
+          updated, count = re.subn(
+              r"define\('RB_VERSION',\s*'[^']+'\);",
+              f"define('RB_VERSION', '{new_version}');",
+              functions,
+              count=1,
+          )
+          if count != 1:
+              raise SystemExit('Could not update RB_VERSION in functions.php')
+          functions_path.write_text(updated, encoding='utf-8')
+          print(f'New theme version: {new_version}')
+          PY
+          git diff --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add style.css functions.php
+          if git diff --cached --quiet; then
+            echo 'No version change required.'
+            exit 0
+          fi
+          VERSION=$(sed -n 's/^Version: *//p' style.css | head -n 1)
+          git commit -m "chore: bump theme version to ${VERSION} [skip ci]"
+          git push
