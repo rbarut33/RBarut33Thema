@@ -174,12 +174,12 @@
   /* İçerik içindeki harici bağlantılar güvenli biçimde yeni sekmede açılır. */
   document.querySelectorAll('.rb-icerik a[href]').forEach(function (a) {
     var href = a.getAttribute('href') || '';
-    if (!/^https?:\\/\\//i.test(href)) return;
+    if (href.indexOf('http://') !== 0 && href.indexOf('https://') !== 0) return;
     try {
       var hedef = new URL(href, window.location.href);
       if (hedef.hostname && hedef.hostname !== window.location.hostname) {
         a.target = '_blank';
-        var rel = (a.getAttribute('rel') || '').split(/\\s+/).filter(Boolean);
+        var rel = (a.getAttribute('rel') || '').split(' ').filter(Boolean);
         ['noopener', 'noreferrer'].forEach(function (x) { if (rel.indexOf(x) < 0) rel.push(x); });
         a.setAttribute('rel', rel.join(' '));
       }
