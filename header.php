@@ -15,15 +15,14 @@
     <button type="button" class="rb-yuvarlak" id="rb-menu-btn" aria-label="Menü" aria-expanded="false"><?php echo rb_ikon('menu'); ?></button>
     <a class="rb-logo" href="<?php echo esc_url(rb_url($bolum === 'yt' ? 'youtube' : 'web')); ?>"><?php echo rb_logo(); ?></a>
   </div>
-  <?php if ($bolum === 'web'): ?>
   <form class="rb-arama" role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>">
-    <input type="search" name="s" placeholder="Yazılarda ara" value="<?php echo esc_attr(get_search_query()); ?>">
-    <button type="submit" aria-label="Ara"><?php echo rb_ikon('ara'); ?></button>
+    <label class="screen-reader-text" for="rb-arama-input">Sitede ara</label>
+    <input id="rb-arama-input" type="search" name="s" placeholder="Yazılarda ara" value="<?php echo esc_attr(get_search_query()); ?>" enterkeyhint="search">
+    <button type="submit" aria-label="Aramayı başlat"><?php echo rb_ikon('ara'); ?></button>
   </form>
-  <?php endif; ?>
   <div class="rb-ust-sag">
+    <button type="button" class="rb-yuvarlak" id="rb-ara-btn" aria-label="Aramayı aç" aria-expanded="false" aria-controls="rb-arama-input"><?php echo rb_ikon('ara'); ?></button>
     <?php if ($bolum === 'web'): ?>
-      <button type="button" class="rb-yuvarlak" id="rb-ara-btn" aria-label="Ara"><?php echo rb_ikon('ara'); ?></button>
       <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('rastgele')); ?>" title="Rastgele konu" aria-label="Rastgele konu"><?php echo rb_ikon('zar'); ?></a>
     <?php else: ?>
       <a id="rb-canli-rozet" href="<?php echo esc_url(rb_url('canli')); ?>" hidden><span class="rb-zil">🔔</span><i>▶</i> CANLI</a>
