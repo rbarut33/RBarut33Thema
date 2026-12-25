@@ -270,6 +270,8 @@
       zaman = setTimeout(cek, 10000);
     });
   }
+  window.addEventListener('offline', function () { durum('Bağlantı kesildi. İnternet gelince sohbet yeniden bağlanacak.'); });
+  window.addEventListener('online', function () { durum('Bağlantı yeniden kuruldu.'); cek(); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) cek(); });
 
   var komutlar = '/yardim · /destek · /temizle · /me (eylem) · @ad ile bahset · Tab: ad tamamla · ↑: son mesajın · Esc: kapat';
