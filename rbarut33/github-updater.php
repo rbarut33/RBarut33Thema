@@ -28,7 +28,7 @@ function rbarut33_github_update($transient) {
             'theme'       => 'rbarut33',
             'new_version' => $cache,
             'url'         => 'https://github.com/rbarut33/RBarut33Thema',
-            'package'     => 'https://github.com/rbarut33/RBarut33Thema/archive/refs/heads/master.zip',
+            'package'     => 'https://github.com/rbarut33/RBarut33Thema/releases/latest/download/rbarut33.zip',
         );
     } else {
         unset($transient->response['rbarut33']);
@@ -42,7 +42,10 @@ function rbarut33_github_source($source, $remote_source, $upgrader, $hook_extra 
         return $source;
     }
     global $wp_filesystem;
-    $theme_source = trailingslashit($source) . 'rbarut33/';
+    $theme_source = trailingslashit($source);
+    if (!$wp_filesystem->is_file($theme_source . 'style.css')) {
+        $theme_source .= 'rbarut33/';
+    }
     if (!$wp_filesystem->is_file($theme_source . 'style.css')) {
         return new WP_Error('rbarut33_missing_theme', 'RBarut33 tema klasörü bulunamadı.');
     }
