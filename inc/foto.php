@@ -18,7 +18,6 @@ function rb_kanal_foto() {
 function rb_foto($id) {
     $f = get_user_meta($id, 'rb_foto', true);
     if ($f) return $f;
-    if (user_can($id, 'manage_options')) return rb_kanal_foto();
     return get_avatar_url($id, ['size' => 96, 'default' => 'mystery']);
 }
 function rb_avatar_img($src, $sinif = '') {
