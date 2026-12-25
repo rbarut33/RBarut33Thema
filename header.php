@@ -32,9 +32,9 @@
     <?php endif; ?>
     <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('chat')); ?>" title="Sohbet" aria-label="Sohbet"><?php echo rb_ikon('sohbet'); ?></a>
     <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('mesajlar')); ?>" title="Mesajlar" aria-label="Mesajlar"><?php echo rb_ikon('posta'); ?><em class="rb-sayac" data-rozet="mesajlar" hidden></em></a>
-    <?php if ($ben): $r = rb_rutbe($ben); ?>
+    <?php if ($ben): $r = rb_rutbe($ben); $profil_foto = ($bolum === 'yt' && current_user_can('manage_options')) ? rb_kanal_foto() : rb_foto($ben); ?>
     <details class="rb-profil">
-      <summary aria-label="Hesabım"><?php echo rb_avatar_img(rb_foto($ben)); ?></summary>
+      <summary aria-label="Hesabım"><?php echo rb_avatar_img($profil_foto); ?></summary>
       <div class="rb-profil-kutu">
         <div class="rb-profil-bas"><?php echo rb_avatar_img(rb_foto($ben)); ?><div><b><?php echo esc_html(wp_get_current_user()->display_name); ?></b><small><?php echo esc_html(RB_RUTBE[$r]); ?></small></div></div>
         <?php $bio = get_user_meta($ben, 'rb_bio', true); if ($bio): ?><p class="rb-profil-bio"><?php echo esc_html($bio); ?></p><?php endif; ?>
