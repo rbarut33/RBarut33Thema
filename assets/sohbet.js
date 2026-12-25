@@ -79,6 +79,18 @@
     g.appendChild(el('time', '', new Date(m.zaman * 1000).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })));
     var y = el('span', 'rb-yazi-metni'); icerik(y, ben ? m.metin.slice(4) : m.metin); g.appendChild(y);
     var i = el('span', 'rb-islem');
+    if (m.kim.id === C.ben && Date.now() / 1000 - m.zaman <= 900) {
+      var duz = dugme('✎', function () {
+        var yeni = prompt('Mesajını düzenle:', m.metin);
+        if (yeni === null || !yeni.trim()) return;
+        api('duzenle', 'POST', { id: m.id, metin: yeni }).then(function () { sifirla(); durum('Mesaj güncellendi.'); }).catch(hata);
+      }, 'rb-sil'); duz.title = 'Mesajı düzenle'; i.appendChild(duz);
+    }
+    if (!ozel && !mesajModu && yetkili('sil')) {
+      var sabitBtn = dugme('📌', function () {
+        api('sabitle', 'POST', { oda: oda, id: m.id }).then(function () { durum('Mesaj sabitlendi.'); cek(); }).catch(hata);
+      }, 'rb-sil'); sabitBtn.title = 'Mesajı sabitle'; i.appendChild(sabitBtn);
+    }
     var d = dugme('↩', function () { yanitla(m); }, 'rb-sil'); d.title = 'Yanıtla'; i.appendChild(d);
     if (m.kim.id !== C.ben) {
       d = dugme('⚑', function () { if (confirm('Bu mesaj yetkililere şikayet edilsin mi?')) api('sikayet', 'POST', { id: m.id }).then(function () { durum('Şikayetin iletildi.'); }).catch(hata); }, 'rb-sil');
@@ -92,6 +104,26 @@
     akis.appendChild(s);
     if (sesli && !m.gizli && !ozel && m.kim.id !== C.ben && window.RB_SES) window.RB_SES.cal('sohbet');
   }
+
+  var aramaForm = $('rb-sohbet-ara'), aramaInput = $('rb-sohbet-ara-input'), aramaSonuc = $('rb-sohbet-ara-sonuc');
+  if (aramaForm) aramaForm.onsubmit = function (e) {
+    e.preventDefault();
+    var q = aramaInput.value.trim();
+    if (q.length < 2) { durum('Arama için en az 2 karakter yaz.'); return; }
+    aramaSonuc.hidden = false; aramaSonuc.textContent = 'Aranıyor…';
+    api('ara?q='+encodeURIComponent(q)+'&oda='+encodeURIComponent(oda)+'&ozel='+ozel).then(function (j) {
+      aramaSonuc.textContent = '';
+      if (!j.sonuclar.length) { aramaSonuc.appendChild(el('small','','Sonuç bulunamadı.')); return; }
+      j.sonuclar.forEach(function (x) {
+        var d = dugme(x.ad+': '+x.metin, function () {
+          var m = akis.querySelector('[data-id="'+x.id+'"]');
+          if (m) { m.scrollIntoView({behavior:'smooth',block:'center'}); m.classList.add('rb-arama-eslesme'); }
+          else durum('Arşivde bulundu: '+x.ad+' · '+new Date(x.zaman*1000).toLocaleString('tr-TR'));
+        }, 'rb-arama-sonuc');
+        aramaSonuc.appendChild(d);
+      });
+    }).catch(function (e) { aramaSonuc.textContent = e.message; });
+  };
 
   function arkadas(id, islem) { api('arkadas', 'POST', { id: id, islem: islem }).then(cek).catch(hata); }
   function menuKapat() { var e = $('rb-kisi'); if (e) e.remove(); }
@@ -224,6 +256,8 @@
     api('akis?oda=' + encodeURIComponent(oda) + '&ozel=' + ozel + '&bos=' + (mesajModu && !ozel ? 1 : 0) + '&son=' + son + '&t=' + Date.now()).then(function (j) {
       if (benim !== sira) return;
       veri = j;
+      var sabit = $('rb-sabit-mesaj');
+      if (sabit) { sabit.hidden = !j.sabit; sabit.textContent = j.sabit ? '📌 '+j.sabit.ad+': '+j.sabit.metin : ''; }
       j.mesajlar.forEach(function (m) { mesaj(m, !ilk); son = Math.max(son, m.id); });
       j.silinen.forEach(function (id) { var s = akis.querySelector('[data-id="' + id + '"]'); if (s) s.remove(); });
       if (ozel && son) { gorulen[ozel] = son; yazK('rb_gorulen_' + C.ben, gorulen); }
