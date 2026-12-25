@@ -5,8 +5,13 @@ if (!defined('ABSPATH')) exit;
 function rb_sunucu_durumu() {
     global $wpdb;
     $up = wp_upload_dir();
+    $updates = get_site_transient('update_themes');
+    $slug = get_template();
+    $yeni = !empty($updates->response[$slug]['new_version']) ? $updates->response[$slug]['new_version'] : '';
     return [
         'Tema sürümü' => RB_VERSION,
+        'GitHub sürümü' => $yeni ?: 'Güncelleme bilgisi henüz yok',
+        'Güncelleme durumu' => $yeni ? 'Yeni sürüm mevcut: '.$yeni : 'Güncelleme kaydı bulunmuyor',
         'WordPress sürümü' => get_bloginfo('version'),
         'PHP sürümü' => PHP_VERSION,
         'Veritabanı' => $wpdb->db_version(),
@@ -38,6 +43,7 @@ function rb_profil_foto_yukle($uid) {
     if ($path && function_exists('wp_get_image_editor')) {
         $editor = wp_get_image_editor($path);
         if (!is_wp_error($editor)) {
+            $editor->resize(512, 512, false);
             $webp = $editor->save($path.'.webp', 'image/webp');
             if (!is_wp_error($webp) && !empty($webp['path'])) {
                 $up = wp_upload_dir();
@@ -57,6 +63,8 @@ add_action('admin_post_rb_tema_yedek', function () {
     $up = wp_upload_dir();
     $dir = trailingslashit($up['basedir']).'rbarut33-tema-yedekleri';
     if (!wp_mkdir_p($dir)) wp_die('Yedek klasörü oluşturulamadı.');
+    if (!file_exists($dir.'/.htaccess')) file_put_contents($dir.'/.htaccess', "Deny from all\n");
+    if (!file_exists($dir.'/index.php')) file_put_contents($dir.'/index.php', "<?php // no direct access\n");
     $file = trailingslashit($dir).'tema-'.RB_VERSION.'-'.gmdate('Ymd-His').'.zip';
     $zip = new ZipArchive();
     if ($zip->open($file, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) wp_die('ZIP yedeği oluşturulamadı.');
