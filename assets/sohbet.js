@@ -7,6 +7,16 @@
   var mesajModu = C.mod === 'ozel';
   var oda = C.oda, ozel = C.kisi || 0, ozelAd = '', son = 0, sira = 0, zaman, veri = {}, yanit = 0, sonYazim = '';
   var tamSayfa = !!$('rb-aktifler');
+  var maddiDestekAc = $('rb-maddi-destek-ac'), maddiDestekView = $('rb-maddi-destek-view');
+  function maddiDestekGoster(acik) {
+    if (!maddiDestekView) return;
+    kutu.classList.toggle('rb-maddi-destek-acik', !!acik);
+    maddiDestekView.hidden = !acik;
+    if (acik) panelKapat();
+  }
+  if (maddiDestekAc) maddiDestekAc.addEventListener('click', function () { maddiDestekGoster(true); });
+  if ($('rb-maddi-destek-kapat')) $('rb-maddi-destek-kapat').addEventListener('click', function () { maddiDestekGoster(false); });
+
   function oku(k, v) { try { var x = JSON.parse(localStorage.getItem(k)); return x == null ? v : x; } catch (e) { return v; } }
   function yazK(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   var gorulen = oku('rb_gorulen_' + C.ben, {});
@@ -312,6 +322,7 @@
     if (e.key === 'Escape') { menuKapat(); panelKapat(); yanitKapat(); $('rb-emoji').hidden = true; $('rb-destek').hidden = true; }
   });
   $('rb-destek-kapat').onclick = function () { $('rb-destek').hidden = true; };
+  
 
   /* Mobil klavye açılınca sohbet görünen alana sığar. */
   var vv = window.visualViewport;
