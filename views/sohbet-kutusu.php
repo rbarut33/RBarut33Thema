@@ -14,6 +14,7 @@
       <b id="rb-oda-adi">Sohbet</b>
       <span>
         <?php if ($tam): ?><button type="button" class="rb-cip rb-mobil" data-ac="kisiler">Üyeler</button><?php endif; ?>
+        <?php if (get_theme_mod('rb_destek_url')): ?><a class="rb-kucuk rb-destek-kisa" href="<?php echo esc_url(get_theme_mod('rb_destek_url')); ?>">♥ Destek ol</a><?php endif; ?>
       </span>
     </div>
     <div class="rb-zil-satiri">
