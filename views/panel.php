@@ -15,6 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $sonuc = rb_hata('Yetkin yok.');
     if ($islem === 'foto') {
         rb_foto_kaydet($ben, $p['foto'] ?? '');
+        $sonuc = true;
         if (!empty($_FILES['rb_foto_dosya']['name'])) {
             $foto = rb_profil_foto_yukle($ben);
             if (is_wp_error($foto)) $sonuc = $foto;
@@ -133,6 +134,8 @@ if ($sekme === 'profil') {
     echo '<label><input type="checkbox" name="bildirim_ozel" value="1"'.checked($tercih['ozel'] ?? true, true, false).'> Özel mesaj bildirimleri</label>';
     echo '<button class="rb-abone-btn">Kaydet</button></form>';
     echo '<p><a class="rb-cip" href="'.esc_url(admin_url('profile.php')).'">E-posta ve parola değiştir</a></p>';
+    $giris = (int) get_user_meta($ben, 'rb_son_giris', true);
+    echo '<p><small>Son oturum açma: '.($giris ? esc_html(rb_zaman($giris)) : 'Henüz kayıt yok').'</small></p>';
     rb_form('oturumlar', 'profil'); echo '<button class="rb-cip" onclick="return confirm(\'Diğer açık oturumlar kapatılsın mı?\')">Diğer oturumları kapat</button></form></div>';
     echo '<div class="rb-kutu"><h3>Etkinliğim</h3><h4>Son yorumlar</h4>';
     $yorumlar = get_comments(['user_id' => $ben, 'number' => 5, 'status' => 'approve']);
@@ -156,6 +159,10 @@ if ($sekme === 'profil') {
 
 if ($sekme === 'sunucu' && current_user_can('manage_options')) {
     $yedek = wp_nonce_url(admin_url('admin-post.php?action=rb_tema_yedek'), 'rb_tema_yedek');
+    if (($_GET['yedek'] ?? '') === 'olustu') {
+        $indir = wp_nonce_url(admin_url('admin-post.php?action=rb_tema_yedek_indir'), 'rb_tema_yedek_indir');
+        echo '<p class="rb-bildiri">Tema yedeği oluşturuldu. <a href="'.esc_url($indir).'">ZIP yedeğini indir</a></p>';
+    }
     echo '<div class="rb-kutu"><h3>Sunucu durumu</h3><div class="rb-tablo"><table>';
     $durumlar = rb_sunucu_durumu();
     foreach ($durumlar as $ad => $deger) echo '<tr><th>'.esc_html($ad).'</th><td>'.esc_html($deger).'</td></tr>';
@@ -166,7 +173,7 @@ if ($sekme === 'sunucu' && current_user_can('manage_options')) {
 if ($sekme === 'uyeler') {
     $ara = isset($_GET['ara']) ? sanitize_text_field(wp_unslash($_GET['ara'])) : '';
     $sayfa = max(1, absint($_GET['s_no'] ?? 1));
-    echo '<form method="get" class="rb-form" action="'.esc_url(home_url('/')).'"><input type="hidden" name="rb_sayfa" value="panel"><input type="hidden" name="sekme" value="uyeler"><input type="search" name="ara" value="'.esc_attr($ara).'" placeholder="Üye ara"><button class="rb-cip">Ara</button></form>';
+    echo '<form method="get" class="rb-form" action="'.esc_url(home_url('/')).'"><input type="hidden" name="rb_sayfa" value="panel"><input type="hidden" name="sekme" value="uyeler"><input type="search" name="ara" value="'.esc_attr($ara).'" placeholder="Üye ara"><button class="rb-search-submit" type="submit">Ara</button></form>';
     $args = ['number' => 20, 'paged' => $sayfa, 'orderby' => 'registered', 'order' => 'DESC', 'count_total' => true];
     if ($ara !== '') $args += ['search' => '*'.$ara.'*', 'search_columns' => ['user_login', 'display_name']];
     $q = new WP_User_Query($args);
