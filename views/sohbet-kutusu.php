@@ -6,6 +6,8 @@
     <h4>Özel mesajlar</h4><div id="rb-ozeller"></div><?php endif; ?>
     <div id="rb-istek-kutu" hidden><h4>Arkadaşlık istekleri</h4><div id="rb-istekler"></div></div>
     <h4>Arkadaşlarım</h4><div id="rb-arkadaslar"></div>
+    <h4>Diğer</h4>
+    <button type="button" class="rb-destek-panel-sec" id="rb-maddi-destek-ac"><?php echo rb_ikon('para'); ?><span>Maddi destek</span></button>
   </aside>
   <?php endif; ?>
   <section class="rb-pencere">
@@ -14,8 +16,15 @@
       <b id="rb-oda-adi">Sohbet</b>
       <span>
         <?php if ($tam): ?><button type="button" class="rb-cip rb-mobil" data-ac="kisiler">Üyeler</button><?php endif; ?>
-        <a class="rb-destek-cta" href="<?php echo esc_url(rb_destek_url()); ?>" title="RBarut33'e destek ol"><?php echo rb_ikon('kalp'); ?><span>Destek ol</span></a>
+ 
       </span>
+    </div>
+    <div id="rb-maddi-destek-view" hidden>
+      <div class="rb-maddi-destek-baslik">
+        <div><strong><?php echo rb_ikon('para'); ?> Maddi destek</strong><p>RBarut33 destek sayfası</p></div>
+        <button type="button" class="rb-kucuk" id="rb-maddi-destek-kapat">Sohbete dön</button>
+      </div>
+      <iframe title="RBarut33 maddi destek sayfası" src="<?php echo esc_url(add_query_arg('rb_destek_embed', '1', home_url('/'))); ?>" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
     <div class="rb-zil-satiri">
       <form id="rb-sohbet-ara" class="rb-sohbet-ara" role="search">
@@ -31,7 +40,7 @@
     <div id="rb-sohbet-ara-sonuc" class="rb-sohbet-ara-sonuc" hidden></div>
     <div id="rb-destek" hidden>
       <button type="button" class="rb-cip" id="rb-destek-kapat">Kapat</button>
-      <p><a class="rb-abone-btn" href="<?php echo esc_url(rb_destek_url()); ?>"><?php echo rb_ikon('kalp'); ?> Destek ol</a></p>
+      <p><a class="rb-abone-btn" href="<?php echo esc_url(rb_destek_url()); ?>"><?php echo rb_ikon('para'); ?> Maddi destek sayfası</a></p>
       <h3>Topluluk kuralları</h3><p>Kavga, laf atma, hakaret, spam yasak.</p>
       <h3>Sohbet gizliliği</h3><p>Sohbet yalnızca onaylı üyelere açıktır. Mesajlar sunucuda saklanır. Güvenlik ve IP yasağı için son bağlantı IP adresin kaydedilir. Şikayet edilen mesajları yetkililer görür.</p>
       <h3>Web gizliliği</h3><p>İçerikler herkese açık. Yorumun ve kullanıcı adın herkese görünür.</p>
