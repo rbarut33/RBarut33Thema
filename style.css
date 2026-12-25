@@ -423,3 +423,40 @@ body.rb-tema .rb-gecis a{color:var(--yazi)!important}
 
 /* Yorumlardaki soluk bağlantılar okunsun (Yanıtla, tarih, düzenle, çıkış) */
 html body.rb-tema #comments a:not(.rb-cip),html body.rb-tema .comment-metadata,html body.rb-tema .comment-metadata a,html body.rb-tema .logged-in-as a,html body.rb-tema .comment-reply-link{color:#e8b86a!important}
+
+/* RBarut33 içerik yazım araçları: alıntı, kod, bağlantı ve indirme. */
+.rb-icerik a,
+.rb-yazi .rb-icerik a{color:#245da8;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .18s ease}
+.rb-icerik a:hover,
+.rb-yazi .rb-icerik a:hover{color:#72b5ff;text-decoration:none}
+.rb-icerik blockquote,
+.rb-yazi .rb-icerik blockquote{margin:22px 0;padding:14px 18px;border:1px solid #612238;border-left:4px solid var(--altin);border-radius:0 10px 10px 0;background:#330b17!important;color:#f7ecec!important}
+.rb-icerik blockquote p:last-child{margin-bottom:0}
+.rb-icerik pre,
+.rb-yazi .rb-icerik pre{display:block;max-width:100%;margin:0;overflow:auto;white-space:pre;tab-size:2;background:#14040a!important;color:#f7ecec!important;border:1px solid #612238;border-radius:0 0 10px 10px;padding:16px;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+.rb-icerik pre code,
+.rb-yazi .rb-icerik pre code{display:block;background:transparent!important;color:#f7ecec!important;font:inherit;white-space:inherit}
+.rb-code-wrap{position:relative;margin:20px 0;border:1px solid #612238;border-radius:11px;background:#14040a;overflow:hidden}
+.rb-code-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding:6px 10px;background:#330b17;border-bottom:1px solid #612238;color:#f7ecec;font-size:12px}
+.rb-code-label{font-weight:700;letter-spacing:.02em;color:#e8b75a}
+.rb-code-copy{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:30px;padding:5px 12px;border:1px solid #b3163a;border-radius:6px;background:#8e0e2b;color:#fff;font:600 12px/1.2 inherit;cursor:pointer}
+.rb-code-copy:hover{background:#b3163a;color:#fff}
+.rb-code-copy:focus-visible{outline:2px solid #e8b75a;outline-offset:2px}
+.rb-icerik .wp-block-file{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0;padding:12px 14px;border:1px solid #4a1422;border-radius:9px;background:#22070f}
+.rb-icerik .wp-block-file__button,
+.rb-icerik a[download],
+.rb-icerik .rb-indir{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:8px 16px;border:1px solid #b3163a;border-radius:7px;background:#8e0e2b;color:#fff;text-decoration:none;font-weight:700}
+.rb-icerik .wp-block-file__button:hover,
+.rb-icerik a[download]:hover,
+.rb-icerik .rb-indir:hover{background:#b3163a;color:#fff;text-decoration:none}
+.rb-icerik .wp-block-button__link{background:#8e0e2b;color:#fff;border:1px solid #b3163a;border-radius:7px;font-weight:700}
+.rb-icerik .wp-block-button__link:hover{background:#b3163a;color:#fff}
+.rb-icerik hr{border:0;border-top:1px solid #612238;margin:26px 0}
+.rb-icerik table{max-width:100%;border-color:#612238}
+.rb-icerik th{background:#330b17;color:#f7ecec}
+.rb-icerik td{background:#22070f;color:#f7ecec}
+@media(max-width:700px){
+ .rb-icerik pre,.rb-yazi .rb-icerik pre{padding:12px;font-size:12px}
+ .rb-code-toolbar{padding:6px 8px}
+ .rb-code-copy{min-height:34px;padding:6px 10px}
+}
