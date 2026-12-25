@@ -55,7 +55,6 @@ add_filter('pre_get_avatar_data', function ($a, $kim) {
     $id = $kim instanceof WP_Comment ? (int) $kim->user_id : 0;
     if ($id) {
         $f = get_user_meta($id, 'rb_foto', true);
-        if (!$f && user_can($id, 'manage_options')) $f = rb_kanal_foto();
         if ($f) $a['url'] = $f;
     }
     return $a;
