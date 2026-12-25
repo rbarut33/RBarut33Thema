@@ -13,6 +13,8 @@
   var SESLER = { sohbet: [[520, 0, .12]], ozel: [[880, 0, .14], [1320, .17, .22]], canli: [[1046, 0, .35], [784, .3, .35], [1046, .6, .35], [1568, .9, .6]] };
   function cal(tur) {
     if (!ses || !oku('rb_ses_' + tur, true)) return;
+    if (tur === 'sohbet' && C.tercih && C.tercih.sohbet === false) return;
+    if (tur === 'ozel' && C.tercih && C.tercih.ozel === false) return;
     SESLER[tur].forEach(function (n) {
       var o = ses.createOscillator(), g = ses.createGain(), t = ses.currentTime + n[1];
       o.type = tur === 'canli' ? 'triangle' : 'sine'; o.frequency.value = n[0];
