@@ -283,6 +283,7 @@ img.rb-avatar{object-fit:cover;background:var(--yuzey2);padding:0}
 .rb-sabit-mesaj{padding:8px 14px;background:var(--yuzey2);border-bottom:1px solid var(--altin);color:var(--altin);font-size:13px}
 .rb-arama-eslesme{outline:2px solid var(--altin)}
 .rb-duzenlendi{font-size:11px;color:var(--soluk);font-style:italic}
+.rb-kisi-bio{margin:0;padding:8px 10px;background:var(--yuzey);border-radius:8px;color:var(--soluk);font-size:13px;overflow-wrap:anywhere}
 .rb-sag h5{margin:10px 8px 4px;font-size:12px;color:var(--altin)}
 .rb-sag .rb-satir{gap:5px;padding:5px 4px}
 .rb-sag .rb-satir .rb-kucuk{padding:1px 5px;flex:none}
