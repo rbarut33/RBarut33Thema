@@ -15,7 +15,7 @@
   function el(t, c, y) { var e = document.createElement(t); if (c) e.className = c; if (y != null) e.textContent = y; return e; }
   function dugme(y, f, c) { var d = el('button', c || 'rb-kucuk', y); d.type = 'button'; d.onclick = f; return d; }
   var durumZ;
-  function durum(y) { var d = $('rb-durum'); clearTimeout(durumZ); d.textContent = y || ''; d.hidden = !y; if (y) durumZ = setTimeout(function () { d.hidden = true; }, 6000); }
+  function durum(y) { var d = $('rb-durum'); clearTimeout(durumZ); d.textContent = y || ''; d.hidden = !y; if (y && navigator.onLine) durumZ = setTimeout(function () { d.hidden = true; }, 6000); }
 
   function api(yol, yontem, govde) {
     var p = yol.split('?'), url = C.api + p[0] + (p[1] ? (C.api.indexOf('?') < 0 ? '?' : '&') + p[1] : '');
@@ -78,6 +78,7 @@
     if (rozet(m.kim)) g.appendChild(el('span', 'rb-etiket r' + m.kim.rutbe, rozet(m.kim)));
     g.appendChild(el('time', '', new Date(m.zaman * 1000).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })));
     var y = el('span', 'rb-yazi-metni'); icerik(y, ben ? m.metin.slice(4) : m.metin); g.appendChild(y);
+    if (m.duzenlendi) g.appendChild(el('small', 'rb-duzenlendi', ' · düzenlendi'));
     var i = el('span', 'rb-islem');
     if (m.kim.id === C.ben && Date.now() / 1000 - m.zaman <= 900) {
       var duz = dugme('✎', function () {
@@ -257,7 +258,13 @@
       if (benim !== sira) return;
       veri = j;
       var sabit = $('rb-sabit-mesaj');
-      if (sabit) { sabit.hidden = !j.sabit; sabit.textContent = j.sabit ? '📌 '+j.sabit.ad+': '+j.sabit.metin : ''; }
+      if (sabit) {
+        sabit.hidden = !j.sabit; sabit.textContent = j.sabit ? '📌 '+j.sabit.ad+': '+j.sabit.metin : '';
+        if (j.sabit && yetkili('sil')) {
+          var kaldir = dugme('Sabitlemeyi kaldır', function () { api('sabitle','POST',{oda:oda,id:0}).then(function(){cek();}).catch(hata); }, 'rb-kucuk');
+          sabit.appendChild(kaldir);
+        }
+      }
       j.mesajlar.forEach(function (m) { mesaj(m, !ilk); son = Math.max(son, m.id); });
       j.silinen.forEach(function (id) { var s = akis.querySelector('[data-id="' + id + '"]'); if (s) s.remove(); });
       if (ozel && son) { gorulen[ozel] = son; yazK('rb_gorulen_' + C.ben, gorulen); }
