@@ -1,6 +1,6 @@
 <?php
 if (!defined('ABSPATH')) exit;
-define('RB_VERSION', '6.0.2');
+define('RB_VERSION', '6.1.0');
 require get_template_directory().'/inc/ayarlar.php';
 require get_template_directory().'/inc/youtube.php';
 require get_template_directory().'/inc/platform.php';
@@ -12,6 +12,7 @@ require get_template_directory().'/inc/sosyal.php';
 require get_template_directory().'/inc/bolum.php';
 require get_template_directory().'/inc/giris.php';
 require get_template_directory().'/inc/update-checker.php';
+require get_template_directory().'/inc/gelistirmeler.php';
 
 add_action('after_setup_theme', function () {
     add_theme_support('title-tag');
@@ -26,7 +27,7 @@ add_action('wp_enqueue_scripts', function () {
     $u = get_template_directory_uri();
     wp_enqueue_style('rb', get_stylesheet_uri(), [], RB_VERSION);
     wp_enqueue_script('rb-app', $u.'/assets/app.js', [], RB_VERSION, true);
-    wp_localize_script('rb-app', 'RB_SITE', ['begen' => esc_url_raw(add_query_arg('rest_route', '/rb/v1/begen/', home_url('/'))), 'nonce' => is_user_logged_in() ? wp_create_nonce('wp_rest') : '', 'giris' => esc_url_raw(wp_login_url())]);
+    wp_localize_script('rb-app', 'RB_SITE', ['begen' => esc_url_raw(add_query_arg('rest_route', '/rb/v1/begen/', home_url('/'))), 'tercih' => esc_url_raw(add_query_arg('rest_route', '/rb/v1/tercih', home_url('/'))), 'nonce' => is_user_logged_in() ? wp_create_nonce('wp_rest') : '', 'boyut' => is_user_logged_in() ? (int) get_user_meta(get_current_user_id(), 'rb_okuma_boyutu', true) : 0, 'giris' => esc_url_raw(wp_login_url())]);
     wp_register_script('rb-sohbet', $u.'/assets/sohbet.js', [], RB_VERSION, true);
     if (is_singular() && comments_open()) wp_enqueue_script('comment-reply');
 });

@@ -13,6 +13,8 @@
   var SESLER = { sohbet: [[520, 0, .12]], ozel: [[880, 0, .14], [1320, .17, .22]], canli: [[1046, 0, .35], [784, .3, .35], [1046, .6, .35], [1568, .9, .6]] };
   function cal(tur) {
     if (!ses || !oku('rb_ses_' + tur, true)) return;
+    if (tur === 'sohbet' && C.tercih && C.tercih.sohbet === false) return;
+    if (tur === 'ozel' && C.tercih && C.tercih.ozel === false) return;
     SESLER[tur].forEach(function (n) {
       var o = ses.createOscillator(), g = ses.createGain(), t = ses.currentTime + n[1];
       o.type = tur === 'canli' ? 'triangle' : 'sine'; o.frequency.value = n[0];
@@ -47,7 +49,7 @@
         });
         bilinen = {}; j.ozeller.forEach(function (o) { bilinen[o.id] = o.son; });
         document.querySelectorAll('[data-rozet=mesajlar]').forEach(function (e) { e.textContent = sayi; e.hidden = !sayi; });
-        if (yeni && oku('rb_ses_ozel', true)) { cal('ozel'); bildiri('✉️ ' + yeni.ad + ' sana mesaj gönderdi', C.mesajUrl + '&kisi=' + yeni.id); }
+        if (yeni && oku('rb_ses_ozel', true) && !(C.tercih && C.tercih.ozel === false)) { cal('ozel'); bildiri('✉️ ' + yeni.ad + ' sana mesaj gönderdi', C.mesajUrl + '&kisi=' + yeni.id); }
       }).catch(function () {})
       .then(function () { setTimeout(cek, document.hidden ? 30000 : 8000); });
   }

@@ -6,6 +6,8 @@
     <h4>Özel mesajlar</h4><div id="rb-ozeller"></div><?php endif; ?>
     <div id="rb-istek-kutu" hidden><h4>Arkadaşlık istekleri</h4><div id="rb-istekler"></div></div>
     <h4>Arkadaşlarım</h4><div id="rb-arkadaslar"></div>
+    <h4>Diğer</h4>
+    <button type="button" class="rb-destek-panel-sec" id="rb-maddi-destek-ac"><?php echo rb_ikon('para'); ?><span>Maddi destek</span></button>
   </aside>
   <?php endif; ?>
   <section class="rb-pencere">
@@ -14,16 +16,31 @@
       <b id="rb-oda-adi">Sohbet</b>
       <span>
         <?php if ($tam): ?><button type="button" class="rb-cip rb-mobil" data-ac="kisiler">Üyeler</button><?php endif; ?>
+ 
       </span>
     </div>
+    <div id="rb-maddi-destek-view" hidden>
+      <div class="rb-maddi-destek-baslik">
+        <div><strong><?php echo rb_ikon('para'); ?> Maddi destek</strong><p>RBarut33 destek sayfası</p></div>
+        <button type="button" class="rb-kucuk" id="rb-maddi-destek-kapat">Sohbete dön</button>
+      </div>
+      <iframe title="RBarut33 maddi destek sayfası" src="<?php echo esc_url(add_query_arg('rb_destek_embed', '1', home_url('/'))); ?>" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
     <div class="rb-zil-satiri">
+      <form id="rb-sohbet-ara" class="rb-sohbet-ara" role="search">
+        <label class="screen-reader-text" for="rb-sohbet-ara-input">Sohbet mesajlarında ara</label>
+        <input id="rb-sohbet-ara-input" type="search" maxlength="80" placeholder="Sohbette ara…" autocomplete="off">
+        <button type="submit" class="rb-kucuk" aria-label="Sohbet mesajlarını ara">Ara</button>
+      </form>
       <button type="button" class="rb-kucuk" id="rb-ses-sohbet">Sohbet</button>
       <button type="button" class="rb-kucuk" id="rb-ses-ozel">Özel</button>
     </div>
     <div id="rb-duyuru" hidden></div>
+    <div id="rb-sabit-mesaj" class="rb-sabit-mesaj" hidden></div>
+    <div id="rb-sohbet-ara-sonuc" class="rb-sohbet-ara-sonuc" hidden></div>
     <div id="rb-destek" hidden>
       <button type="button" class="rb-cip" id="rb-destek-kapat">Kapat</button>
-      <?php if (get_theme_mod('rb_destek_url')): ?><p><a class="rb-abone-btn" href="<?php echo esc_url(get_theme_mod('rb_destek_url')); ?>">Destek ol</a></p><?php endif; ?>
+      <p><button type="button" class="rb-abone-btn" id="rb-maddi-destek-ac-ic"><?php echo rb_ikon('para'); ?> Maddi destek sayfasını aç</button></p>
       <h3>Topluluk kuralları</h3><p>Kavga, laf atma, hakaret, spam yasak.</p>
       <h3>Sohbet gizliliği</h3><p>Sohbet yalnızca onaylı üyelere açıktır. Mesajlar sunucuda saklanır. Güvenlik ve IP yasağı için son bağlantı IP adresin kaydedilir. Şikayet edilen mesajları yetkililer görür.</p>
       <h3>Web gizliliği</h3><p>İçerikler herkese açık. Yorumun ve kullanıcı adın herkese görünür.</p>

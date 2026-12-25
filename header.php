@@ -15,15 +15,14 @@
     <button type="button" class="rb-yuvarlak" id="rb-menu-btn" aria-label="Menü" aria-expanded="false"><?php echo rb_ikon('menu'); ?></button>
     <a class="rb-logo" href="<?php echo esc_url(rb_url($bolum === 'yt' ? 'youtube' : 'web')); ?>"><?php echo rb_logo(); ?></a>
   </div>
-  <?php if ($bolum === 'web'): ?>
   <form class="rb-arama" role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>">
-    <input type="search" name="s" placeholder="Yazılarda ara" value="<?php echo esc_attr(get_search_query()); ?>">
-    <button type="submit" aria-label="Ara"><?php echo rb_ikon('ara'); ?></button>
+    <label class="screen-reader-text" for="rb-arama-input">Sitede ara</label>
+    <input id="rb-arama-input" type="search" name="s" placeholder="Yazılarda ara" value="<?php echo esc_attr(get_search_query()); ?>" enterkeyhint="search">
+    <button type="submit" aria-label="Aramayı başlat"><?php echo rb_ikon('ara'); ?></button>
   </form>
-  <?php endif; ?>
   <div class="rb-ust-sag">
+    <button type="button" class="rb-yuvarlak" id="rb-ara-btn" aria-label="Aramayı aç" aria-expanded="false" aria-controls="rb-arama-input"><?php echo rb_ikon('ara'); ?></button>
     <?php if ($bolum === 'web'): ?>
-      <button type="button" class="rb-yuvarlak" id="rb-ara-btn" aria-label="Ara"><?php echo rb_ikon('ara'); ?></button>
       <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('rastgele')); ?>" title="Rastgele konu" aria-label="Rastgele konu"><?php echo rb_ikon('zar'); ?></a>
     <?php else: ?>
       <a id="rb-canli-rozet" href="<?php echo esc_url(rb_url('canli')); ?>" hidden><span class="rb-zil">🔔</span><i>▶</i> CANLI</a>
@@ -36,6 +35,7 @@
       <summary aria-label="Hesabım"><?php echo rb_avatar_img(rb_foto($ben)); ?></summary>
       <div class="rb-profil-kutu">
         <div class="rb-profil-bas"><?php echo rb_avatar_img(rb_foto($ben)); ?><div><b><?php echo esc_html(wp_get_current_user()->display_name); ?></b><small><?php echo esc_html(RB_RUTBE[$r]); ?></small></div></div>
+        <?php $bio = get_user_meta($ben, 'rb_bio', true); if ($bio): ?><p class="rb-profil-bio"><?php echo esc_html($bio); ?></p><?php endif; ?>
         <a href="<?php echo esc_url(rb_url('panel')); ?>">✏️ Profili düzenle</a>
         <?php if ($r >= 2): ?><a href="<?php echo esc_url(add_query_arg('sekme', 'uyeler', rb_url('panel'))); ?>">🛡 Yönetim paneli</a><?php endif; ?>
         <?php if (current_user_can('manage_options')): ?>
@@ -54,10 +54,10 @@
 <nav class="rb-yan" id="rb-yan">
   <div class="rb-grup">
   <?php foreach (rb_menu_ogeleri() as $o): ?>
-    <a class="<?php echo $aktif === $o[0] ? 'secili' : ''; ?>" href="<?php echo esc_url(rb_url($o[0])); ?>"><?php echo rb_ikon($o[1]); ?><span><?php echo esc_html($o[2]); ?></span><?php if ($o[0] === 'mesajlar') echo '<em class="rb-sayac" data-rozet="mesajlar" hidden></em>'; ?></a>
+    <a class="<?php echo $aktif === $o[0] ? 'secili' : ''; ?>"<?php echo $aktif === $o[0] ? ' aria-current="page"' : ''; ?> href="<?php echo esc_url(rb_url($o[0])); ?>"><?php echo rb_ikon($o[1]); ?><span><?php echo esc_html($o[2]); ?></span><?php if ($o[0] === 'mesajlar') echo '<em class="rb-sayac" data-rozet="mesajlar" hidden></em>'; ?></a>
   <?php endforeach; ?>
-  <?php if (get_theme_mod('rb_destek_url')): ?>
-    <a href="<?php echo esc_url(get_theme_mod('rb_destek_url')); ?>"><?php echo rb_ikon('kalp'); ?><span>Destek ol</span></a>
+  <?php if ($bolum === 'web'): ?>
+  <a class="rb-destek-menu" href="<?php echo esc_url(rb_destek_url()); ?>" title="RBarut33'e destek ol"><?php echo rb_ikon('para'); ?><span>Maddi destek</span></a>
   <?php endif; ?>
   </div>
   <?php if ($bolum === 'web'): ?>

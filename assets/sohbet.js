@@ -7,6 +7,20 @@
   var mesajModu = C.mod === 'ozel';
   var oda = C.oda, ozel = C.kisi || 0, ozelAd = '', son = 0, sira = 0, zaman, veri = {}, yanit = 0, sonYazim = '';
   var tamSayfa = !!$('rb-aktifler');
+  var maddiDestekAc = $('rb-maddi-destek-ac'), maddiDestekView = $('rb-maddi-destek-view');
+  function maddiDestekGoster(acik) {
+    if (!maddiDestekView) return;
+    kutu.classList.toggle('rb-maddi-destek-acik', !!acik);
+    maddiDestekView.hidden = !acik;
+    if (acik) panelKapat();
+  }
+  if (maddiDestekAc) maddiDestekAc.addEventListener('click', function () { maddiDestekGoster(true); });
+  if ($('rb-maddi-destek-ac-ic')) $('rb-maddi-destek-ac-ic').addEventListener('click', function () {
+    if ($('rb-destek')) $('rb-destek').hidden = true;
+    maddiDestekGoster(true);
+  });
+  if ($('rb-maddi-destek-kapat')) $('rb-maddi-destek-kapat').addEventListener('click', function () { maddiDestekGoster(false); });
+
   function oku(k, v) { try { var x = JSON.parse(localStorage.getItem(k)); return x == null ? v : x; } catch (e) { return v; } }
   function yazK(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   var gorulen = oku('rb_gorulen_' + C.ben, {});
@@ -15,7 +29,7 @@
   function el(t, c, y) { var e = document.createElement(t); if (c) e.className = c; if (y != null) e.textContent = y; return e; }
   function dugme(y, f, c) { var d = el('button', c || 'rb-kucuk', y); d.type = 'button'; d.onclick = f; return d; }
   var durumZ;
-  function durum(y) { var d = $('rb-durum'); clearTimeout(durumZ); d.textContent = y || ''; d.hidden = !y; if (y) durumZ = setTimeout(function () { d.hidden = true; }, 6000); }
+  function durum(y) { var d = $('rb-durum'); clearTimeout(durumZ); d.textContent = y || ''; d.hidden = !y; if (y && navigator.onLine) durumZ = setTimeout(function () { d.hidden = true; }, 6000); }
 
   function api(yol, yontem, govde) {
     var p = yol.split('?'), url = C.api + p[0] + (p[1] ? (C.api.indexOf('?') < 0 ? '?' : '&') + p[1] : '');
@@ -78,7 +92,20 @@
     if (rozet(m.kim)) g.appendChild(el('span', 'rb-etiket r' + m.kim.rutbe, rozet(m.kim)));
     g.appendChild(el('time', '', new Date(m.zaman * 1000).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })));
     var y = el('span', 'rb-yazi-metni'); icerik(y, ben ? m.metin.slice(4) : m.metin); g.appendChild(y);
+    if (m.duzenlendi) g.appendChild(el('small', 'rb-duzenlendi', ' · düzenlendi'));
     var i = el('span', 'rb-islem');
+    if (m.kim.id === C.ben && Date.now() / 1000 - m.zaman <= 900) {
+      var duz = dugme('✎', function () {
+        var yeni = prompt('Mesajını düzenle:', m.metin);
+        if (yeni === null || !yeni.trim()) return;
+        api('duzenle', 'POST', { id: m.id, metin: yeni }).then(function () { sifirla(); durum('Mesaj güncellendi.'); }).catch(hata);
+      }, 'rb-sil'); duz.title = 'Mesajı düzenle'; i.appendChild(duz);
+    }
+    if (!ozel && !mesajModu && yetkili('sil')) {
+      var sabitBtn = dugme('📌', function () {
+        api('sabitle', 'POST', { oda: oda, id: m.id }).then(function () { durum('Mesaj sabitlendi.'); cek(); }).catch(hata);
+      }, 'rb-sil'); sabitBtn.title = 'Mesajı sabitle'; i.appendChild(sabitBtn);
+    }
     var d = dugme('↩', function () { yanitla(m); }, 'rb-sil'); d.title = 'Yanıtla'; i.appendChild(d);
     if (m.kim.id !== C.ben) {
       d = dugme('⚑', function () { if (confirm('Bu mesaj yetkililere şikayet edilsin mi?')) api('sikayet', 'POST', { id: m.id }).then(function () { durum('Şikayetin iletildi.'); }).catch(hata); }, 'rb-sil');
@@ -93,6 +120,26 @@
     if (sesli && !m.gizli && !ozel && m.kim.id !== C.ben && window.RB_SES) window.RB_SES.cal('sohbet');
   }
 
+  var aramaForm = $('rb-sohbet-ara'), aramaInput = $('rb-sohbet-ara-input'), aramaSonuc = $('rb-sohbet-ara-sonuc');
+  if (aramaForm) aramaForm.onsubmit = function (e) {
+    e.preventDefault();
+    var q = aramaInput.value.trim();
+    if (q.length < 2) { durum('Arama için en az 2 karakter yaz.'); return; }
+    aramaSonuc.hidden = false; aramaSonuc.textContent = 'Aranıyor…';
+    api('ara?q='+encodeURIComponent(q)+'&oda='+encodeURIComponent(oda)+'&ozel='+ozel).then(function (j) {
+      aramaSonuc.textContent = '';
+      if (!j.sonuclar.length) { aramaSonuc.appendChild(el('small','','Sonuç bulunamadı.')); return; }
+      j.sonuclar.forEach(function (x) {
+        var d = dugme(x.ad+': '+x.metin, function () {
+          var m = akis.querySelector('[data-id="'+x.id+'"]');
+          if (m) { m.scrollIntoView({behavior:'smooth',block:'center'}); m.classList.add('rb-arama-eslesme'); }
+          else durum('Arşivde bulundu: '+x.ad+' · '+new Date(x.zaman*1000).toLocaleString('tr-TR'));
+        }, 'rb-arama-sonuc');
+        aramaSonuc.appendChild(d);
+      });
+    }).catch(function (e) { aramaSonuc.textContent = e.message; });
+  };
+
   function arkadas(id, islem) { api('arkadas', 'POST', { id: id, islem: islem }).then(cek).catch(hata); }
   function menuKapat() { var e = $('rb-kisi'); if (e) e.remove(); }
 
@@ -104,6 +151,7 @@
     var yok = (veri.yoksay || []).indexOf(k.id) >= 0;
     var a = avatar(k); a.classList.add('rb-buyuk'); m.appendChild(a);
     m.appendChild(el('b', '', k.ad));
+    if (k.bio) m.appendChild(el('p', 'rb-kisi-bio', k.bio));
     function sec(y, f) { m.appendChild(dugme(y, function () { menuKapat(); f(); }, 'rb-cip')); }
     sec('@ Bahset', function () { metin.value += '@' + k.ad + ' '; metin.focus(); });
     sec('✉️ Özel mesaj', function () { ozeleGec(k); });
@@ -128,6 +176,7 @@
   function baslik() { $('rb-oda-adi').textContent = ozel ? '🔒 ' + (ozelAd || 'Özel mesaj') : mesajModu ? 'Mesajlar' : '# ' + C.odalar[oda]; }
   function sifirla() {
     son = 0; akis.textContent = ''; altta = true; durum(''); yanitKapat();
+    if (aramaSonuc) { aramaSonuc.hidden = true; aramaSonuc.textContent = ''; }
     baslik(); odalariCiz(); panelKapat(); cek();
   }
   function ozeleGec(k) {
@@ -224,6 +273,14 @@
     api('akis?oda=' + encodeURIComponent(oda) + '&ozel=' + ozel + '&bos=' + (mesajModu && !ozel ? 1 : 0) + '&son=' + son + '&t=' + Date.now()).then(function (j) {
       if (benim !== sira) return;
       veri = j;
+      var sabit = $('rb-sabit-mesaj');
+      if (sabit) {
+        sabit.hidden = !j.sabit; sabit.textContent = j.sabit ? '📌 '+j.sabit.ad+': '+j.sabit.metin : '';
+        if (j.sabit && yetkili('sil')) {
+          var kaldir = dugme('Sabitlemeyi kaldır', function () { api('sabitle','POST',{oda:oda,id:0}).then(function(){cek();}).catch(hata); }, 'rb-kucuk');
+          sabit.appendChild(kaldir);
+        }
+      }
       j.mesajlar.forEach(function (m) { mesaj(m, !ilk); son = Math.max(son, m.id); });
       j.silinen.forEach(function (id) { var s = akis.querySelector('[data-id="' + id + '"]'); if (s) s.remove(); });
       if (ozel && son) { gorulen[ozel] = son; yazK('rb_gorulen_' + C.ben, gorulen); }
@@ -236,6 +293,8 @@
       zaman = setTimeout(cek, 10000);
     });
   }
+  window.addEventListener('offline', function () { durum('Bağlantı kesildi. İnternet gelince sohbet yeniden bağlanacak.'); });
+  window.addEventListener('online', function () { durum('Bağlantı yeniden kuruldu.'); cek(); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) cek(); });
 
   var komutlar = '/yardim · /destek · /temizle · /me (eylem) · @ad ile bahset · Tab: ad tamamla · ↑: son mesajın · Esc: kapat';
@@ -267,6 +326,7 @@
     if (e.key === 'Escape') { menuKapat(); panelKapat(); yanitKapat(); $('rb-emoji').hidden = true; $('rb-destek').hidden = true; }
   });
   $('rb-destek-kapat').onclick = function () { $('rb-destek').hidden = true; };
+  
 
   /* Mobil klavye açılınca sohbet görünen alana sığar. */
   var vv = window.visualViewport;
@@ -285,7 +345,7 @@
 
   [['rb-ses-sohbet', 'sohbet', 'Sohbet'], ['rb-ses-ozel', 'ozel', 'Özel']].forEach(function (x) {
     var d = $(x[0]);
-    function ciz() { var a = oku('rb_ses_' + x[1], true); d.textContent = (a ? '🔔 ' : '🔕 ') + x[2]; d.setAttribute('aria-pressed', a); }
+    function ciz() { var varsayilan = C.tercih && typeof C.tercih[x[1]] === 'boolean' ? C.tercih[x[1]] : true; var a = oku('rb_ses_' + x[1], varsayilan); d.textContent = (a ? '🔔 ' : '🔕 ') + x[2]; d.setAttribute('aria-pressed', a); }
     d.onclick = function () {
       var a = !oku('rb_ses_' + x[1], true); yazK('rb_ses_' + x[1], a); ciz();
       durum(x[2] + ' bildirimi ' + (a ? 'açık.' : 'kapalı.'));

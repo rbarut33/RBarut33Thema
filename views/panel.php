@@ -15,9 +15,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $sonuc = rb_hata('Yetkin yok.');
     if ($islem === 'foto') {
         rb_foto_kaydet($ben, $p['foto'] ?? '');
-        $ad = mb_substr(sanitize_text_field($p['ad'] ?? ''), 0, 40);
         $sonuc = true;
+        if (!empty($_FILES['rb_foto_dosya']['name'])) {
+            $foto = rb_profil_foto_yukle($ben);
+            if (is_wp_error($foto)) $sonuc = $foto;
+        }
+        $bio = mb_substr(sanitize_textarea_field($p['bio'] ?? ''), 0, 240);
+        update_user_meta($ben, 'rb_bio', $bio);
+        update_user_meta($ben, 'rb_bildirim_tercih', ['sohbet' => !empty($p['bildirim_sohbet']), 'ozel' => !empty($p['bildirim_ozel'])]);
+        $ad = mb_substr(sanitize_text_field($p['ad'] ?? ''), 0, 40);
+        if (!is_wp_error($sonuc)) $sonuc = true;
         if ($ad !== '') { $x = wp_update_user(['ID' => $ben, 'display_name' => $ad]); if (is_wp_error($x)) $sonuc = $x; }
+    }
+    elseif ($islem === 'oturumlar') {
+        if (class_exists('WP_Session_Tokens')) {
+            WP_Session_Tokens::get_instance($ben)->destroy_others(wp_get_session_token());
+            $sonuc = true;
+        }
     }
     elseif ($islem === 'yayin' && $yt) {
         $ac = !empty($p['ac']);
@@ -77,6 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 /* ---- Görünüm ---- */
 $sekmeler = ['profil' => 'Profilim'];
+if (current_user_can('manage_options')) $sekmeler['sunucu'] = 'Sunucu ve tema durumu';
 if ($r >= 2 && rb_onayli($ben)) {
     $sekmeler += ['uyeler' => 'Üyeler', 'cezalar' => 'Cezalar ve Af'];
     if (rb_yetki($ben, 'sil')) $sekmeler['sikayet'] = 'Şikayetler';
@@ -86,7 +101,7 @@ $sekme = isset($_GET['sekme']) ? sanitize_key($_GET['sekme']) : 'profil';
 if (!isset($sekmeler[$sekme])) $sekme = 'profil';
 
 function rb_form($islem, $sekme, $id = 0) {
-    echo '<form method="post" class="rb-form">';
+    echo '<form method="post" class="rb-form" enctype="multipart/form-data">';
     wp_nonce_field('rb_panel');
     foreach (['islem' => $islem, 'sekme' => $sekme, 'id' => $id] as $k => $v) echo '<input type="hidden" name="'.esc_attr($k).'" value="'.esc_attr($v).'">';
 }
@@ -109,9 +124,28 @@ echo '</nav>';
 if ($sekme === 'profil') {
     echo '<div class="rb-kutu"><h3>Hesap bilgilerim</h3>'.rb_avatar_img(rb_foto($ben), 'rb-buyuk');
     rb_form('foto', 'profil');
+    echo '<input type="hidden" name="MAX_FILE_SIZE" value="5242880">';
+    echo '<label>Profil fotoğrafı yükle (en fazla 5 MB) <input type="file" name="rb_foto_dosya" accept="image/jpeg,image/png,image/webp"></label>';
     echo '<label>Görünen ad <input name="ad" maxlength="40" value="'.esc_attr(wp_get_current_user()->display_name).'"></label>';
-    echo '<input type="url" name="foto" placeholder="https://… profil fotoğrafı bağlantısı" value="'.esc_attr(get_user_meta($ben, 'rb_foto', true)).'"><button class="rb-abone-btn">Kaydet</button></form>';
-    echo '<p><a class="rb-cip" href="'.esc_url(admin_url('profile.php')).'">E-posta ve parola değiştir</a></p></div>';
+    $tercih = (array) get_user_meta($ben, 'rb_bildirim_tercih', true);
+    echo '<input type="url" name="foto" placeholder="İsteğe bağlı fotoğraf bağlantısı" value="'.esc_attr(get_user_meta($ben, 'rb_foto', true)).'">';
+    echo '<label>Kısa tanıtım <textarea name="bio" maxlength="240" rows="3" placeholder="Kendinden kısaca bahset">'.esc_textarea(get_user_meta($ben, 'rb_bio', true)).'</textarea></label>';
+    echo '<label><input type="checkbox" name="bildirim_sohbet" value="1"'.checked($tercih['sohbet'] ?? true, true, false).'> Genel sohbet bildirimleri</label>';
+    echo '<label><input type="checkbox" name="bildirim_ozel" value="1"'.checked($tercih['ozel'] ?? true, true, false).'> Özel mesaj bildirimleri</label>';
+    echo '<button class="rb-abone-btn">Kaydet</button></form>';
+    echo '<p><a class="rb-cip" href="'.esc_url(admin_url('profile.php')).'">E-posta ve parola değiştir</a></p>';
+    $giris = (int) get_user_meta($ben, 'rb_son_giris', true);
+    echo '<p><small>Son oturum açma: '.($giris ? esc_html(rb_zaman($giris)) : 'Henüz kayıt yok').'</small></p>';
+    rb_form('oturumlar', 'profil'); echo '<button class="rb-cip" onclick="return confirm(\'Diğer açık oturumlar kapatılsın mı?\')">Diğer oturumları kapat</button></form></div>';
+    echo '<div class="rb-kutu"><h3>Etkinliğim</h3><h4>Son yorumlar</h4>';
+    $yorumlar = get_comments(['user_id' => $ben, 'number' => 5, 'status' => 'approve']);
+    if ($yorumlar) foreach ($yorumlar as $c) echo '<p><a href="'.esc_url(get_comment_link($c)).'">'.esc_html(wp_trim_words($c->comment_content, 18)).'</a></p>';
+    else echo '<p class="rb-bos">Henüz onaylı yorum yok.</p>';
+    echo '<h4>Son sohbet mesajlarım</h4>';
+    $son_mesajlar = $wpdb->get_results($wpdb->prepare('SELECT metin,zaman FROM '.rb_t('mesaj').' WHERE user_id=%d ORDER BY id DESC LIMIT 5', $ben));
+    if ($son_mesajlar) foreach ($son_mesajlar as $m) echo '<p>'.esc_html(wp_trim_words($m->metin, 18)).' <small>'.esc_html(rb_zaman($m->zaman)).'</small></p>';
+    else echo '<p class="rb-bos">Henüz sohbet mesajı yok.</p>';
+    echo '</div>';
     if ($yt) {
         $acik = (int) get_option('rb_canli_elle', 0) > time();
         echo '<div class="rb-kutu"><h3>🔔 Canlı yayın bildirimi</h3><p>'.($acik ? '🔴 Bildirim açık (en geç 6 saat sonra kapanır).' : 'Yayın otomatik algılanmazsa buradan haber ver.').'</p>';
@@ -123,10 +157,23 @@ if ($sekme === 'profil') {
     }
 }
 
+if ($sekme === 'sunucu' && current_user_can('manage_options')) {
+    $yedek = wp_nonce_url(admin_url('admin-post.php?action=rb_tema_yedek'), 'rb_tema_yedek');
+    if (($_GET['yedek'] ?? '') === 'olustu') {
+        $indir = wp_nonce_url(admin_url('admin-post.php?action=rb_tema_yedek_indir'), 'rb_tema_yedek_indir');
+        echo '<p class="rb-bildiri">Tema yedeği oluşturuldu. <a href="'.esc_url($indir).'">ZIP yedeğini indir</a></p>';
+    }
+    echo '<div class="rb-kutu"><h3>Sunucu durumu</h3><div class="rb-tablo"><table>';
+    $durumlar = rb_sunucu_durumu();
+    foreach ($durumlar as $ad => $deger) echo '<tr><th>'.esc_html($ad).'</th><td>'.esc_html($deger).'</td></tr>';
+    echo '</table></div></div>';
+    echo '<div class="rb-kutu"><h3>Tema yedeği</h3><p>Güncelleme öncesinde tema dosyalarının ZIP yedeğini oluşturabilirsin.</p><a class="rb-abone-btn" href="'.esc_url($yedek).'">Tema dosyalarını yedekle</a></div>';
+}
+
 if ($sekme === 'uyeler') {
     $ara = isset($_GET['ara']) ? sanitize_text_field(wp_unslash($_GET['ara'])) : '';
     $sayfa = max(1, absint($_GET['s_no'] ?? 1));
-    echo '<form method="get" class="rb-form" action="'.esc_url(home_url('/')).'"><input type="hidden" name="rb_sayfa" value="panel"><input type="hidden" name="sekme" value="uyeler"><input type="search" name="ara" value="'.esc_attr($ara).'" placeholder="Üye ara"><button class="rb-cip">Ara</button></form>';
+    echo '<form method="get" class="rb-form" action="'.esc_url(home_url('/')).'"><input type="hidden" name="rb_sayfa" value="panel"><input type="hidden" name="sekme" value="uyeler"><input type="search" name="ara" value="'.esc_attr($ara).'" placeholder="Üye ara"><button class="rb-search-submit" type="submit">Ara</button></form>';
     $args = ['number' => 20, 'paged' => $sayfa, 'orderby' => 'registered', 'order' => 'DESC', 'count_total' => true];
     if ($ara !== '') $args += ['search' => '*'.$ara.'*', 'search_columns' => ['user_login', 'display_name']];
     $q = new WP_User_Query($args);
@@ -209,6 +256,15 @@ if ($sekme === 'rapor') {
     $t = rb_t('kayit');
     $kosul = '1=1';
     if ($r < 4) $kosul = 'yapan IN ('.implode(',', array_merge([$ben], rb_asistanlar($ben))).')';
+    $islem_ara = sanitize_text_field(wp_unslash($_GET['islem_ara'] ?? ''));
+    $uye_ara = absint($_GET['uye_ara'] ?? 0);
+    $baslangic = sanitize_text_field(wp_unslash($_GET['baslangic'] ?? ''));
+    $bitis = sanitize_text_field(wp_unslash($_GET['bitis'] ?? ''));
+    if ($islem_ara !== '') $kosul .= $wpdb->prepare(' AND islem LIKE %s', '%'.$wpdb->esc_like($islem_ara).'%');
+    if ($uye_ara) $kosul .= $wpdb->prepare(' AND yapan=%d', $uye_ara);
+    if (preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', $baslangic)) $kosul .= $wpdb->prepare(' AND zaman >= %d', strtotime($baslangic.' 00:00:00'));
+    if (preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', $bitis)) $kosul .= $wpdb->prepare(' AND zaman <= %d', strtotime($bitis.' 23:59:59'));
+    echo '<div class="rb-kutu"><h3>İşlem geçmişi filtreleri</h3><form method="get" class="rb-form"><input type="hidden" name="rb_sayfa" value="panel"><input type="hidden" name="sekme" value="rapor"><input name="islem_ara" value="'.esc_attr($islem_ara).'" placeholder="İşlem türü"><input type="number" name="uye_ara" value="'.($uye_ara ?: '').'" placeholder="Üye ID"><label>Başlangıç <input type="date" name="baslangic" value="'.esc_attr($baslangic).'"></label><label>Bitiş <input type="date" name="bitis" value="'.esc_attr($bitis).'"></label><button class="rb-search-submit" type="submit">Filtrele</button></form></div>';
     echo '<div class="rb-kutu"><h3>Son 7 gün</h3><ul>';
     $ozet = $wpdb->get_results($wpdb->prepare("SELECT yapan, COUNT(*) AS n FROM $t WHERE $kosul AND zaman>%d GROUP BY yapan ORDER BY n DESC", time() - WEEK_IN_SECONDS));
     foreach ($ozet as $o) echo '<li>'.esc_html(rb_ad($o->yapan)).' ('.esc_html(RB_RUTBE[max(1, rb_rutbe($o->yapan))]).'): '.(int) $o->n.' işlem</li>';

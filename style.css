@@ -1,6 +1,6 @@
 /*
 Theme Name: RBarut33
-Version: 6.0.2
+Version: 6.1.0
 Description: Koyu bordo, video platformu düzeninde site, YouTube bölümü ve üyelere özel sohbet.
 Text Domain: rbarut33
 Update URI: https://github.com/rbarut33/RBarut33Thema
@@ -22,9 +22,14 @@ svg{width:24px;height:24px;flex:none}
 .rb-logo img{height:34px;width:auto;display:block}
 .rb-yuvarlak{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:none;color:var(--yazi);display:grid;place-items:center}
 .rb-yuvarlak:hover{background:var(--yuzey2)}
-.rb-arama{display:flex;flex:0 1 560px}
-.rb-arama input{flex:1;min-width:0;height:40px;padding:0 16px;background:#0d0206;border:1px solid var(--cizgi);border-radius:20px 0 0 20px}
-.rb-arama button{width:60px;border:1px solid var(--cizgi);border-left:0;border-radius:0 20px 20px 0;background:var(--yuzey2);display:grid;place-items:center}
+.rb-arama{display:flex;flex:0 1 560px;min-width:0}
+.rb-arama input{flex:1;min-width:0;height:40px;padding:0 16px;background:#0d0206;border:1px solid var(--cizgi);border-right:0;border-radius:20px 0 0 20px}
+.rb-arama button{width:54px;min-width:54px;height:40px;border:1px solid var(--cizgi);border-left:0;border-radius:0 20px 20px 0;background:var(--yuzey2);display:grid;place-items:center;color:var(--altin)}
+.rb-arama button:hover,.rb-search-submit:hover{background:var(--bordo);color:#fff}
+.rb-search-submit{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:7px 16px;border:1px solid var(--bordo2);border-radius:999px;background:var(--bordo);color:#fff;font-weight:600;cursor:pointer}
+.rb-profil-bio{margin:8px 12px;padding:8px 10px;background:var(--yuzey2);border-left:2px solid var(--altin);color:var(--soluk);font-size:13px;overflow-wrap:anywhere}
+.rb-form input[type=file]{max-width:100%;padding:8px;border:1px dashed var(--cizgi);border-radius:8px}
+.rb-form textarea{min-width:min(100%,320px);background:#0d0206;border:1px solid var(--cizgi);border-radius:8px;padding:8px;color:var(--yazi)}
 #rb-ara-btn{display:none}
 .rb-abone-btn{display:inline-block;background:var(--bordo);color:#fff;border:1px solid var(--bordo2);border-radius:999px;padding:7px 16px;font-weight:600;white-space:nowrap}
 .rb-abone-btn:hover{background:var(--bordo2);color:#fff}
@@ -246,7 +251,9 @@ img.rb-avatar{object-fit:cover;background:var(--yuzey2);padding:0}
  .rb-ust .rb-abone-btn{padding:5px 10px;font-size:13px}
  #rb-ara-btn{display:grid}
  .rb-arama{display:none}
- .rb-ara-acik .rb-arama{display:flex;position:absolute;left:0;right:0;top:100%;padding:8px;background:var(--zemin)}
+ .rb-ara-acik .rb-arama{display:flex;position:absolute;left:0;right:0;top:100%;z-index:120;padding:8px 10px;background:var(--zemin);border-bottom:1px solid var(--cizgi);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+ .rb-arama input{height:42px;border-radius:10px 0 0 10px}
+ .rb-arama button{height:42px;border-radius:0 10px 10px 0}
  .rb-izgara{grid-template-columns:1fr}
  .rb-kanal{flex-direction:column;text-align:center}
  .rb-alt{display:flex;position:fixed;inset:auto 0 0;z-index:80;background:var(--zemin);border-top:1px solid var(--cizgi);padding:5px 0 calc(5px + env(safe-area-inset-bottom))}
@@ -266,7 +273,17 @@ img.rb-avatar{object-fit:cover;background:var(--yuzey2);padding:0}
 .rb-pencere{position:relative}
 #rb-bos{margin:auto;padding:24px;max-width:360px;text-align:center;color:var(--soluk)}
 #rb-bos:not([hidden])+#rb-mesajlar{flex:0}
-.rb-zil-satiri{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px;border-bottom:1px solid var(--cizgi)}
+.rb-zil-satiri{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--cizgi)}
+.rb-sohbet-ara{display:flex;gap:5px;flex:1 1 220px;min-width:0}
+.rb-sohbet-ara input{min-width:0;flex:1;background:#0d0206;border:1px solid var(--cizgi);border-radius:8px;padding:6px 9px}
+.rb-sohbet-ara button{flex:none}
+.rb-sohbet-ara-sonuc{max-height:180px;overflow:auto;padding:6px 10px;border-bottom:1px solid var(--cizgi);background:var(--yuzey2)}
+.rb-arama-sonuc{display:block;width:100%;padding:7px;text-align:left;background:none;color:var(--yazi);border:0;border-bottom:1px solid var(--cizgi)}
+.rb-arama-sonuc:hover{background:var(--yuzey)}
+.rb-sabit-mesaj{padding:8px 14px;background:var(--yuzey2);border-bottom:1px solid var(--altin);color:var(--altin);font-size:13px}
+.rb-arama-eslesme{outline:2px solid var(--altin)}
+.rb-duzenlendi{font-size:11px;color:var(--soluk);font-style:italic}
+.rb-kisi-bio{margin:0;padding:8px 10px;background:var(--yuzey);border-radius:8px;color:var(--soluk);font-size:13px;overflow-wrap:anywhere}
 .rb-sag h5{margin:10px 8px 4px;font-size:12px;color:var(--altin)}
 .rb-sag .rb-satir{gap:5px;padding:5px 4px}
 .rb-sag .rb-satir .rb-kucuk{padding:1px 5px;flex:none}
@@ -316,8 +333,8 @@ body.rb-tema :is(.rb-yan,.rb-alt) a.secili{color:var(--altin)!important}
 
 /* ==== 6.0 düzen ==== */
 .rb-logo-yazi{font-size:20px;color:var(--altin)}
-.rb-arama{flex:0 1 320px}
-.rb-arama input{height:34px}.rb-arama button{width:44px}
+.rb-arama{flex:0 1 420px}
+.rb-arama input{height:40px}.rb-arama button{width:54px}
 .rb-ust-sag>.rb-yuvarlak{position:relative;width:36px;height:36px}
 .rb-ust-sag .rb-sayac{position:absolute;top:0;right:0;margin:0}
 .rb-profil{position:relative}
@@ -406,3 +423,86 @@ body.rb-tema .rb-gecis a{color:var(--yazi)!important}
 
 /* Yorumlardaki soluk bağlantılar okunsun (Yanıtla, tarih, düzenle, çıkış) */
 html body.rb-tema #comments a:not(.rb-cip),html body.rb-tema .comment-metadata,html body.rb-tema .comment-metadata a,html body.rb-tema .logged-in-as a,html body.rb-tema .comment-reply-link{color:#e8b86a!important}
+
+/* RBarut33 içerik yazım araçları: alıntı, kod, bağlantı ve indirme. */
+.rb-icerik a,
+.rb-yazi .rb-icerik a{color:#245da8;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .18s ease}
+.rb-icerik a:hover,
+.rb-yazi .rb-icerik a:hover{color:#72b5ff;text-decoration:none}
+.rb-icerik blockquote,
+.rb-yazi .rb-icerik blockquote{margin:22px 0;padding:14px 18px;border:1px solid #612238;border-left:4px solid var(--altin);border-radius:0 10px 10px 0;background:#330b17!important;color:#f7ecec!important}
+.rb-icerik blockquote p:last-child{margin-bottom:0}
+.rb-icerik pre,
+.rb-yazi .rb-icerik pre{display:block;max-width:100%;margin:0;overflow:auto;white-space:pre;tab-size:2;background:#14040a!important;color:#f7ecec!important;border:1px solid #612238;border-radius:0 0 10px 10px;padding:16px;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+.rb-icerik pre code,
+.rb-yazi .rb-icerik pre code{display:block;background:transparent!important;color:#f7ecec!important;font:inherit;white-space:inherit}
+.rb-code-wrap{position:relative;margin:20px 0;border:1px solid #612238;border-radius:11px;background:#14040a;overflow:hidden}
+.rb-code-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding:6px 10px;background:#330b17;border-bottom:1px solid #612238;color:#f7ecec;font-size:12px}
+.rb-code-label{font-weight:700;letter-spacing:.02em;color:#e8b75a}
+.rb-code-copy{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:30px;padding:5px 12px;border:1px solid #b3163a;border-radius:6px;background:#8e0e2b;color:#fff;font:600 12px/1.2 inherit;cursor:pointer}
+.rb-code-copy:hover{background:#b3163a;color:#fff}
+.rb-code-copy:focus-visible{outline:2px solid #e8b75a;outline-offset:2px}
+.rb-icerik .wp-block-file{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0;padding:12px 14px;border:1px solid #4a1422;border-radius:9px;background:#22070f}
+.rb-icerik .wp-block-file__button,
+.rb-icerik a[download],
+.rb-icerik .rb-indir{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:8px 16px;border:1px solid #b3163a;border-radius:7px;background:#8e0e2b;color:#fff;text-decoration:none;font-weight:700}
+.rb-icerik .wp-block-file__button:hover,
+.rb-icerik a[download]:hover,
+.rb-icerik .rb-indir:hover{background:#b3163a;color:#fff;text-decoration:none}
+.rb-icerik .wp-block-button__link{background:#8e0e2b;color:#fff;border:1px solid #b3163a;border-radius:7px;font-weight:700}
+.rb-icerik .wp-block-button__link:hover{background:#b3163a;color:#fff}
+.rb-icerik hr{border:0;border-top:1px solid #612238;margin:26px 0}
+.rb-icerik table{max-width:100%;border-color:#612238}
+.rb-icerik th{background:#330b17;color:#f7ecec}
+.rb-icerik td{background:#22070f;color:#f7ecec}
+@media(max-width:700px){
+ .rb-icerik pre,.rb-yazi .rb-icerik pre{padding:12px;font-size:12px}
+ .rb-code-toolbar{padding:6px 8px}
+ .rb-code-copy{min-height:34px;padding:6px 10px}
+}
+
+
+/* Maddi destek bağlantıları ve sohbet içi destek paneli. */
+.rb-yan a.rb-destek-menu{
+  position:relative;margin:7px 3px;padding:10px 12px;color:#f2d59a;
+  border:1px solid rgba(232,183,90,.48);
+  background:linear-gradient(110deg,rgba(128,0,32,.30),rgba(255,255,255,.035));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 5px 16px rgba(0,0,0,.16);
+  transition:background .22s ease,border-color .22s ease,transform .22s ease,color .22s ease;
+}
+.rb-yan a.rb-destek-menu svg{color:#e8b75a}
+.rb-yan a.rb-destek-menu:hover{color:#fff;background:linear-gradient(110deg,rgba(128,0,32,.58),rgba(255,255,255,.09));border-color:#e8b75a;transform:translateX(3px)}
+.rb-destek-panel-sec{
+  display:flex;align-items:center;gap:10px;width:100%;margin:8px 0;padding:11px 10px;
+  color:#f2d59a;text-align:left;font-weight:700;border:1px solid rgba(232,183,90,.42);
+  background:linear-gradient(110deg,rgba(128,0,32,.30),rgba(255,255,255,.035));
+  cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.rb-destek-panel-sec svg{width:20px;height:20px;color:#e8b75a;flex:none}
+.rb-destek-panel-sec:hover{background:rgba(128,0,32,.55);border-color:#e8b75a;transform:translateX(2px);color:#fff}
+#rb-maddi-destek-view{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--yuzey)}
+#rb-maddi-destek-view[hidden]{display:none}
+.rb-maddi-destek-baslik{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--cizgi);background:var(--yuzey2)}
+.rb-maddi-destek-baslik strong{display:flex;align-items:center;gap:9px;color:#f2d59a;font-size:15px}
+.rb-maddi-destek-baslik strong svg{width:22px;height:22px;color:#e8b75a}
+.rb-maddi-destek-baslik p{margin:3px 0 0 31px;color:var(--soluk);font-size:12px}
+#rb-maddi-destek-view iframe{display:block;flex:1;width:100%;height:100%;min-height:0;border:0;background:#fff}
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere{min-width:0}
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>.rb-zil-satiri,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-duyuru,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-sabit-mesaj,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-sohbet-ara-sonuc,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-destek,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-bos,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-mesajlar,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-durum,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-yanit,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-emoji,
+.rb-sohbet.rb-maddi-destek-acik .rb-pencere>#rb-yaz{display:none!important}
+@media(max-width:700px){
+ .rb-maddi-destek-baslik{padding:9px 10px}
+ .rb-maddi-destek-baslik strong{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .rb-yan a.rb-destek-menu,.rb-destek-panel-sec{transition:none}
+}

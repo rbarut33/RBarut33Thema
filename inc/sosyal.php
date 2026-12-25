@@ -68,6 +68,7 @@ add_action('wp_enqueue_scripts', function () {
         'api' => esc_url_raw(add_query_arg('rest_route', '/rb/v1/durum', home_url('/'))),
         'nonce' => $ben ? wp_create_nonce('wp_rest') : '',
         'ben' => $ben,
+        'tercih' => (array) get_user_meta($ben, 'rb_bildirim_tercih', true),
         'canliUrl' => esc_url_raw(rb_url('canli')),
         'mesajUrl' => esc_url_raw(rb_url('mesajlar')),
     ]);
