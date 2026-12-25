@@ -2,7 +2,7 @@
 if (!defined('ABSPATH')) exit;
 
 add_action('init', function () {
-    if (get_option('rb_db_v') === '2') return;
+    if (get_option('rb_db_v') === '3') return;
     global $wpdb;
     require_once ABSPATH.'wp-admin/includes/upgrade.php';
     $c = $wpdb->get_charset_collate();
@@ -14,6 +14,7 @@ add_action('init', function () {
   yanit bigint(20) unsigned NOT NULL DEFAULT 0,
   metin text NOT NULL,
   zaman int(10) unsigned NOT NULL,
+  duzenlendi int(10) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY  (id),
   KEY oda (oda,id),
   KEY hedef (hedef,user_id,id)
@@ -43,7 +44,7 @@ add_action('init', function () {
   PRIMARY KEY  (id),
   KEY yapan (yapan)
 ) $c;");
-    update_option('rb_db_v', '2');
+    update_option('rb_db_v', '3');
 });
 
 function rb_odalar() {
@@ -102,7 +103,7 @@ function rb_kisiler($ids) { return array_values(array_filter(array_map('rb_kisi'
 
 add_action('rest_api_init', function () {
     $uye = function () { return is_user_logged_in() && rb_onayli(get_current_user_id()); };
-    $yol = ['akis' => ['GET', 'rb_api_akis'], 'mesaj' => ['POST', 'rb_api_yaz'], 'arkadas' => ['POST', 'rb_api_arkadas'], 'yonet' => ['POST', 'rb_api_yonet'], 'sikayet' => ['POST', 'rb_api_sikayet'], 'yoksay' => ['POST', 'rb_api_yoksay']];
+    $yol = ['akis' => ['GET', 'rb_api_akis'], 'mesaj' => ['POST', 'rb_api_yaz'], 'ara' => ['GET', 'rb_api_ara'], 'duzenle' => ['POST', 'rb_api_duzenle'], 'sabitle' => ['POST', 'rb_api_sabitle'], 'arkadas' => ['POST', 'rb_api_arkadas'], 'yonet' => ['POST', 'rb_api_yonet'], 'sikayet' => ['POST', 'rb_api_sikayet'], 'yoksay' => ['POST', 'rb_api_yoksay']];
     foreach ($yol as $ad => $v) register_rest_route('rb/v1', '/'.$ad, ['methods' => $v[0], 'callback' => $v[1], 'permission_callback' => $uye]);
     register_rest_route('rb/v1', '/sil/(?P<id>\d+)', ['methods' => 'POST', 'callback' => 'rb_api_sil', 'permission_callback' => $uye]);
 });
@@ -135,6 +136,7 @@ function rb_api_akis(WP_REST_Request $q) {
             $y = $wpdb->get_row($wpdb->prepare("SELECT user_id, metin FROM $t WHERE id=%d AND $kosul", $m->yanit));
             if ($y && ($yk = rb_kisi($y->user_id))) $x['yanit'] = ['ad' => $yk['ad'], 'metin' => mb_substr($y->metin, 0, 90)];
         }
+        $x['duzenlendi'] = !empty($m->duzenlendi);
         $mesajlar[] = $x;
     }
     $aktif = get_users(['meta_key' => 'rb_son', 'meta_value' => time() - 30, 'meta_compare' => '>', 'meta_type' => 'NUMERIC', 'fields' => 'ID', 'number' => 100]);
@@ -162,7 +164,72 @@ function rb_api_akis(WP_REST_Request $q) {
         'oda' => rb_oda_ayar($oda),
         'susturma' => $ceza ? ['bitis' => (int) $ceza->bitis, 'sebep' => $ceza->sebep] : null,
         'uyari' => $uyari ? ['id' => (int) $uyari->id, 'sebep' => $uyari->sebep] : null,
+        'sabit' => rb_sabit_mesaj($ozel ? 0 : $oda),
     ];
+}
+
+function rb_sabit_mesaj($oda) {
+    if (!$oda) return null;
+    global $wpdb;
+    $id = absint(get_option('rb_sabit_'.$oda, 0));
+    if (!$id) return null;
+    $m = $wpdb->get_row($wpdb->prepare('SELECT id,user_id,metin,zaman FROM '.rb_t('mesaj').' WHERE id=%d AND hedef=0 AND oda=%s', $id, $oda));
+    if (!$m) return null;
+    $u = get_userdata($m->user_id);
+    return ['id' => (int) $m->id, 'ad' => $u ? $u->display_name : 'Üye', 'metin' => mb_substr($m->metin, 0, 180)];
+}
+
+function rb_api_ara(WP_REST_Request $q) {
+    global $wpdb;
+    $ben = get_current_user_id();
+    $aranan = trim(sanitize_text_field((string) $q['q']));
+    if (mb_strlen($aranan) < 2) return rb_hata('Arama için en az 2 karakter yaz.', 400);
+    $oda = sanitize_title((string) $q['oda']);
+    $ozel = absint($q['ozel']);
+    $like = '%'.$wpdb->esc_like($aranan).'%';
+    if ($ozel) {
+        if ($ozel === $ben || !rb_onayli($ozel)) return rb_hata('Özel sohbet bulunamadı.', 404);
+        $where = $wpdb->prepare('((user_id=%d AND hedef=%d) OR (user_id=%d AND hedef=%d))', $ben, $ozel, $ozel, $ben);
+    } else {
+        if (!isset(rb_odalar()[$oda])) return rb_hata('Oda bulunamadı.', 404);
+        $where = $wpdb->prepare('hedef=0 AND oda=%s', $oda);
+    }
+    $rows = $wpdb->get_results($wpdb->prepare('SELECT id,user_id,metin,zaman FROM '.rb_t('mesaj').' WHERE '.$where.' AND metin LIKE %s ORDER BY id DESC LIMIT 30', $like));
+    $out = [];
+    foreach ($rows as $m) {
+        $u = get_userdata($m->user_id);
+        $out[] = ['id' => (int) $m->id, 'ad' => $u ? $u->display_name : 'Üye', 'metin' => mb_substr($m->metin, 0, 180), 'zaman' => (int) $m->zaman];
+    }
+    return ['sonuclar' => $out];
+}
+
+function rb_api_duzenle(WP_REST_Request $q) {
+    global $wpdb;
+    $ben = get_current_user_id();
+    $id = absint($q['id']);
+    $metin = rb_temizle_metin($q['metin']);
+    if (!$id || $metin === '') return rb_hata('Mesaj ve metin gerekli.', 400);
+    $t = rb_t('mesaj');
+    $m = $wpdb->get_row($wpdb->prepare("SELECT * FROM $t WHERE id=%d", $id));
+    if (!$m || (int) $m->user_id !== $ben) return rb_hata('Yalnızca kendi mesajını düzenleyebilirsin.', 403);
+    if (time() - (int) $m->zaman > 900) return rb_hata('Mesaj düzenleme süresi 15 dakika ile sınırlı.', 403);
+    $wpdb->update($t, ['metin' => $metin, 'duzenlendi' => time()], ['id' => $id]);
+    return ['ok' => true, 'metin' => $metin, 'duzenlendi' => true];
+}
+
+function rb_api_sabitle(WP_REST_Request $q) {
+    $ben = get_current_user_id();
+    if (!rb_yetki($ben, 'sil')) return rb_hata('Bu işlem için yetkin yok.', 403);
+    $oda = sanitize_title((string) $q['oda']);
+    $id = absint($q['id']);
+    if (!isset(rb_odalar()[$oda])) return rb_hata('Oda bulunamadı.', 400);
+    if ($id) {
+        global $wpdb;
+        $m = $wpdb->get_row($wpdb->prepare('SELECT id FROM '.rb_t('mesaj').' WHERE id=%d AND hedef=0 AND oda=%s', $id, $oda));
+        if (!$m) return rb_hata('Sabitlenecek mesaj bulunamadı.', 404);
+    }
+    update_option('rb_sabit_'.$oda, $id, false);
+    return ['ok' => true, 'sabit' => $id];
 }
 
 function rb_temizle_metin($m) {
