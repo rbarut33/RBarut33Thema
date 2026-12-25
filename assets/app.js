@@ -130,4 +130,60 @@
       };
     });
   }
+
+  /* Yazı içindeki kod bloklarına tek dokunuşla kopyalama aracı ekle. */
+  function kodKopyala(metin) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(metin);
+    return new Promise(function (resolve, reject) {
+      var alan = document.createElement('textarea');
+      alan.value = metin; alan.setAttribute('readonly', '');
+      alan.style.position = 'fixed'; alan.style.opacity = '0'; alan.style.pointerEvents = 'none';
+      document.body.appendChild(alan); alan.select(); alan.setSelectionRange(0, alan.value.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      alan.remove();
+      if (ok) resolve(); else reject(new Error('Kopyalama desteklenmiyor.'));
+    });
+  }
+  document.querySelectorAll('.rb-icerik pre').forEach(function (pre) {
+    if (pre.closest('.rb-code-wrap')) return;
+    var kod = pre.querySelector('code') || pre;
+    var sarmal = document.createElement('div'); sarmal.className = 'rb-code-wrap';
+    var cubuk = document.createElement('div'); cubuk.className = 'rb-code-toolbar';
+    var sinif = (kod.className + ' ' + pre.className).match(/language-([a-z0-9_-]+)/i);
+    var etiket = document.createElement('span'); etiket.className = 'rb-code-label';
+    etiket.textContent = sinif ? sinif[1].toUpperCase() : 'KOD';
+    var kopya = document.createElement('button'); kopya.type = 'button'; kopya.className = 'rb-code-copy';
+    kopya.textContent = '⧉ Tümünü kopyala';
+    kopya.setAttribute('aria-label', 'Kod bloğunun tamamını kopyala');
+    kopya.addEventListener('click', function () {
+      kodKopyala(kod.textContent).then(function () {
+        kopya.textContent = '✓ Kopyalandı'; kopya.setAttribute('aria-label', 'Kod kopyalandı');
+        window.setTimeout(function () { kopya.textContent = '⧉ Tümünü kopyala'; kopya.setAttribute('aria-label', 'Kod bloğunun tamamını kopyala'); }, 1800);
+      }).catch(function () {
+        var secim = document.createRange(); secim.selectNodeContents(kod);
+        var sec = window.getSelection(); sec.removeAllRanges(); sec.addRange(secim);
+        kopya.textContent = 'Kodu seçtim · Ctrl+C'; 
+      });
+    });
+    cubuk.appendChild(etiket); cubuk.appendChild(kopya);
+    pre.parentNode.insertBefore(sarmal, pre);
+    sarmal.appendChild(cubuk); sarmal.appendChild(pre);
+  });
+
+  /* İçerik içindeki harici bağlantılar güvenli biçimde yeni sekmede açılır. */
+  document.querySelectorAll('.rb-icerik a[href]').forEach(function (a) {
+    var href = a.getAttribute('href') || '';
+    if (!/^https?:\\/\\//i.test(href)) return;
+    try {
+      var hedef = new URL(href, window.location.href);
+      if (hedef.hostname && hedef.hostname !== window.location.hostname) {
+        a.target = '_blank';
+        var rel = (a.getAttribute('rel') || '').split(/\\s+/).filter(Boolean);
+        ['noopener', 'noreferrer'].forEach(function (x) { if (rel.indexOf(x) < 0) rel.push(x); });
+        a.setAttribute('rel', rel.join(' '));
+      }
+    } catch (e) {}
+  });
+
 })();
