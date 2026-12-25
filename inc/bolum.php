@@ -12,8 +12,7 @@ function rb_menu_ogeleri() {
 }
 /* Destek sayfası: Özelleştirici alanı boşsa sitenin Destekle sayfasını kullan. */
 function rb_destek_url() {
-    $url = trim((string) get_theme_mod('rb_destek_url'));
-    return $url !== '' ? $url : 'https://rbarut33.lxi.be/?page_id=1101';
+    return 'https://rbarut33.lxi.be/?page_id=1101';
 }
 
 /* Logo açılmazsa yazı olarak görünür. */
