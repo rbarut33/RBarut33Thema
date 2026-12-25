@@ -25,7 +25,11 @@ svg{width:24px;height:24px;flex:none}
 .rb-arama{display:flex;flex:0 1 560px;min-width:0}
 .rb-arama input{flex:1;min-width:0;height:40px;padding:0 16px;background:#0d0206;border:1px solid var(--cizgi);border-right:0;border-radius:20px 0 0 20px}
 .rb-arama button{width:54px;min-width:54px;height:40px;border:1px solid var(--cizgi);border-left:0;border-radius:0 20px 20px 0;background:var(--yuzey2);display:grid;place-items:center;color:var(--altin)}
-.rb-arama button:hover{background:var(--bordo);color:#fff}
+.rb-arama button:hover,.rb-search-submit:hover{background:var(--bordo);color:#fff}
+.rb-search-submit{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:7px 16px;border:1px solid var(--bordo2);border-radius:999px;background:var(--bordo);color:#fff;font-weight:600;cursor:pointer}
+.rb-profil-bio{margin:8px 12px;padding:8px 10px;background:var(--yuzey2);border-left:2px solid var(--altin);color:var(--soluk);font-size:13px;overflow-wrap:anywhere}
+.rb-form input[type=file]{max-width:100%;padding:8px;border:1px dashed var(--cizgi);border-radius:8px}
+.rb-form textarea{min-width:min(100%,320px);background:#0d0206;border:1px solid var(--cizgi);border-radius:8px;padding:8px;color:var(--yazi)}
 #rb-ara-btn{display:none}
 .rb-abone-btn{display:inline-block;background:var(--bordo);color:#fff;border:1px solid var(--bordo2);border-radius:999px;padding:7px 16px;font-weight:600;white-space:nowrap}
 .rb-abone-btn:hover{background:var(--bordo2);color:#fff}
