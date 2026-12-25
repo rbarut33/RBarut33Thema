@@ -17,10 +17,17 @@
       </span>
     </div>
     <div class="rb-zil-satiri">
+      <form id="rb-sohbet-ara" class="rb-sohbet-ara" role="search">
+        <label class="screen-reader-text" for="rb-sohbet-ara-input">Sohbet mesajlarında ara</label>
+        <input id="rb-sohbet-ara-input" type="search" maxlength="80" placeholder="Sohbette ara…" autocomplete="off">
+        <button type="submit" class="rb-kucuk" aria-label="Sohbet mesajlarını ara">Ara</button>
+      </form>
       <button type="button" class="rb-kucuk" id="rb-ses-sohbet">Sohbet</button>
       <button type="button" class="rb-kucuk" id="rb-ses-ozel">Özel</button>
     </div>
     <div id="rb-duyuru" hidden></div>
+    <div id="rb-sabit-mesaj" class="rb-sabit-mesaj" hidden></div>
+    <div id="rb-sohbet-ara-sonuc" class="rb-sohbet-ara-sonuc" hidden></div>
     <div id="rb-destek" hidden>
       <button type="button" class="rb-cip" id="rb-destek-kapat">Kapat</button>
       <?php if (get_theme_mod('rb_destek_url')): ?><p><a class="rb-abone-btn" href="<?php echo esc_url(get_theme_mod('rb_destek_url')); ?>">Destek ol</a></p><?php endif; ?>
