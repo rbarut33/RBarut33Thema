@@ -3,6 +3,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+require_once get_template_directory() . '/github-updater.php';
+
 function rbarut33_setup() {
     add_theme_support('title-tag');
     add_theme_support('post-thumbnails');
