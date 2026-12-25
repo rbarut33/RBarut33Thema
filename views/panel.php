@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         update_user_meta($ben, 'rb_bio', $bio);
         update_user_meta($ben, 'rb_bildirim_tercih', ['sohbet' => !empty($p['bildirim_sohbet']), 'ozel' => !empty($p['bildirim_ozel'])]);
         $ad = mb_substr(sanitize_text_field($p['ad'] ?? ''), 0, 40);
-        $sonuc = true;
+        if (!is_wp_error($sonuc)) $sonuc = true;
         if ($ad !== '') { $x = wp_update_user(['ID' => $ben, 'display_name' => $ad]); if (is_wp_error($x)) $sonuc = $x; }
     }
     elseif ($islem === 'oturumlar') {
@@ -100,7 +100,7 @@ $sekme = isset($_GET['sekme']) ? sanitize_key($_GET['sekme']) : 'profil';
 if (!isset($sekmeler[$sekme])) $sekme = 'profil';
 
 function rb_form($islem, $sekme, $id = 0) {
-    echo '<form method="post" class="rb-form">';
+    echo '<form method="post" class="rb-form" enctype="multipart/form-data">';
     wp_nonce_field('rb_panel');
     foreach (['islem' => $islem, 'sekme' => $sekme, 'id' => $id] as $k => $v) echo '<input type="hidden" name="'.esc_attr($k).'" value="'.esc_attr($v).'">';
 }
@@ -249,6 +249,15 @@ if ($sekme === 'rapor') {
     $t = rb_t('kayit');
     $kosul = '1=1';
     if ($r < 4) $kosul = 'yapan IN ('.implode(',', array_merge([$ben], rb_asistanlar($ben))).')';
+    $islem_ara = sanitize_text_field(wp_unslash($_GET['islem_ara'] ?? ''));
+    $uye_ara = absint($_GET['uye_ara'] ?? 0);
+    $baslangic = sanitize_text_field(wp_unslash($_GET['baslangic'] ?? ''));
+    $bitis = sanitize_text_field(wp_unslash($_GET['bitis'] ?? ''));
+    if ($islem_ara !== '') $kosul .= $wpdb->prepare(' AND islem LIKE %s', '%'.$wpdb->esc_like($islem_ara).'%');
+    if ($uye_ara) $kosul .= $wpdb->prepare(' AND yapan=%d', $uye_ara);
+    if (preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', $baslangic)) $kosul .= $wpdb->prepare(' AND zaman >= %d', strtotime($baslangic.' 00:00:00'));
+    if (preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', $bitis)) $kosul .= $wpdb->prepare(' AND zaman <= %d', strtotime($bitis.' 23:59:59'));
+    echo '<div class="rb-kutu"><h3>İşlem geçmişi filtreleri</h3><form method="get" class="rb-form"><input type="hidden" name="rb_sayfa" value="panel"><input type="hidden" name="sekme" value="rapor"><input name="islem_ara" value="'.esc_attr($islem_ara).'" placeholder="İşlem türü"><input type="number" name="uye_ara" value="'.($uye_ara ?: '').'" placeholder="Üye ID"><label>Başlangıç <input type="date" name="baslangic" value="'.esc_attr($baslangic).'"></label><label>Bitiş <input type="date" name="bitis" value="'.esc_attr($bitis).'"></label><button class="rb-search-submit" type="submit">Filtrele</button></form></div>';
     echo '<div class="rb-kutu"><h3>Son 7 gün</h3><ul>';
     $ozet = $wpdb->get_results($wpdb->prepare("SELECT yapan, COUNT(*) AS n FROM $t WHERE $kosul AND zaman>%d GROUP BY yapan ORDER BY n DESC", time() - WEEK_IN_SECONDS));
     foreach ($ozet as $o) echo '<li>'.esc_html(rb_ad($o->yapan)).' ('.esc_html(RB_RUTBE[max(1, rb_rutbe($o->yapan))]).'): '.(int) $o->n.' işlem</li>';
