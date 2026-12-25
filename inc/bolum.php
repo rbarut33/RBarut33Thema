@@ -10,6 +10,12 @@ function rb_menu_ogeleri() {
     if (rb_bolum() === 'yt') return [['youtube', 'oynat', 'Videolar'], ['canli', 'canli', 'Canlı']];
     return [['web', 'ev', 'Ana sayfa']];
 }
+/* Destek sayfası: Özelleştirici alanı boşsa sitenin Destekle sayfasını kullan. */
+function rb_destek_url() {
+    $url = trim((string) get_theme_mod('rb_destek_url'));
+    return $url !== '' ? $url : 'https://rbarut33.lxi.be/?page_id=1101';
+}
+
 /* Logo açılmazsa yazı olarak görünür. */
 function rb_logo() {
     return '<img src="'.esc_url(get_template_directory_uri().'/assets/logo.png?v='.RB_VERSION).'" alt="RBarut33" data-logo>';
