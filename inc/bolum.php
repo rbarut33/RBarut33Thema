@@ -14,7 +14,7 @@ function rb_menu_ogeleri() {
 /* Sohbet içindeki maddi destek paneli için sayfanın yalnızca içerik bölümünü sun. */
 add_action('template_redirect', function () {
     if (!isset($_GET['rb_destek_embed']) || $_GET['rb_destek_embed'] !== '1') return;
-    $sayfa = get_post(1101);
+    $sayfa = get_page_by_path('destekle', OBJECT, 'page');
     if (!$sayfa || $sayfa->post_status !== 'publish') {
         status_header(404);
         exit('Destek sayfası bulunamadı.');
@@ -36,7 +36,8 @@ add_action('template_redirect', function () {
 
 /* Destek sayfası: Özelleştirici alanı boşsa sitenin Destekle sayfasını kullan. */
 function rb_destek_url() {
-    return 'https://rbarut33.lxi.be/?page_id=1101';
+    $sayfa = get_page_by_path('destekle', OBJECT, 'page');
+    return $sayfa ? get_permalink($sayfa) : home_url('/');
 }
 
 /* Logo açılmazsa yazı olarak görünür. */
