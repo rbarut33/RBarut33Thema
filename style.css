@@ -269,7 +269,15 @@ img.rb-avatar{object-fit:cover;background:var(--yuzey2);padding:0}
 .rb-pencere{position:relative}
 #rb-bos{margin:auto;padding:24px;max-width:360px;text-align:center;color:var(--soluk)}
 #rb-bos:not([hidden])+#rb-mesajlar{flex:0}
-.rb-zil-satiri{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px;border-bottom:1px solid var(--cizgi)}
+.rb-zil-satiri{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--cizgi)}
+.rb-sohbet-ara{display:flex;gap:5px;flex:1 1 220px;min-width:0}
+.rb-sohbet-ara input{min-width:0;flex:1;background:#0d0206;border:1px solid var(--cizgi);border-radius:8px;padding:6px 9px}
+.rb-sohbet-ara button{flex:none}
+.rb-sohbet-ara-sonuc{max-height:180px;overflow:auto;padding:6px 10px;border-bottom:1px solid var(--cizgi);background:var(--yuzey2)}
+.rb-arama-sonuc{display:block;width:100%;padding:7px;text-align:left;background:none;color:var(--yazi);border:0;border-bottom:1px solid var(--cizgi)}
+.rb-arama-sonuc:hover{background:var(--yuzey)}
+.rb-sabit-mesaj{padding:8px 14px;background:var(--yuzey2);border-bottom:1px solid var(--altin);color:var(--altin);font-size:13px}
+.rb-arama-eslesme{outline:2px solid var(--altin)}
 .rb-sag h5{margin:10px 8px 4px;font-size:12px;color:var(--altin)}
 .rb-sag .rb-satir{gap:5px;padding:5px 4px}
 .rb-sag .rb-satir .rb-kucuk{padding:1px 5px;flex:none}
