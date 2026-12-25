@@ -35,6 +35,7 @@
       <summary aria-label="Hesabım"><?php echo rb_avatar_img(rb_foto($ben)); ?></summary>
       <div class="rb-profil-kutu">
         <div class="rb-profil-bas"><?php echo rb_avatar_img(rb_foto($ben)); ?><div><b><?php echo esc_html(wp_get_current_user()->display_name); ?></b><small><?php echo esc_html(RB_RUTBE[$r]); ?></small></div></div>
+        <?php $bio = get_user_meta($ben, 'rb_bio', true); if ($bio): ?><p class="rb-profil-bio"><?php echo esc_html($bio); ?></p><?php endif; ?>
         <a href="<?php echo esc_url(rb_url('panel')); ?>">✏️ Profili düzenle</a>
         <?php if ($r >= 2): ?><a href="<?php echo esc_url(add_query_arg('sekme', 'uyeler', rb_url('panel'))); ?>">🛡 Yönetim paneli</a><?php endif; ?>
         <?php if (current_user_can('manage_options')): ?>
@@ -53,7 +54,7 @@
 <nav class="rb-yan" id="rb-yan">
   <div class="rb-grup">
   <?php foreach (rb_menu_ogeleri() as $o): ?>
-    <a class="<?php echo $aktif === $o[0] ? 'secili' : ''; ?>" href="<?php echo esc_url(rb_url($o[0])); ?>"><?php echo rb_ikon($o[1]); ?><span><?php echo esc_html($o[2]); ?></span><?php if ($o[0] === 'mesajlar') echo '<em class="rb-sayac" data-rozet="mesajlar" hidden></em>'; ?></a>
+    <a class="<?php echo $aktif === $o[0] ? 'secili' : ''; ?>"<?php echo $aktif === $o[0] ? ' aria-current="page"' : ''; ?> href="<?php echo esc_url(rb_url($o[0])); ?>"><?php echo rb_ikon($o[1]); ?><span><?php echo esc_html($o[2]); ?></span><?php if ($o[0] === 'mesajlar') echo '<em class="rb-sayac" data-rozet="mesajlar" hidden></em>'; ?></a>
   <?php endforeach; ?>
   <?php if (get_theme_mod('rb_destek_url')): ?>
     <a href="<?php echo esc_url(get_theme_mod('rb_destek_url')); ?>"><?php echo rb_ikon('kalp'); ?><span>Destek ol</span></a>
