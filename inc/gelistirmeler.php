@@ -68,7 +68,28 @@ add_action('admin_post_rb_tema_yedek', function () {
         $zip->addFile($f->getPathname(), $local);
     }
     $zip->close();
+    set_transient('rb_tema_yedek_'.get_current_user_id(), $file, HOUR_IN_SECONDS);
     wp_safe_redirect(add_query_arg(['sekme' => 'sunucu', 'yedek' => 'olustu'], rb_url('panel')));
+    exit;
+});
+
+/* Son oturum açma zamanını kaydet. */
+add_action('wp_login', function ($login, $user) {
+    if ($user instanceof WP_User) update_user_meta($user->ID, 'rb_son_giris', time());
+}, 10, 2);
+
+add_action('admin_post_rb_tema_yedek_indir', function () {
+    if (!current_user_can('manage_options')) wp_die('Bu işlem için yetkin yok.');
+    check_admin_referer('rb_tema_yedek_indir');
+    $file = get_transient('rb_tema_yedek_'.get_current_user_id());
+    $base = realpath(trailingslashit(wp_upload_dir()['basedir']).'rbarut33-tema-yedekleri');
+    $real = $file ? realpath($file) : false;
+    if (!$base || !$real || strpos($real, $base.DIRECTORY_SEPARATOR) !== 0 || !is_file($real)) wp_die('İndirilecek yedek bulunamadı veya süresi doldu.');
+    nocache_headers();
+    header('Content-Type: application/zip');
+    header('Content-Disposition: attachment; filename="'.basename($real).'"');
+    header('Content-Length: '.filesize($real));
+    readfile($real);
     exit;
 });
 
