@@ -12,7 +12,7 @@ function rbarut33_github_update($transient) {
     }
     $cache = get_site_transient('rbarut33_github_version');
     if (false === $cache) {
-        $response = wp_remote_get('https://raw.githubusercontent.com/rbarut33/RBarut33Thema/master/rbarut33/style.css', array('timeout' => 10));
+        $response = wp_remote_get('https://raw.githubusercontent.com/rbarut33/RBarut33Thema/master/style.css', array('timeout' => 10));
         if (is_wp_error($response) || 200 !== wp_remote_retrieve_response_code($response)) {
             return $transient;
         }

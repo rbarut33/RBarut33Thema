@@ -3,7 +3,7 @@ on:
   push:
     branches: [master]
     paths:
-      - 'rbarut33/**'
+      - '**'
       - '.github/workflows/theme-release.yml'
   workflow_dispatch:
 permissions:
@@ -19,10 +19,13 @@ jobs:
       - name: Tema sürümünü ve ZIP paketini hazırla
         id: package
         run: |
-          version=$(sed -n 's/^Version:[[:space:]]*//p' rbarut33/style.css | head -n 1 | tr -d '\r')
+          version=$(sed -n 's/^Version:[[:space:]]*//p' style.css | head -n 1 | tr -d '\r')
           test -n "$version"
           echo "tag=v$version" >> "$GITHUB_OUTPUT"
-          zip -qr rbarut33.zip rbarut33
+          mkdir -p /tmp/theme-package/rbarut33
+          rsync -a --exclude='.git' --exclude='.github' ./ /tmp/theme-package/rbarut33/
+          cd /tmp/theme-package
+          zip -qr "$GITHUB_WORKSPACE/rbarut33.zip" rbarut33
       - name: Release paketini yayımla
         env:
           GH_TOKEN: ${{ github.token }}
