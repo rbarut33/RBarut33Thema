@@ -93,6 +93,7 @@ function rb_kisi($id) {
     return $c[$id] = [
         'id' => (int) $id,
         'ad' => $u->display_name,
+        'bio' => mb_substr((string) get_user_meta($id, 'rb_bio', true), 0, 240),
         'foto' => rb_foto($id),
         'rutbe' => rb_rutbe($id),
         'rol' => $yt && $yt !== 'abone' ? RB_YT_ROL[$yt] : '',
@@ -361,6 +362,7 @@ function rb_sohbet_kutusu($tam = true, $mod = 'oda') {
         'mod' => $mod,
         'mesajUrl' => esc_url_raw(rb_url('mesajlar')),
         'kisi' => $mod === 'ozel' ? absint($_GET['kisi'] ?? 0) : 0,
+        'tercih' => (array) get_user_meta($ben, 'rb_bildirim_tercih', true),
     ]);
     include get_template_directory().'/views/sohbet-kutusu.php';
 }
