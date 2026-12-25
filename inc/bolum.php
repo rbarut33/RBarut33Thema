@@ -24,7 +24,7 @@ add_action('template_redirect', function () {
     setup_postdata($sayfa);
     $icerik = apply_filters('the_content', $sayfa->post_content);
     wp_reset_postdata();
-    echo '<!doctype html><html lang="tr"><head><meta charset="'.esc_attr(get_option('blog_charset')).'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maddi Destek | RBarut33</title><style>
+    echo '<!doctype html><html lang="tr"><head><meta charset="'.esc_attr(get_option('blog_charset')).'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Maddi Destek | RBarut33</title><style>
       *{box-sizing:border-box}body{margin:0;padding:22px;background:#faf3e0;color:#24151a;font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
       main{max-width:900px;margin:0 auto}h1,h2,h3{color:#800020;line-height:1.25}a{color:#174b80;text-decoration:underline;text-underline-offset:3px}
       img{max-width:100%;height:auto}figure{margin:18px auto;text-align:center}button,.wp-block-button__link{display:inline-block;padding:10px 16px;background:#800020;color:#fff!important;text-decoration:none;border:1px solid #a64a62}
