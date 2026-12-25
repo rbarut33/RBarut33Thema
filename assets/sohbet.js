@@ -137,6 +137,7 @@
     var yok = (veri.yoksay || []).indexOf(k.id) >= 0;
     var a = avatar(k); a.classList.add('rb-buyuk'); m.appendChild(a);
     m.appendChild(el('b', '', k.ad));
+    if (k.bio) m.appendChild(el('p', 'rb-kisi-bio', k.bio));
     function sec(y, f) { m.appendChild(dugme(y, function () { menuKapat(); f(); }, 'rb-cip')); }
     sec('@ Bahset', function () { metin.value += '@' + k.ad + ' '; metin.focus(); });
     sec('✉️ Özel mesaj', function () { ozeleGec(k); });
@@ -329,7 +330,7 @@
 
   [['rb-ses-sohbet', 'sohbet', 'Sohbet'], ['rb-ses-ozel', 'ozel', 'Özel']].forEach(function (x) {
     var d = $(x[0]);
-    function ciz() { var a = oku('rb_ses_' + x[1], true); d.textContent = (a ? '🔔 ' : '🔕 ') + x[2]; d.setAttribute('aria-pressed', a); }
+    function ciz() { var varsayilan = C.tercih && typeof C.tercih[x[1]] === 'boolean' ? C.tercih[x[1]] : true; var a = oku('rb_ses_' + x[1], varsayilan); d.textContent = (a ? '🔔 ' : '🔕 ') + x[2]; d.setAttribute('aria-pressed', a); }
     d.onclick = function () {
       var a = !oku('rb_ses_' + x[1], true); yazK('rb_ses_' + x[1], a); ciz();
       durum(x[2] + ' bildirimi ' + (a ? 'açık.' : 'kapalı.'));
