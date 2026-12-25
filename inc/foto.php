@@ -15,10 +15,54 @@ function rb_kanal_foto() {
     }
     return $f ?: get_template_directory_uri().'/assets/profil.png';
 }
+
+/* WordPress avatarları: abone ayrı, abone dışındaki bütün rol ve rütbeler ortak. */
+function rb_avatar_varsayilan($id) {
+    $u = get_userdata($id);
+    if (!$u) return '';
+    $ozel = get_user_meta($id, 'rb_foto', true);
+    if ($ozel) return $ozel;
+
+    $roller = (array) $u->roles;
+    $r = get_user_meta($id, 'rb_rutbe', true);
+    $ust_rutbe = user_can($id, 'manage_options') || in_array($r, ['asistan', 'mod'], true);
+    $yalniz_abone = in_array('subscriber', $roller, true)
+        && count(array_diff($roller, ['subscriber'])) === 0
+        && !$ust_rutbe;
+
+    $dosya = $yalniz_abone ? 'avatar.png' : 'avatar-yazar.png';
+    return get_template_directory_uri().'/assets/'.$dosya;
+}
+
+/* WordPress'in profil, yorum ve diğer avatar çağrılarında aynı varsayılanı uygula. */
+add_filter('pre_get_avatar_data', function ($args, $id_or_email) {
+    $id = 0;
+    if ($id_or_email instanceof WP_User) {
+        $id = (int) $id_or_email->ID;
+    } elseif ($id_or_email instanceof WP_Comment) {
+        $id = (int) $id_or_email->user_id;
+    } elseif (is_numeric($id_or_email)) {
+        $id = (int) $id_or_email;
+    } elseif (is_string($id_or_email) && is_email($id_or_email)) {
+        $u = get_user_by('email', $id_or_email);
+        if ($u) $id = (int) $u->ID;
+    } elseif (is_object($id_or_email) && !empty($id_or_email->user_id)) {
+        $id = (int) $id_or_email->user_id;
+    }
+
+    if (!$id) return $args;
+
+    $url = rb_avatar_varsayilan($id);
+    if ($url) {
+        $args['url'] = $url;
+        $args['found_avatar'] = true;
+    }
+    return $args;
+}, 20, 2);
+
 function rb_foto($id) {
-    $f = get_user_meta($id, 'rb_foto', true);
-    if ($f) return $f;
-    return get_avatar_url($id, ['size' => 96, 'default' => 'mystery']);
+    $f = rb_avatar_varsayilan((int) $id);
+    return $f ?: get_avatar_url($id, ['size' => 96, 'default' => 'mystery']);
 }
 function rb_avatar_img($src, $sinif = '') {
     return '<img class="rb-avatar '.esc_attr($sinif).'" src="'.esc_url($src).'" alt="" data-yedek="'.esc_url(get_template_directory_uri().'/assets/profil.png').'" referrerpolicy="no-referrer">';
