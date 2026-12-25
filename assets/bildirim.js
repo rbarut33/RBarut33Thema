@@ -49,7 +49,7 @@
         });
         bilinen = {}; j.ozeller.forEach(function (o) { bilinen[o.id] = o.son; });
         document.querySelectorAll('[data-rozet=mesajlar]').forEach(function (e) { e.textContent = sayi; e.hidden = !sayi; });
-        if (yeni && oku('rb_ses_ozel', true)) { cal('ozel'); bildiri('✉️ ' + yeni.ad + ' sana mesaj gönderdi', C.mesajUrl + '&kisi=' + yeni.id); }
+        if (yeni && oku('rb_ses_ozel', true) && !(C.tercih && C.tercih.ozel === false)) { cal('ozel'); bildiri('✉️ ' + yeni.ad + ' sana mesaj gönderdi', C.mesajUrl + '&kisi=' + yeni.id); }
       }).catch(function () {})
       .then(function () { setTimeout(cek, document.hidden ? 30000 : 8000); });
   }
