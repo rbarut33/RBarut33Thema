@@ -2,7 +2,7 @@
 
 Tema kaynak kodu deponun kök dizinindedir. WordPress güncellemeleri, temaya gömülü Yahnis Elsts Plugin Update Checker v6 aracılığıyla `master` dalından denetlenir.
 
-**Git deposundan web sitesi:** [https://rbarut33.lxi.be/](https://rbarut33.lxi.be/?utm_source=GitDeposu-RBarut33Thema)
+[https://rbarut33.lxi.be/](https://rbarut33.lxi.be/?utm_source=GitDeposu-RBarut33Thema)
 
 Her `master` push’undan sonra GitHub Actions `style.css` ve `functions.php` içindeki yama sürümünü otomatik artırır. WordPress güncellemeyi normal tema güncelleme ekranında gösterir; denetim varsayılan olarak yaklaşık 12 saatte bir yapılır.
 
