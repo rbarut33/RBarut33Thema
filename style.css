@@ -1637,3 +1637,5 @@ html body.rb-tema .rb-logo img,html body.rb-tema .rb-logo svg{width:38px!importa
 html body.rb-tema .rb-ust-sol{display:flex;align-items:center;gap:8px}
 html body.rb-tema .rb-yan,#rb-menu-btn,#rb-perde{display:none!important}
 @media(max-width:700px){html body.rb-tema .rb-yatay-ogeler,html body.rb-tema .rb-yatay-kategoriler{padding:6px 9px;gap:5px}html body.rb-tema .rb-yatay-ogeler a,html body.rb-tema .rb-yatay-kategoriler a{padding:6px 9px;font-size:13px}}
+
+html body.rb-tema .rb-ana{margin-left:0!important;padding-top:14px!important;width:100%;box-sizing:border-box}
