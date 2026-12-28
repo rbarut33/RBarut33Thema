@@ -1617,3 +1617,23 @@ html body.rb-tema .rb-oklar>.rb-orta-logo{
   background:transparent!important;
   box-shadow:none!important;
 }
+
+
+/* 6.24.60: yatay gezinme, kategori etiket paneli ve başlık hizası. */
+html body.rb-tema .rb-yatay-menu{display:block;width:100%;max-width:100%;box-sizing:border-box;overflow:hidden;border-bottom:1px solid rgba(142,14,43,.16);background:rgba(251,244,216,.92)}
+html body.rb-tema .rb-yatay-ogeler,html body.rb-tema .rb-yatay-kategoriler{display:flex;align-items:center;gap:7px;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:7px 12px;white-space:nowrap}
+html body.rb-tema .rb-yatay-ogeler a,html body.rb-tema .rb-yatay-kategoriler a{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:7px 11px;border:1px solid rgba(142,14,43,.16);border-radius:9px;color:#51202b;text-decoration:none}
+html body.rb-tema .rb-yatay-ogeler svg{width:17px;height:17px}
+html body.rb-tema .rb-yatay-ogeler a.secili,html body.rb-tema .rb-yatay-kategoriler a.secili{background:rgba(142,14,43,.12);border-color:rgba(142,14,43,.35);color:#8e0e2b}
+html body.rb-tema .rb-yatay-ogeler a:hover,html body.rb-tema .rb-yatay-kategoriler a:hover{background:#14532d;color:#fff}
+html body.rb-tema .rb-kategori-panel{position:absolute;z-index:1000;top:calc(var(--rb-ust-yukseklik,60px) + 8px);right:12px;width:min(520px,calc(100vw - 24px));max-height:min(65vh,520px);overflow:auto;padding:14px;border:1px solid rgba(142,14,43,.3);background:#fff9e8;box-shadow:0 10px 30px rgba(50,25,15,.18)}
+html body.rb-tema .rb-kategori-panel[hidden]{display:none!important}
+html body.rb-tema .rb-kategori-panel-ust{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;color:#8e0e2b}
+html body.rb-tema .rb-kategori-panel-ust button{border:0;background:transparent;color:#8e0e2b;font-size:20px}
+html body.rb-tema .rb-etiket-listesi{display:flex;flex-wrap:wrap;gap:7px}
+html body.rb-tema .rb-etiket-listesi a{padding:6px 10px;border:1px solid rgba(142,14,43,.22);border-radius:8px;background:rgba(142,14,43,.06);color:#51202b}
+html body.rb-tema .rb-profil>summary img,html body.rb-tema .rb-profil>summary .avatar{width:38px!important;height:38px!important;max-width:38px!important;max-height:38px!important;object-fit:cover;border-radius:50%}
+html body.rb-tema .rb-logo img,html body.rb-tema .rb-logo svg{width:38px!important;height:38px!important;max-width:38px!important;max-height:38px!important;object-fit:contain}
+html body.rb-tema .rb-ust-sol{display:flex;align-items:center;gap:8px}
+html body.rb-tema .rb-yan,#rb-menu-btn,#rb-perde{display:none!important}
+@media(max-width:700px){html body.rb-tema .rb-yatay-ogeler,html body.rb-tema .rb-yatay-kategoriler{padding:6px 9px;gap:5px}html body.rb-tema .rb-yatay-ogeler a,html body.rb-tema .rb-yatay-kategoriler a{padding:6px 9px;font-size:13px}}
