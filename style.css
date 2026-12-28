@@ -1570,3 +1570,50 @@ html body.rb-tema .rb-yazi .rb-baslik-satir>h1{
 .rb-yazi-yan .rb-platform-liste{display:grid;gap:4px}
 .rb-yazi-yan .rb-platform-liste a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--yazi)}
 .rb-yazi-yan .rb-platform-liste a:hover{background:var(--yuzey2)}
+
+
+/* 6.24.58: ana sayfa içindekiler listesinin önceki/sonraki düğmeleri. */
+html body.rb-tema .rb-iki-ana .rb-oklar,
+html body.rb-tema .rb-iki .rb-oklar{
+  justify-content:space-between!important;
+  align-items:center!important;
+  gap:2px!important;
+  margin:6px 0 14px!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body.rb-tema .rb-oklar>a:not(.rb-orta-logo),
+html body.rb-tema .rb-oklar>span:not(.rb-orta-logo){
+  display:inline-grid!important;
+  place-items:center!important;
+  flex:0 0 34px!important;
+  width:34px!important;
+  min-width:34px!important;
+  height:30px!important;
+  min-height:30px!important;
+  padding:0!important;
+  border:1px solid rgba(142,14,43,.38)!important;
+  border-radius:9px!important;
+  background:rgba(142,14,43,.12)!important;
+  color:#8e0e2b!important;
+  font-size:19px!important;
+  line-height:1!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+}
+html body.rb-tema .rb-oklar>a:not(.rb-orta-logo):is(:hover,:focus-visible){
+  background:rgba(142,14,43,.22)!important;
+  border-color:rgba(142,14,43,.58)!important;
+  color:#8e0e2b!important;
+}
+html body.rb-tema .rb-oklar>span:not(.rb-orta-logo){opacity:.32!important}
+html body.rb-tema .rb-oklar>.rb-orta-logo{
+  flex:0 0 auto!important;
+  width:auto!important;
+  padding:0 2px!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
