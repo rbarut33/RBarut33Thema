@@ -41,7 +41,6 @@
       <summary aria-label="Hesabım"><?php echo rb_avatar_img(rb_foto($ben)); ?></summary>
       <div class="rb-profil-kutu">
         <div class="rb-profil-bas"><?php echo rb_avatar_img(rb_foto($ben)); ?><div><b><?php echo esc_html(wp_get_current_user()->display_name); ?></b><small><?php echo esc_html(RB_RUTBE[$r]); ?></small></div></div>
-        <a href="<?php echo esc_url(rb_url('panel')); ?>">✏️ Profili düzenle</a>
         <a href="<?php echo esc_url(rb_url('arkadaslar')); ?>">👥 Arkadaşlar</a>
         <a href="<?php echo esc_url(rb_url('engellenenler')); ?>">🚫 Engellenenler</a>
         <?php if (current_user_can('edit_posts')): ?><a href="<?php echo esc_url(rb_url('istatistik')); ?>">📊 İstatistikler</a><?php endif; ?>
@@ -51,7 +50,7 @@
           <a href="<?php echo esc_url(admin_url('customize.php')); ?>">🎨 Özelleştir</a>
           <a href="<?php echo esc_url(add_query_arg('onizle', '1', rb_url('chat'))); ?>">🔑 Sohbet giriş ekranını gör</a>
         <?php endif; ?>
-        <a href="<?php echo esc_url(wp_logout_url(rb_url('web'))); ?>">↩ Çıkış / hesap değiştir</a>
+        <a href="<?php echo esc_url(wp_logout_url(rb_url('web'))); ?>">↩ Güvenli çıkış</a>
       </div>
     </details>
     <?php else: ?>
