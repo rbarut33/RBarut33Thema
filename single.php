@@ -51,7 +51,7 @@
   <?php if ($yazi_mi) comments_template(); ?>
 </div>
 <?php if ($yazi_mi): ?>
-<aside class="rb-yazi-yan rb-onerilen"><?php rb_kesfet(); ?></aside>
+<aside class="rb-yazi-yan rb-onerilen"><?php rb_kesfet(); ?><div class="rb-grup rb-platform-grup"><h4>Sosyal platformlar</h4><div class="rb-platform-liste"><?php echo rb_platformlar(); ?></div></div></aside>
 <?php endif; ?>
 </div>
 <?php endwhile; ?>
