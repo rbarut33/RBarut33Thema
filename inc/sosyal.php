@@ -111,14 +111,13 @@ function rb_konu_listesi($baslik, $yazilar, $birim) {
     echo '</ol></section>';
 }
 
-/* Yalnızca web yorumları sayılır (son 30 gün); sohbet mesajları girmez. Yönetici sıralamaya girmez. */
+/* Onaylanmış web yorumları tüm zamanlar için sayılır; sohbet mesajları girmez. Yönetici ve yetkili hesaplar sıralamaya girmez. */
 function rb_en_iyi_uyeler() {
     $s = get_transient('rb_en_yorum2');
     if ($s !== false) return $s;
     global $wpdb;
-    $tarih = gmdate('Y-m-d H:i:s', time() - 30 * DAY_IN_SECONDS);
-    $s = [];
-    foreach ($wpdb->get_results($wpdb->prepare("SELECT user_id AS u, COUNT(*) AS n FROM {$wpdb->comments} WHERE comment_approved='1' AND comment_type='comment' AND user_id>0 AND comment_date_gmt>%s GROUP BY user_id ORDER BY n DESC LIMIT 20", $tarih)) as $r) {
+        $s = [];
+    foreach ($wpdb->get_results($wpdb->prepare("SELECT user_id AS u, COUNT(*) AS n FROM {$wpdb->comments} WHERE comment_approved='1' AND comment_type='comment' AND user_id>0 GROUP BY user_id ORDER BY n DESC, user_id ASC)) as $r) {
         if (!get_userdata($r->u) || user_can($r->u, 'manage_options') || user_can($r->u, 'edit_others_posts') || rb_rutbe($r->u) >= 2 || rb_engelli($r->u)) continue;
         $s[(int) $r->u] = (int) $r->n;
         if (count($s) === 3) break;
@@ -133,12 +132,12 @@ function rb_kesfet() {
     echo '<div class="rb-kesfet">';
     rb_konu_listesi('🔥 Popüler konular', get_posts(['numberposts' => 5, 'meta_key' => 'rb_okunma', 'orderby' => 'meta_value_num']), 'okunma');
     rb_konu_listesi('💬 En çok yorumlanan', array_filter(get_posts(['numberposts' => 5, 'orderby' => 'comment_count']), function ($p) { return $p->comment_count > 0; }), 'yorum');
-    echo '<section class="rb-kutu"><h3>🏆 En çok yorum yapan 3 üye</h3><ol class="rb-sirali">';
+    echo '<section class="rb-kutu"><h3>🏆 En Aktif Yorumcular</h3><ol class="rb-sirali">';
     $i = 0;
     foreach (rb_en_iyi_uyeler() as $id => $n) {
         $u = get_userdata($id);
         if (!$u) continue;
-        echo '<li class="rb-uye">'.['🥇', '🥈', '🥉'][$i++].' '.rb_avatar_img(rb_foto($id)).'<b>'.esc_html($u->display_name).'</b><small>'.(int) $n.' yorum</small></li>';
+        echo '<li class="rb-uye">'.['🥇', '🥈', '🥉'][$i++].' '.rb_avatar_img(rb_foto($id)).'<b>'.esc_html($u->display_name).'</b><small>'.esc_html(number_format_i18n((int) $n)).' yorum</small></li>';
     }
     if (!$i) echo '<li><small>Yazılara yorum yapan üyeler burada görünür.</small></li>';
     echo '</ol></section></div>';
