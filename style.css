@@ -1688,3 +1688,17 @@ html body.rb-tema .rb-arsiv-yillar a{justify-content:flex-start}
 .rb-arsiv-populer li,.rb-arsiv-oneri li{padding:4px 0}
 .rb-arsiv-oneri{padding:10px 0;border-top:1px solid rgba(142,14,43,.18)}
 .rb-arsiv-oneri h4{font-size:14px;margin:0 0 5px}
+
+/* Kategori ve etiketleri renk ile ayırt et */
+.rb-arsiv-baslik-ikonu{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:22px;height:22px;margin-right:8px}
+.rb-arsiv-baslik-ikonu svg{width:21px;height:21px}
+.rb-arsiv-kategori-ikonu{color:#245B38}
+.rb-arsiv-etiket-ikonu{color:#43865A}
+.rb-arsiv-populer-ikonu{color:#94651D;font-size:21px}
+.rb-arsiv-kategoriler>a{background:rgba(36,91,56,.10);border-color:rgba(36,91,56,.38);color:#245B38}
+.rb-arsiv-kategoriler>a:hover{background:#245B38;color:#fff}
+.rb-arsiv-etiketler>a{background:#DCEFE1;border-color:#b8d8c1;color:#245B38}
+.rb-arsiv-etiketler>a:hover{background:#43865A;border-color:#43865A;color:#fff}
+.rb-arsiv-oneri-kategori>a{color:#245B38}
+.rb-arsiv-oneri-etiket>a{color:#43865A}
+.rb-arsiv-oneri-kategori>a:hover,.rb-arsiv-oneri-etiket>a:hover{text-decoration:underline}
