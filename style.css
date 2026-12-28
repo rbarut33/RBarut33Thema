@@ -1413,3 +1413,91 @@ html body.rb-tema .rb-platform-liste>a.rb-p-yt:is(:hover,:focus-visible){
   html body.rb-tema .rb-youtube .rb-kanal>img,
   html body.rb-tema .rb-platform-liste>a.rb-p-yt img{animation:none!important}
 }
+
+
+/* 6.24.50: YouTube sohbet giriş paneli krem tema ve hareketli simgeler. */
+html body.rb-giris-sayfa:has(.rb-akis) .rb-giris{
+  position:relative;
+  z-index:1;
+  width:min(420px,calc(100vw - 32px));
+  box-sizing:border-box;
+  padding:24px 24px 20px;
+  border:1px solid rgba(142,14,43,.28);
+  background:linear-gradient(145deg,rgba(251,244,216,.97),rgba(255,249,232,.96));
+  color:#21170f;
+  box-shadow:0 12px 36px rgba(80,35,20,.16);
+  backdrop-filter:blur(8px);
+}
+html body.rb-giris-sayfa:has(.rb-akis) .rb-giris>img{
+  display:block;
+  width:min(250px,78%);
+  max-height:82px;
+  object-fit:contain;
+  margin:0 auto 12px;
+  filter:drop-shadow(0 2px 5px rgba(142,14,43,.15));
+}
+html body.rb-giris-sayfa:has(.rb-akis) .rb-giris h2,
+html body.rb-giris-sayfa:has(.rb-akis) .rb-giris h3{color:#8e0e2b}
+html body.rb-giris-sayfa:has(.rb-akis) .rb-giris p{color:#574d40}
+html body.rb-giris-sayfa:has(.rb-akis) .rb-giris .rb-uye-kutu{
+  padding:12px 14px;
+  border:1px solid rgba(142,14,43,.16);
+  background:rgba(255,255,255,.42);
+}
+html body.rb-giris-sayfa:has(.rb-akis) .rb-giris-form label{color:#574d40}
+html body.rb-giris-sayfa:has(.rb-akis) .rb-giris-form input[type=text],
+html body.rb-giris-sayfa:has(.rb-akis) .rb-giris-form input[type=email],
+html body.rb-giris-sayfa:has(.rb-akis) .rb-giris-form input[type=password]{
+  border:1px solid rgba(142,14,43,.3)!important;
+  border-radius:9px;
+  background:#fffdf5!important;
+  color:#21170f!important;
+  box-shadow:inset 0 1px 3px rgba(80,35,20,.06)!important;
+}
+html body.rb-giris-sayfa:has(.rb-akis) .rb-uyelik-sekme{border-bottom-color:rgba(142,14,43,.2)}
+html body.rb-giris-sayfa:has(.rb-akis) .rb-uyelik-sekme button{color:#6b5b4c}
+html body.rb-giris-sayfa:has(.rb-akis) .rb-uyelik-sekme button[aria-selected=true]{
+  color:#8e0e2b;
+  border-bottom-color:#8e0e2b;
+}
+html body.rb-giris-sayfa:has(.rb-akis) .rb-giris .rb-cip{
+  border-color:rgba(142,14,43,.28);
+  background:rgba(142,14,43,.07);
+  color:#8e0e2b;
+}
+html body.rb-giris-sayfa:has(.rb-akis) .rb-giris .rb-abone-btn{
+  border-color:rgba(142,14,43,.5);
+  background:rgba(142,14,43,.88);
+  color:#fff9e8!important;
+}
+html body.rb-giris-sayfa:has(.rb-akis) .rb-giris .rb-abone-btn:is(:hover,:focus-visible){
+  background:#14532d!important;
+  color:#fff!important;
+}
+html body.rb-giris-sayfa:has(.rb-akis) .rb-akis{opacity:.72}
+html body.rb-giris-sayfa:has(.rb-akis) .rb-kare{
+  border:1px solid rgba(142,14,43,.22);
+  background:rgba(251,244,216,.8);
+  color:#8e0e2b;
+}
+html body.rb-giris-sayfa:has(.rb-akis) .rb-ucan{
+  color:#8e0e2b;
+  filter:drop-shadow(0 2px 5px rgba(142,14,43,.22));
+}
+html body.rb-giris-sayfa:has(.rb-akis) .rb-ucan svg{
+  animation:rb-yt-giris-simge 2.8s ease-in-out infinite;
+}
+@keyframes rb-yt-giris-simge{
+  0%,100%{transform:scale(1) rotate(-4deg)}
+  50%{transform:scale(1.22) rotate(5deg)}
+}
+@media(max-width:480px){
+  html body.rb-giris-sayfa:has(.rb-akis) .rb-giris{
+    width:calc(100vw - 24px);
+    padding:19px 16px 16px;
+  }
+  html body.rb-giris-sayfa:has(.rb-akis) .rb-giris .rb-uye-kutu{padding:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  html body.rb-giris-sayfa:has(.rb-akis) .rb-ucan svg{animation:none!important}
+}
