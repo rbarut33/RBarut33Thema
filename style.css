@@ -1796,3 +1796,21 @@ html body.rb-tema .rb-yatay-kategoriler a:hover{
   background:rgba(142,14,43,.09)!important;
   color:#8e0e2b!important;
 }
+
+
+/* 6.24.83: köşe platform simgelerinde platforma özgü transparan renkler. */
+html body.rb-tema .rb-platform-kose>a.rb-p-fb{
+  background:rgba(23,97,196,.13)!important;
+}
+html body.rb-tema .rb-platform-kose>a.rb-p-tw{
+  background:rgba(100,65,165,.14)!important;
+}
+html body.rb-tema .rb-platform-kose>a.rb-p-kick{
+  background:rgba(42,125,12,.14)!important;
+}
+html body.rb-tema .rb-platform-kose>a.rb-p-fb img{border-color:#1761c4!important}
+html body.rb-tema .rb-platform-kose>a.rb-p-tw img{border-color:#6441a5!important}
+html body.rb-tema .rb-platform-kose>a.rb-p-kick img{border-color:#2a7d0c!important}
+html body.rb-tema .rb-platform-kose>a.rb-p-fb:is(:hover,:focus-visible){background:rgba(23,97,196,.28)!important}
+html body.rb-tema .rb-platform-kose>a.rb-p-tw:is(:hover,:focus-visible){background:rgba(100,65,165,.28)!important}
+html body.rb-tema .rb-platform-kose>a.rb-p-kick:is(:hover,:focus-visible){background:rgba(42,125,12,.28)!important}
