@@ -15,11 +15,16 @@ function rb_platform_listesi() {
         'tt' => ['TikTok', 'TikTok', '', '', 'takipçi', '', '', ''],
     ];
     $liste = [];
+    $w = rb_worker();
     foreach ($p as $k => $v) {
+        /* Worker'da varsa o geçerli; alttaki yazılı değerler yalnızca worker'a ulaşılamazsa kullanılır. */
+        foreach (['ad' => 1, 'url' => 2, 'img' => 5, 'canliUrl' => 6, 'gecmisUrl' => 7] as $alan => $sira) {
+            if (!empty($w[$k][$alan])) $v[$sira] = $w[$k][$alan];
+        }
         $ozel = $k === 'yt' ? '' : get_theme_mod('rb_'.$k.'_canli');
         $link = $ozel ?: $v[2];
         if (!$link) continue;
-        $sayi = get_theme_mod('rb_'.$k.'_sayi') ?: $v[3];
+        $sayi = $w[$k]['takipci'] ?? (get_theme_mod('rb_'.$k.'_sayi') ?: $v[3]);
         $liste[$k] = [
             'ad' => $v[0], 'kanal' => $v[1], 'link' => $link,
             'sayi' => ctype_digit((string) $sayi) ? number_format_i18n((int) $sayi) : $sayi,
@@ -28,6 +33,38 @@ function rb_platform_listesi() {
         ];
     }
     return $liste;
+}
+
+/* Sayılar, adlar, resimler ve bağlantılar worker'daki JSON'dan okunur (10 dakikada bir). */
+function rb_worker() {
+    $s = get_transient('rb_worker');
+    if ($s !== false) return $s;
+    $r = wp_remote_get(RB_CANLI_KAYNAK, ['timeout' => 4]);
+    $s = (!is_wp_error($r) && wp_remote_retrieve_response_code($r) === 200) ? rb_worker_coz(json_decode(wp_remote_retrieve_body($r), true)) : [];
+    if ($s) update_option('rb_worker_yedek', $s, false);
+    else $s = (array) get_option('rb_worker_yedek', []);
+    set_transient('rb_worker', $s, 10 * MINUTE_IN_SECONDS);
+    return $s;
+}
+function rb_worker_coz($d) {
+    if (!is_array($d)) return [];
+    $adlar = ['yt' => 'youtube', 'tw' => 'twitch', 'kick' => 'kick', 'fb' => 'facebook'];
+    $c = [];
+    foreach ((array) ($d['platformlar'] ?? []) as $p) {
+        if (!is_array($p)) continue;
+        $kim = strtolower(($p['key'] ?? '').' '.($p['url'] ?? ''));
+        foreach ($adlar as $k => $ad) {
+            if (($p['key'] ?? '') !== $k && strpos($kim, $ad) === false) continue;
+            foreach (['ad', 'img', 'url', 'canliUrl', 'gecmisUrl', 'takipci'] as $alan) {
+                if (isset($p[$alan]) && is_scalar($p[$alan]) && $p[$alan] !== '') $c[$k][$alan] = (string) $p[$alan];
+            }
+            break;
+        }
+    }
+    foreach ($adlar as $k => $ad) {
+        if (isset($d['sayilar'][$ad]) && is_numeric($d['sayilar'][$ad])) $c[$k]['takipci'] = (string) $d['sayilar'][$ad];
+    }
+    return $c;
 }
 
 function rb_platform_resmi($p) {

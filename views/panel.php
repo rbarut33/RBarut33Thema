@@ -13,12 +13,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $islem = isset($p['islem']) ? sanitize_key($p['islem']) : '';
     $id = absint($p['id'] ?? 0);
     $sonuc = rb_hata('Yetkin yok.');
-    if ($islem === 'foto') {
-        rb_foto_kaydet($ben, $p['foto'] ?? '');
-        $ad = mb_substr(sanitize_text_field($p['ad'] ?? ''), 0, 40);
-        $sonuc = true;
-        if ($ad !== '') { $x = wp_update_user(['ID' => $ben, 'display_name' => $ad]); if (is_wp_error($x)) $sonuc = $x; }
+    if ($islem === 'profil') $sonuc = rb_profil_bilgi_kaydet($ben, $p);
+    elseif ($islem === 'foto_cek') {
+        /* Saatte en çok 10 deneme. */
+        $n = (int) get_transient('rb_fc_'.$ben);
+        if ($n >= 10) $sonuc = rb_hata('Çok fazla deneme. Bir saat sonra tekrar dene.', 429);
+        else { set_transient('rb_fc_'.$ben, $n + 1, HOUR_IN_SECONDS); $sonuc = rb_foto_cek($ben, (string) ($p['sosyal'] ?? '')); }
     }
+    elseif ($islem === 'hesap') $sonuc = rb_hesap_kaydet($ben, $p);
     elseif ($islem === 'yayin' && $yt) {
         $ac = !empty($p['ac']);
         update_option('rb_canli_elle', $ac ? time() + 6 * HOUR_IN_SECONDS : 0, false);
@@ -52,12 +54,52 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $sonuc = true;
             }
         }
+        elseif ($islem === 'oda_ekle' && $r >= 3) {
+            $ad = mb_substr(trim(sanitize_text_field($p['ad'] ?? '')), 0, 30);
+            $liste = rb_odalar();
+            if ($ad === '') $sonuc = rb_hata('Oda adı yaz.');
+            elseif (in_array(mb_strtolower($ad), array_map('mb_strtolower', $liste), true)) $sonuc = rb_hata('Bu adda bir oda zaten var.');
+            else {
+                $kok = substr(sanitize_title($ad), 0, 50) ?: 'oda';
+                if (is_numeric($kok)) $kok = 'oda-'.$kok;
+                for ($anahtar = $kok, $i = 2; isset($liste[$anahtar]); $i++) $anahtar = $kok.'-'.$i;
+                $liste[$anahtar] = $ad;
+                update_option('rb_oda_liste', $liste, false);
+                rb_kayit($ben, 'Oda ekledi', 0, $ad);
+                $sonuc = true;
+            }
+        }
+        elseif ($islem === 'oda_sil' && $r >= 3) {
+            $oda = sanitize_title($p['oda'] ?? '');
+            $liste = rb_odalar();
+            if (!isset($liste[$oda])) $sonuc = rb_hata('Oda bulunamadı.');
+            elseif (count($liste) < 2) $sonuc = rb_hata('Son oda silinemez. Önce yeni bir oda ekle.');
+            elseif (empty($p['onay'])) $sonuc = rb_hata('Silmek için onay kutusunu işaretle.');
+            else {
+                $ad = $liste[$oda];
+                unset($liste[$oda]);
+                update_option('rb_oda_liste', $liste, false);
+                $a = (array) get_option('rb_oda_ayar', []);
+                unset($a[$oda]);
+                update_option('rb_oda_ayar', $a, false);
+                $wpdb->delete(rb_t('mesaj'), ['oda' => $oda, 'hedef' => 0]);
+                rb_kayit($ben, 'Oda sildi', 0, $ad);
+                $sonuc = true;
+            }
+        }
         elseif ($islem === 'oda' && $r >= 3) {
             $oda = sanitize_title($p['oda'] ?? '');
             if (isset(rb_odalar()[$oda])) {
                 $a = get_option('rb_oda_ayar', []);
                 $a[$oda] = ['yavas' => min(300, absint($p['yavas'] ?? 0)), 'kilit' => empty($p['kilit']) ? 0 : 1, 'duyuru' => mb_substr(sanitize_text_field($p['duyuru'] ?? ''), 0, 200)];
                 update_option('rb_oda_ayar', $a, false);
+                $liste = rb_odalar();
+                $yeni = mb_substr(trim(sanitize_text_field($p['ad'] ?? '')), 0, 30);
+                if ($yeni !== '' && $yeni !== $liste[$oda]) {
+                    rb_kayit($ben, 'Oda adını değiştirdi', 0, $liste[$oda].' → '.$yeni);
+                    $liste[$oda] = $yeni;
+                    update_option('rb_oda_liste', $liste, false);
+                }
                 rb_kayit($ben, 'Oda ayarı değiştirdi', 0, rb_odalar()[$oda]);
                 if (!empty($p['temizle'])) {
                     $t = rb_t('mesaj');
@@ -107,11 +149,7 @@ foreach ($sekmeler as $k => $v) echo '<a class="'.($k === $sekme ? 'secili' : ''
 echo '</nav>';
 
 if ($sekme === 'profil') {
-    echo '<div class="rb-kutu"><h3>Hesap bilgilerim</h3>'.rb_avatar_img(rb_foto($ben), 'rb-buyuk');
-    rb_form('foto', 'profil');
-    echo '<label>Görünen ad <input name="ad" maxlength="40" value="'.esc_attr(wp_get_current_user()->display_name).'"></label>';
-    echo '<input type="url" name="foto" placeholder="https://… profil fotoğrafı bağlantısı" value="'.esc_attr(get_user_meta($ben, 'rb_foto', true)).'"><button class="rb-abone-btn">Kaydet</button></form>';
-    echo '<p><a class="rb-cip" href="'.esc_url(admin_url('profile.php')).'">E-posta ve parola değiştir</a></p></div>';
+    rb_profil_formu($ben);
     if ($yt) {
         $acik = (int) get_option('rb_canli_elle', 0) > time();
         echo '<div class="rb-kutu"><h3>🔔 Canlı yayın bildirimi</h3><p>'.($acik ? '🔴 Bildirim açık (en geç 6 saat sonra kapanır).' : 'Yayın otomatik algılanmazsa buradan haber ver.').'</p>';
@@ -126,7 +164,6 @@ if ($sekme === 'profil') {
 if ($sekme === 'uyeler') {
     $ara = isset($_GET['ara']) ? sanitize_text_field(wp_unslash($_GET['ara'])) : '';
     $sayfa = max(1, absint($_GET['s_no'] ?? 1));
-    echo '<form method="get" class="rb-form" action="'.esc_url(home_url('/')).'"><input type="hidden" name="rb_sayfa" value="panel"><input type="hidden" name="sekme" value="uyeler"><input type="search" name="ara" value="'.esc_attr($ara).'" placeholder="Üye ara"><button class="rb-cip">Ara</button></form>';
     $args = ['number' => 20, 'paged' => $sayfa, 'orderby' => 'registered', 'order' => 'DESC', 'count_total' => true];
     if ($ara !== '') $args += ['search' => '*'.$ara.'*', 'search_columns' => ['user_login', 'display_name']];
     $q = new WP_User_Query($args);
@@ -134,14 +171,12 @@ if ($sekme === 'uyeler') {
     if ($r === 4) foreach (get_users(['meta_key' => 'rb_rutbe', 'meta_value' => 'mod']) as $m) $modlar[$m->ID] = $m->display_name;
     foreach ($q->get_results() as $u) {
         $ur = rb_rutbe($u->ID);
-        $onay = get_user_meta($u->ID, 'rb_onay', true) === '1' || $ur === 4;
-        $durum = rb_engelli($u->ID) ? 'Yasaklı' : ($onay ? 'Onaylı' : 'Onay bekliyor');
-        if (!$onay && get_user_meta($u->ID, 'rb_sohbet_istek', true)) $durum = 'Sohbet erişimi istedi';
+        $onay = get_user_meta($u->ID, 'rb_onay', true) !== 'red' || $ur === 4;
+        $durum = rb_engelli($u->ID) ? 'Yasaklı' : ($onay ? 'Aktif' : 'Erişimi kapalı');
         echo '<details class="rb-kutu"'.($onay ? '' : ' open').'><summary>'.rb_avatar_img(rb_foto($u->ID)).' <b>'.esc_html($u->display_name).'</b> <span class="rb-etiket r'.(int) $ur.'">'.esc_html(RB_RUTBE[$ur]).'</span> <small>'.esc_html($durum).'</small></summary>';
         if ($u->ID === $ben || $ur >= $r) { echo '<p><small>Bu hesap üzerinde işlem yapamazsın.</small></p></details>'; continue; }
         if (!$onay && rb_yetki($ben, 'onay')) {
-            rb_form('onayla', 'uyeler', $u->ID); echo '<button class="rb-abone-btn">Onayla</button></form>';
-            rb_form('reddet', 'uyeler', $u->ID); echo '<button class="rb-cip">Reddet</button></form>';
+            rb_form('onayla', 'uyeler', $u->ID); echo '<button class="rb-abone-btn">Erişimi aç</button></form>';
         }
         $turler = [];
         if (rb_yetki($ben, 'sustur')) $turler += ['uyari' => 'Uyarı', 'sustur' => 'Susturma'];
@@ -196,12 +231,20 @@ if ($sekme === 'sikayet') {
 }
 
 if ($sekme === 'odalar') {
+    echo '<div class="rb-kutu"><h3>Yeni oda ekle</h3>'; rb_form('oda_ekle', 'odalar');
+    echo '<input name="ad" maxlength="30" placeholder="Oda adı" aria-label="Oda adı" required><button class="rb-abone-btn">Ekle</button></form></div>';
     foreach (rb_odalar() as $k => $ad) {
         $a = rb_oda_ayar($k);
         echo '<div class="rb-kutu"><h3># '.esc_html($ad).'</h3>'; rb_form('oda', 'odalar');
         echo '<input type="hidden" name="oda" value="'.esc_attr($k).'">';
+        echo '<label>Oda adı <input name="ad" maxlength="30" value="'.esc_attr($ad).'" required></label>';
         echo '<label>Duyuru <input name="duyuru" maxlength="200" value="'.esc_attr($a['duyuru']).'"></label><label>Yavaş mod (sn) <input type="number" name="yavas" min="0" max="300" value="'.(int) $a['yavas'].'"></label>';
-        echo '<label><input type="checkbox" name="kilit" value="1"'.checked($a['kilit'], 1, false).'> Odayı kilitle</label><label><input type="checkbox" name="temizle" value="1"> Odadaki mesajları sil</label><button class="rb-abone-btn">Kaydet</button></form></div>';
+        echo '<label><input type="checkbox" name="kilit" value="1"'.checked($a['kilit'], 1, false).'> Odayı kilitle</label><label><input type="checkbox" name="temizle" value="1"> Odadaki mesajları sil</label><button class="rb-abone-btn">Kaydet</button></form>';
+        if (count(rb_odalar()) > 1) {
+            echo '<div class="rb-oda-sil">'; rb_form('oda_sil', 'odalar');
+            echo '<input type="hidden" name="oda" value="'.esc_attr($k).'"><label><input type="checkbox" name="onay" value="1" required> Oda ve mesajları kalıcı silinsin</label><button class="rb-cip">Odayı sil</button></form></div>';
+        }
+        echo '</div>';
     }
 }
 

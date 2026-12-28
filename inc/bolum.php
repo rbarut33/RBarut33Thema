@@ -8,7 +8,7 @@ function rb_bolum() {
 function rb_menu_ogeleri() {
     /* Sohbet, mesajlar ve rastgele yalnızca sağ üst ikonlarda; burada tekrarlanmaz. */
     if (rb_bolum() === 'yt') return [['youtube', 'oynat', 'Videolar'], ['canli', 'canli', 'Canlı']];
-    return [['web', 'ev', 'Ana sayfa']];
+    return [['web', 'liste', 'İçindekiler']];
 }
 /* Logo açılmazsa yazı olarak görünür. */
 function rb_logo() {
@@ -20,14 +20,11 @@ add_action('pre_get_posts', function ($q) {
     if (!is_admin() && $q->is_main_query() && $q->is_search()) $q->set('post_type', 'post');
 });
 
-/* Üyenin profil fotoğrafı yorumlarda da görünür. */
+/* Üyenin fotoğrafı ya da standart avatarı yorumlarda da görünür. */
 add_filter('pre_get_avatar_data', function ($a, $kim) {
-    $id = $kim instanceof WP_Comment ? (int) $kim->user_id : 0;
-    if ($id) {
-        $f = get_user_meta($id, 'rb_foto', true);
-        if (!$f && user_can($id, 'manage_options')) $f = rb_kanal_foto();
-        if ($f) $a['url'] = $f;
-    }
+    if ($kim instanceof WP_Comment) $a['url'] = $kim->user_id ? rb_foto((int) $kim->user_id) : rb_standart_avatar(0);
+    elseif ($kim instanceof WP_User) $a['url'] = rb_foto($kim->ID);
+    elseif (is_numeric($kim)) $a['url'] = rb_foto((int) $kim);
     return $a;
 }, 10, 2);
 

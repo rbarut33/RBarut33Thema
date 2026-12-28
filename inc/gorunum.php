@@ -2,16 +2,25 @@
 if (!defined('ABSPATH')) exit;
 
 function rb_ikon($ad) {
+    /* Okuma listesi kutusu: tik yalnızca listeye eklenince görünür. */
+    if ($ad === 'tik') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="rb-bayrak" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+    /* Bağış: ele bırakılan TL parası (kalp yok). */
+    if ($ad === 'bagis') return '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="6.8" r="5.6"/><path d="M11.7 3.9v5.8c2.1 0 3.4-1 3.8-2.8M9.9 7.1l3.9-1.7M9.9 9l3.9-1.7"/></g><path fill="currentColor" d="M1.5 14.5h3v8h-3zM5.5 15.4c1.2-1 2.4-1.4 3.8-1.4h3.6c1.7 0 1.8 2.2.2 2.4l-2.8.4v.6l4.4-.2 4.200-2c1.7-.7 2.900 1.300 1.400 2.400l-4.800 3.600c-.8.6-1.700.8-2.700.600L5.5 20.6z"/></svg>';
     $p = [
+        'liste' => 'M3 4h4v4H3zm6 1h12v2H9zM3 10h4v4H3zm6 1h12v2H9zM3 16h4v4H3zm6 1h12v2H9z',
         'zar' => 'M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zm3 3.500a1.500 1.500 0 100 3 1.500 1.500 0 000-3zm8 0a1.500 1.500 0 100 3 1.500 1.500 0 000-3zm-4 4a1.500 1.500 0 100 3 1.500 1.500 0 000-3zm-4 4a1.500 1.500 0 100 3 1.500 1.500 0 000-3zm8 0a1.500 1.500 0 100 3 1.500 1.500 0 000-3z',
         'posta' => 'M3 5h18v14H3zm2 2v.5l7 5 7-5V7l-7 5z',
         'menu' => 'M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z',
-        'ev' => 'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
         'oynat' => 'M3 6a2 2 0 012-2h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2zm7 2.5v7l6-3.500z',
         'canli' => 'M12 9a3 3 0 100 6 3 3 0 000-6zM6.300 6.300a8 8 0 000 11.400l1.400-1.400a6 6 0 010-8.600zm11.400 0l-1.400 1.400a6 6 0 010 8.600l1.400 1.400a8 8 0 000-11.400z',
+        'cevir' => 'M12.9 15l-2.5-2.500A17 17 0 0014 6h3V4h-7V2H8v2H1v2h11.200A16 16 0 019 11.400 16 16 0 016.700 8h-2a17 17 0 003 4.600l-5.100 5L4 19l5-5 3.100 3.100zm5.600-5h-2L12 22h2l1.100-3h4.800L21 22h2zm-2.600 7l1.600-4.300 1.600 4.300z',
+        'yorum' => 'M4 4h16a1 1 0 011 1v11a1 1 0 01-1 1h-8l-5 4v-4H4a1 1 0 01-1-1V5a1 1 0 011-1zm3 5h10V7H7zm0 4h7v-2H7z',
         'sohbet' => 'M4 4h16a1 1 0 011 1v11a1 1 0 01-1 1H9l-5 4V5a1 1 0 011-1z',
         'ara' => 'M10 3a7 7 0 015.600 11.200l5.100 5.100-1.400 1.400-5.100-5.100A7 7 0 1110 3zm0 2a5 5 0 100 10 5 5 0 000-10z',
-        'kalp' => 'M12 21s-8-5-8-11a4.500 4.500 0 018-2.800A4.500 4.500 0 0120 10c0 6-8 11-8 11z',
+        'bag' => 'M10.600 13.400a1 1 0 010-1.400l2.800-2.800 1.400 1.400-2.800 2.800a1 1 0 01-1.400 0zM7 21a4 4 0 01-2.800-6.800l3-3 1.400 1.400-3 3a2 2 0 002.800 2.800l3-3 1.400 1.400-3 3A4 4 0 017 21zm9.800-8.200l-1.400-1.400 3-3a2 2 0 00-2.800-2.800l-3 3-1.400-1.400 3-3a4 4 0 015.600 5.600z',
+        'paylas' => 'M18 16a3 3 0 00-2.200 1L9 13.200a3 3 0 000-2.400L15.800 7A3 3 0 1015 5v.800L8.200 9.600a3 3 0 100 4.800L15 18.200V19a3 3 0 103-3z',
+        'gonder' => 'M3 20.500l18-8.500L3 3.500V10l12 2-12 2z',
+        'yazi' => 'M6 2h9l5 5v15H6a2 2 0 01-2-2V4a2 2 0 012-2zm8 2v4h4zM8 12h8v-2H8zm0 4h8v-2H8z',
         'kisi' => 'M12 4a4 4 0 110 8 4 4 0 010-8zm0 10c4.400 0 8 2.200 8 5v1H4v-1c0-2.800 3.600-5 8-5z',
     ];
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="'.($p[$ad] ?? '').'"/></svg>';
@@ -30,11 +39,58 @@ function rb_video_karti($v) {
     echo esc_html(human_time_diff($v['tarih'])).' önce</p></div></div></article>';
 }
 
+function rb_orta_logo() {
+    return '<a class="rb-orta-logo" href="'.esc_url(rb_url('web')).'" title="Ana sayfa" aria-label="Ana sayfa">'.rb_logo().'</a>';
+}
+/* Solda daha yeni, sağda daha eski konunun başlığı; ortada ana sayfa logosu. */
+function rb_yeni_eski($yeni, $eski) {
+    echo '<nav class="rb-yeni-eski" aria-label="Önceki ve sonraki konu">';
+    foreach ([[$yeni, 'yeni', '‹'], [$eski, 'eski', '›']] as [$p, $sinif, $im]) {
+        if ($sinif === 'eski') echo rb_orta_logo();
+        if (!$p) { echo '<span class="'.$sinif.' rb-yok"><b>'.$im.'</b></span>'; continue; }
+        $b = wp_strip_all_tags(get_the_title($p));
+        echo '<a class="'.$sinif.'" href="'.esc_url(get_permalink($p)).'" title="'.esc_attr($b).'" aria-label="'.esc_attr($b).'"><b>'.$im.'</b><span class="rb-pencerecik"><span class="rb-kayan" data-cevir="b" data-id="'.(int) $p->ID.'">'.esc_html($b).'</span></span></a>';
+    }
+    echo '</nav>';
+}
+
+/* Okuma listesine ekle/çıkar. Liste bu cihazda saklanır. */
+function rb_liste_dugmesi($id, $sinif = '') {
+    return '<button type="button" class="rb-listeye '.esc_attr($sinif).'" data-liste="'.(int) $id.'" data-baslik="'.esc_attr(wp_strip_all_tags(get_the_title($id))).'" data-adres="'.esc_url(get_permalink($id)).'" title="Okuma listesine ekle" aria-label="Okuma listesine ekle" aria-pressed="false">'.rb_ikon('tik').'</button>';
+}
+
 function rb_yazi_karti() {
-    echo '<article class="rb-video"><a class="rb-kapak" href="'.esc_url(get_permalink()).'">';
+    $baslik = wp_strip_all_tags(get_the_title());
+    echo '<article class="rb-video rb-kart"><a class="rb-kapak" href="'.esc_url(get_permalink()).'">';
     if (has_post_thumbnail()) the_post_thumbnail('medium_large', ['loading' => 'lazy']);
-    else echo '<span class="rb-bos-kapak">'.esc_html(mb_substr(wp_strip_all_tags(get_the_title()), 0, 1)).'</span>';
-    echo '</a><div class="rb-meta">'.rb_avatar_img(rb_foto((int) get_the_author_meta('ID'))).'<div>';
-    echo '<h3><a href="'.esc_url(get_permalink()).'">'.esc_html(wp_strip_all_tags(get_the_title())).'</a></h3>';
-    echo '<p>'.esc_html(get_the_author()).'<br>'.esc_html(get_the_date()).'</p></div></div></article>';
+    else echo '<span class="rb-bos-kapak">'.esc_html(mb_substr($baslik, 0, 1)).'</span>';
+    echo '</a><div class="rb-meta"><div><h3>'.rb_liste_dugmesi(get_the_ID()).'<a data-cevir="b" data-id="'.get_the_ID().'" href="'.esc_url(get_permalink()).'">'.esc_html($baslik).'</a></h3></div></div>';
+    echo '<div class="rb-tarih"><span class="rb-kart-yazar">'.esc_html(get_the_author()).'</span><span>'.esc_html(get_the_date('j M Y')).'</span></div>';
+    /* Etiketler elle kaydırılır; sağda yorum, gönder ve paylaş. */
+    $yorum = (int) get_comments_number();
+    echo '<div class="rb-tarih rb-kart-alt"><span class="rb-kart-etiketler">';
+    foreach (get_the_category() as $c) echo '<a href="'.esc_url(get_category_link($c)).'">'.esc_html($c->name).'</a>';
+    foreach ((array) get_the_tags() as $e) if ($e) echo '<a href="'.esc_url(get_tag_link($e)).'">#'.esc_html($e->name).'</a>';
+    echo '</span><a class="rb-kart-yorum" href="'.esc_url(get_permalink().'#comments').'" aria-label="'.$yorum.' yorum">'.rb_ikon('yorum').$yorum.'</a>';
+    echo '<span class="rb-kart-dugme">'.rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), $baslik);
+    echo '<button type="button" data-paylas="'.esc_url(get_permalink()).'" data-baslik="'.esc_attr($baslik).'" title="Paylaş" aria-label="Paylaş">'.rb_ikon('paylas').'</button></span></div></article>';
+}
+
+/* Yalnızca onaylı üyeler özel mesajla gönderebilir. */
+function rb_gonder_dugmesi($adres, $baslik, $sinif = '') {
+    if (!is_user_logged_in() || !rb_onayli(get_current_user_id())) return '';
+    return '<button type="button"'.($sinif ? ' class="'.esc_attr($sinif).'"' : '').' data-gonder="'.esc_url($adres).'" data-baslik="'.esc_attr($baslik).'" title="Arkadaşa gönder" aria-label="Arkadaşa gönder">'.rb_ikon('gonder').'</button>';
+}
+
+/* Liste altı: yalnızca ‹ (daha yeniler) ve › (daha eskiler). */
+function rb_sayfa_oklari() {
+    global $wp_query, $paged;
+    $sayfa = max(1, (int) $paged); $son = (int) $wp_query->max_num_pages;
+    echo '<nav class="rb-oklar" aria-label="Konu listesi sayfaları">';
+    foreach ([[$sayfa > 1, $sayfa - 1, '‹', 'Daha yeniler'], [$sayfa < $son, $sayfa + 1, '›', 'Daha eskiler']] as [$var, $no, $im, $ad]) {
+        if ($var) echo '<a href="'.esc_url(get_pagenum_link($no, false)).'" title="'.$ad.'" aria-label="'.$ad.'">'.$im.'</a>';
+        else echo '<span aria-hidden="true">'.$im.'</span>';
+        if ($im === '‹') echo rb_orta_logo();
+    }
+    echo '</nav>';
 }

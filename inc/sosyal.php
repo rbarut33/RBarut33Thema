@@ -54,7 +54,7 @@ add_action('rest_api_init', function () {
             $yoksay = rb_liste($ben, 'rb_yoksay');
             foreach ($wpdb->get_results($wpdb->prepare("SELECT user_id, MAX(id) AS son FROM $t WHERE hedef=%d GROUP BY user_id", $ben)) as $r) {
                 $u = get_userdata($r->user_id);
-                if ($u && !in_array((int) $r->user_id, $yoksay, true)) $c['ozeller'][] = ['id' => (int) $r->user_id, 'ad' => $u->display_name, 'son' => (int) $r->son];
+                if ($u && !in_array((int) $r->user_id, $yoksay, true) && !in_array((int) $r->user_id, rb_blok_ilgili($ben), true)) $c['ozeller'][] = ['id' => (int) $r->user_id, 'ad' => $u->display_name, 'son' => (int) $r->son];
             }
         }
         return $c;
@@ -75,9 +75,22 @@ add_action('wp_enqueue_scripts', function () {
 
 /* ---- Popüler / rastgele konular ---- */
 add_action('wp_head', function () {
-    if (!is_singular('post') || current_user_can('manage_options')) return;
+    if (!is_singular('post') || is_preview()) return;
     $id = get_queried_object_id();
+    /* Görevliler ve yazının kendi yazarı sayılmaz. */
+    $ben = get_current_user_id() ?: rb_cihaz_sahibi();
+    if ($ben && ($ben === (int) get_post_field('post_author', $id) || user_can($ben, 'manage_options') || user_can($ben, 'edit_others_posts') || rb_rutbe($ben) >= 2)) return;
     update_post_meta($id, 'rb_okunma', (int) get_post_meta($id, 'rb_okunma', true) + 1);
+});
+/* Görevli ve yazarların cihazı, oturum kapalıyken de tanınsın diye imzalı çerez. */
+function rb_cihaz_sahibi() {
+    $p = explode('|', (string) wp_unslash($_COOKIE['rb_cihaz'] ?? ''));
+    return (count($p) === 2 && hash_equals(wp_hash('rb_cihaz|'.(int) $p[0]), $p[1])) ? (int) $p[0] : 0;
+}
+add_action('init', function () {
+    $ben = get_current_user_id();
+    if (!$ben || headers_sent() || rb_cihaz_sahibi() === $ben || (!user_can($ben, 'edit_posts') && rb_rutbe($ben) < 2)) return;
+    setcookie('rb_cihaz', $ben.'|'.wp_hash('rb_cihaz|'.$ben), time() + YEAR_IN_SECONDS, COOKIEPATH ?: '/', COOKIE_DOMAIN, is_ssl(), true);
 });
 function rb_rastgele_git() {
     $p = get_posts(['numberposts' => 1, 'orderby' => 'rand', 'post_status' => 'publish', 'has_password' => false]);
@@ -97,21 +110,21 @@ function rb_konu_listesi($baslik, $yazilar, $birim) {
 
 /* Yalnızca web yorumları sayılır (son 30 gün); sohbet mesajları girmez. Yönetici sıralamaya girmez. */
 function rb_en_iyi_uyeler() {
-    $s = get_transient('rb_en_yorum');
+    $s = get_transient('rb_en_yorum2');
     if ($s !== false) return $s;
     global $wpdb;
     $tarih = gmdate('Y-m-d H:i:s', time() - 30 * DAY_IN_SECONDS);
     $s = [];
     foreach ($wpdb->get_results($wpdb->prepare("SELECT user_id AS u, COUNT(*) AS n FROM {$wpdb->comments} WHERE comment_approved='1' AND comment_type='comment' AND user_id>0 AND comment_date_gmt>%s GROUP BY user_id ORDER BY n DESC LIMIT 20", $tarih)) as $r) {
-        if (!get_userdata($r->u) || user_can($r->u, 'manage_options') || rb_engelli($r->u)) continue;
+        if (!get_userdata($r->u) || user_can($r->u, 'manage_options') || user_can($r->u, 'edit_others_posts') || rb_rutbe($r->u) >= 2 || rb_engelli($r->u)) continue;
         $s[(int) $r->u] = (int) $r->n;
         if (count($s) === 3) break;
     }
-    set_transient('rb_en_yorum', $s, 10 * MINUTE_IN_SECONDS);
+    set_transient('rb_en_yorum2', $s, 10 * MINUTE_IN_SECONDS);
     return $s;
 }
-add_action('transition_comment_status', function () { delete_transient('rb_en_yorum'); });
-add_action('comment_post', function () { delete_transient('rb_en_yorum'); });
+add_action('transition_comment_status', function () { delete_transient('rb_en_yorum2'); });
+add_action('comment_post', function () { delete_transient('rb_en_yorum2'); });
 
 function rb_kesfet() {
     echo '<div class="rb-kesfet">';

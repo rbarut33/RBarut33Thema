@@ -19,42 +19,37 @@ if (!in_array($islem, ['giris', 'kayit', 'parola'], true) || ($islem === 'kayit'
 $yt = in_array($bu, ['chat', 'mesajlar'], true) || preg_match('/rb_sayfa=(chat|mesajlar)/', $don);
 $basliklar = ['giris' => $yt ? 'YouTube Sohbet Girişi' : 'Üye Girişi', 'kayit' => 'Üye Ol', 'parola' => 'Parolamı Unuttum'];
 $not = rb_giris_not();
+$onay = (isset($_GET['islem']) && $_GET['islem'] === 'onay' && isset($_GET['a'])) ? sanitize_text_field(wp_unslash($_GET['a'])) : '';
+if ($yt) rb_yt_akis();
 ?>
 <div class="rb-giris">
   <?php echo rb_logo(); ?>
-  <h2><?php echo esc_html($basliklar[$islem]); ?></h2>
+  <h2><?php echo esc_html($onay ? 'Hesap Doğrulama' : $basliklar[$islem]); ?></h2>
   <?php if ($yt): ?>
   <p><a class="rb-abone-btn rb-parla" href="<?php echo esc_url(RB_YT_KANAL.'?sub_confirmation=1'); ?>" target="_blank" rel="noopener">▶ Abone ol</a></p>
-  <p>Yalnızca abonelere özel. Web üyeliği sohbeti açmaz.</p>
+  <p>Abonelere özel sohbet. Üye ol, hemen katıl.</p>
   <?php endif; ?>
   <?php if ($not): ?><p class="rb-giris-not<?php echo $not[1] ? ' iyi' : ''; ?>" role="alert"><?php echo esc_html($not[0]); ?></p><?php endif; ?>
-  <?php if ($uye): $id = get_current_user_id(); $ceza = rb_ceza_aktif($id, ['yasak', 'at']); ?>
+  <?php if ($onay && !($not && $not[1])): ?>
+    <?php /* Bağlantı açılınca kendiliğinden doğrulanır. Betik çalıştırmayan e-posta tarayıcıları tetikleyemez. */ ?>
+    <form class="rb-giris-form rb-uye-kutu" id="rb-dogrula" method="post" action="<?php echo esc_url(add_query_arg(['islem' => 'onay', 'a' => $onay], rb_url('giris'))); ?>">
+      <?php wp_nonce_field('rb_giris'); ?><input type="hidden" name="rb_giris_islem" value="onay"><input type="hidden" name="rb_anahtar" value="<?php echo esc_attr($onay); ?>">
+      <?php if (!$not): ?><p>Hesabınız doğrulanıyor…</p><?php endif; ?>
+      <noscript><button type="submit" class="rb-abone-btn">✔ Hesabımı doğrula</button></noscript>
+    </form>
+    <?php if (!$not): ?><script>document.getElementById('rb-dogrula').submit();</script><?php endif; ?>
+  <?php elseif ($onay): ?>
+  <?php elseif ($uye): $id = get_current_user_id(); $ceza = rb_ceza_aktif($id, ['yasak', 'at']); ?>
     <?php if ($ceza || rb_ip_yasakli()): ?>
       <h3>Sohbete erişimin kapalı.</h3>
       <?php if ($ceza): ?><p><?php echo esc_html(($ceza->bitis ? 'Bitiş: '.wp_date('d.m.Y H:i', $ceza->bitis) : 'Süresiz').($ceza->sebep ? ' · Sebep: '.$ceza->sebep : '')); ?></p><?php endif; ?>
-    <?php elseif (get_user_meta($id, 'rb_sohbet_istek', true)): ?>
-      <h3>İsteğin alındı, onay bekliyor.</h3>
     <?php else: ?>
-      <form method="post"><?php wp_nonce_field('rb_erisim'); ?><input type="hidden" name="rb_erisim" value="1"><button class="rb-abone-btn">🔑 Sohbet erişimi iste</button></form>
+      <h3>Sohbete erişimin kapalı.</h3>
     <?php endif; ?>
     <p><a class="rb-cip" href="<?php echo esc_url(rb_url('web')); ?>">Siteye dön</a> <a class="rb-cip" href="<?php echo esc_url(wp_logout_url(rb_url('chat'))); ?>">Başka hesapla gir</a></p>
   <?php else: ?>
-    <form class="rb-giris-form" method="post" action="<?php echo esc_url(rb_giris_url($don, $islem)); ?>">
-      <?php wp_nonce_field('rb_giris'); ?><input type="hidden" name="rb_giris_islem" value="<?php echo esc_attr($islem); ?>">
-      <label><?php echo $islem === 'kayit' ? 'Kullanıcı adı' : 'Kullanıcı adı veya e-posta'; ?><input type="text" name="rb_ad" autocomplete="username" autocapitalize="none" required></label>
-      <?php if ($islem === 'kayit'): ?><label>E-posta<input type="email" name="rb_eposta" autocomplete="email" required></label><?php endif; ?>
-      <?php if ($islem === 'giris'): ?>
-      <label>Parola<input type="password" name="rb_parola" autocomplete="current-password" required></label>
-      <label class="rb-hatirla"><input type="checkbox" name="rb_hatirla" value="1" checked> Beni hatırla</label>
-      <?php endif; ?>
-      <button type="submit" class="rb-abone-btn"><?php echo $islem === 'kayit' ? 'Üye ol' : ($islem === 'parola' ? 'Bağlantı gönder' : ($yt ? 'Sohbete gir' : 'Giriş yap')); ?></button>
-    </form>
-    <p>
-      <?php if ($islem !== 'giris'): ?><a class="rb-cip" href="<?php echo esc_url(rb_giris_url($don)); ?>">Giriş yap</a><?php endif; ?>
-      <?php if ($islem !== 'kayit' && get_option('users_can_register')): ?><a class="rb-cip" href="<?php echo esc_url(rb_giris_url($don, 'kayit')); ?>">Üye ol</a><?php endif; ?>
-      <?php if ($islem !== 'parola'): ?><a class="rb-cip" href="<?php echo esc_url(rb_giris_url($don, 'parola')); ?>">Parolamı unuttum</a><?php endif; ?>
-      <a class="rb-cip" href="<?php echo esc_url(rb_url('web')); ?>">Siteye dön</a>
-    </p>
+    <div class="rb-uye-kutu"><?php rb_uye_formu($don, $yt, $islem); ?></div>
+    <p><a class="rb-cip" href="<?php echo esc_url(rb_url('web')); ?>">Siteye dön</a></p>
   <?php endif; ?>
 </div>
 <?php wp_footer(); ?>

@@ -33,12 +33,6 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         if (!j) return;
-        var rozet = document.getElementById('rb-canli-rozet');
-        if (rozet) rozet.hidden = !j.canli.canli;
-        if (j.canli.canli && oku('rb_canli_son', '') !== j.canli.oturum && ses) {
-          yaz('rb_canli_son', j.canli.oturum);
-          cal('canli'); bildiri('🔴 RBarut33 canlı yayında!', C.canliUrl);
-        }
         if (!C.ben) return;
         var gorulen = oku('rb_gorulen_' + C.ben, {}), sayi = 0, yeni = null;
         j.ozeller.forEach(function (o) {

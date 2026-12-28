@@ -11,12 +11,14 @@ add_action('customize_register', function ($wp) {
         'rb_fb_canli' => ['Facebook bağlantısı', 'text'], 'rb_fb_sayi' => ['Facebook takipçi sayısı', 'text'],
         'rb_ig_canli' => ['Instagram bağlantısı', 'text'], 'rb_ig_sayi' => ['Instagram takipçi sayısı', 'text'],
         'rb_tt_canli' => ['TikTok bağlantısı', 'text'], 'rb_tt_sayi' => ['TikTok takipçi sayısı', 'text'],
-        'rb_destek_url' => ['Destek / bağış sayfası bağlantısı', 'text'],
-        'rb_odalar' => ['Sohbet odaları (virgülle ayır)', 'text'],
+        'rb_giphy' => ['GIPHY API anahtarı (özel mesajda GIF arama)', 'text'],
+        'rb_destek_url' => ['Bağış butonunun bağlantısı', 'text'],
+        'rb_ceviri' => ['Otomatik çeviri (kişinin diline)', 'checkbox'],
+        'rb_ceviri_anahtar' => ['Google Cloud Translation API anahtarı (isteğe bağlı)', 'text'],
         'rb_yasak_kelime' => ['Sohbette yıldızlanacak kelimeler (virgülle)', 'text'],
         'rb_bakim_web' => ['Web bakım modu', 'checkbox'], 'rb_bakim_chat' => ['Sohbet bakım modu', 'checkbox'],
         'rb_bakim_mesaj' => ['Bakım mesajı', 'text'], 'rb_bakim_bitis' => ['Bakım bitiş (örn. 23:00)', 'text'],
-        'rb_yon_youtube' => ["YouTube'dan geleni sohbete gönder", 'checkbox'],
+        'rb_yon_youtube' => ["/?kaynak=youtube bağlantısı sohbeti açsın", 'checkbox'],
         'rb_yon_diger' => ['Diğer sitelerden geleni özel adrese gönder', 'checkbox'],
         'rb_yon_adres' => ['Özel yönlendirme adresi', 'text'],
     ];
@@ -24,7 +26,7 @@ add_action('customize_register', function ($wp) {
     $wp->add_control(new WP_Customize_Image_Control($wp, 'rb_kanal_foto', ['label' => 'Kanal / profil fotoğrafı', 'section' => 'rb_settings']));
     foreach ($alanlar as $id => $v) {
         $wp->add_setting($id, [
-            'default' => $id === 'rb_yon_youtube' ? 1 : ($v[1] === 'checkbox' ? 0 : ''),
+            'default' => in_array($id, ['rb_yon_youtube', 'rb_ceviri'], true) ? 1 : ($v[1] === 'checkbox' ? 0 : ''),
             'sanitize_callback' => $v[1] === 'checkbox' ? 'absint' : 'sanitize_text_field',
         ]);
         $wp->add_control($id, ['label' => $v[0], 'section' => 'rb_settings', 'type' => $v[1]]);

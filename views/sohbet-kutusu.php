@@ -1,31 +1,30 @@
 <?php $mesaj_modu = ($mod ?? 'oda') === 'ozel'; ?>
 <div class="rb-sohbet<?php echo $tam ? '' : ' rb-dar'; ?>" id="rb-sohbet">
-  <?php if ($tam): ?>
-  <aside class="rb-sol" data-panel="odalar">
-    <?php if (!$mesaj_modu): ?><h4>Odalar</h4><div id="rb-odalar"></div><?php else: ?>
-    <h4>Özel mesajlar</h4><div id="rb-ozeller"></div><?php endif; ?>
-    <div id="rb-istek-kutu" hidden><h4>Arkadaşlık istekleri</h4><div id="rb-istekler"></div></div>
-    <h4>Arkadaşlarım</h4><div id="rb-arkadaslar"></div>
+  <?php if ($tam && $mesaj_modu): ?>
+  <aside class="rb-sol" aria-label="Mesajlar">
+    <h4>Mesajlar</h4><div id="rb-ozeller"></div>
+    <div id="rb-bulunan" hidden><h4>Yeni mesaj</h4><div id="rb-kisiler"></div></div>
   </aside>
   <?php endif; ?>
   <section class="rb-pencere">
     <div class="rb-pencere-ust">
-      <?php if ($tam): ?><button type="button" class="rb-cip rb-mobil" data-ac="odalar"><?php echo $mesaj_modu ? 'Sohbetler' : 'Odalar'; ?></button><?php endif; ?>
-      <b id="rb-oda-adi">Sohbet</b>
+      <?php if ($tam && $mesaj_modu): ?><button type="button" class="rb-cip rb-mobil" id="rb-geri">‹ Geri</button><?php endif; ?>
+      <b id="rb-oda-adi"><?php echo $mesaj_modu ? 'Mesajlar' : 'Sohbet'; ?></b>
+      <?php if ($tam && !$mesaj_modu): ?><div id="rb-odalar"></div><?php endif; ?>
       <span>
-        <?php if ($tam): ?><button type="button" class="rb-cip rb-mobil" data-ac="kisiler">Üyeler</button><?php endif; ?>
+        <button type="button" class="rb-kucuk" id="rb-ses-<?php echo $mesaj_modu ? 'ozel' : 'sohbet'; ?>"></button>
+        <?php if ($tam) echo rb_dil_secici(); ?>
+        <?php if ($tam && !$mesaj_modu): ?><button type="button" class="rb-cip" data-ac="kisiler">Üyeler</button><?php endif; ?>
       </span>
     </div>
-    <div class="rb-zil-satiri">
-      <button type="button" class="rb-kucuk" id="rb-ses-sohbet">Sohbet</button>
-      <button type="button" class="rb-kucuk" id="rb-ses-ozel">Özel</button>
-    </div>
+    <?php if ($tam && rb_ceviri_acik()): ?><div id="rb-dil-sor" hidden><p>Dilin hangisi? Mesajlar bu dile çevrilecek. / Your language?</p><?php echo rb_dil_secici(); ?><button type="button" class="rb-abone-btn">Tamam / OK</button></div><?php endif; ?>
     <div id="rb-duyuru" hidden></div>
     <div id="rb-destek" hidden>
       <button type="button" class="rb-cip" id="rb-destek-kapat">Kapat</button>
       <?php if (get_theme_mod('rb_destek_url')): ?><p><a class="rb-abone-btn" href="<?php echo esc_url(get_theme_mod('rb_destek_url')); ?>">Destek ol</a></p><?php endif; ?>
       <h3>Topluluk kuralları</h3><p>Kavga, laf atma, hakaret, spam yasak.</p>
       <h3>Sohbet gizliliği</h3><p>Sohbet yalnızca onaylı üyelere açıktır. Mesajlar sunucuda saklanır. Güvenlik ve IP yasağı için son bağlantı IP adresin kaydedilir. Şikayet edilen mesajları yetkililer görür.</p>
+      <?php if (rb_ceviri_acik()): ?><p>Otomatik çeviri için başka dildeki okurlara gösterilecek mesaj metinleri (özel mesajlar dahil) Google çeviri servisine gönderilir.</p><?php endif; ?>
       <h3>Web gizliliği</h3><p>İçerikler herkese açık. Yorumun ve kullanıcı adın herkese görünür.</p>
       <h3>Kullanım şartları</h3><p>İçerik RBarut33’e aittir. Hakaret ve spam kaldırılır.</p>
     </div>
@@ -34,16 +33,29 @@
     <p id="rb-durum" role="status" hidden></p>
     <div id="rb-yanit" hidden></div>
     <div id="rb-emoji" hidden></div>
+    <?php if ($mesaj_modu): ?>
+    <div class="rb-ekler" role="toolbar" aria-label="Eklentiler">
+      <button type="button" id="rb-dosya-btn" title="Foto, GIF veya video yükle" aria-label="Foto, GIF veya video yükle">📎</button>
+      <input type="file" id="rb-dosya" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm" hidden>
+      <button type="button" id="rb-gif" title="GIF ara" aria-label="GIF ara">GIF</button>
+      <button type="button" data-bicim="*" title="Kalın" aria-label="Kalın"><b>B</b></button>
+      <button type="button" data-bicim="_" title="Eğik" aria-label="Eğik"><i>I</i></button>
+      <button type="button" data-bicim="~" title="Üstü çizili" aria-label="Üstü çizili"><s>S</s></button>
+      <button type="button" data-bicim="`" title="Kod" aria-label="Kod">&lt;/&gt;</button>
+      <button type="button" data-yazi-sec title="Yazı gönder" aria-label="Yazı gönder"><?php echo rb_ikon('yazi'); ?></button>
+    </div>
+    <?php endif; ?>
     <form id="rb-yaz" autocomplete="off">
       <button type="button" class="rb-yuvarlak" id="rb-emoji-btn" aria-label="Emoji">😊</button>
       <input id="rb-metin" maxlength="500" enterkeyhint="send" placeholder="Mesaj yaz… (/yardim)" aria-label="Mesaj">
-      <button type="submit" class="rb-abone-btn" id="rb-gonder">Gönder</button>
+      <button type="submit" class="rb-abone-btn" id="rb-gonder" title="Gönder" aria-label="Gönder"><?php echo rb_ikon('gonder'); ?></button>
     </form>
   </section>
-  <?php if ($tam): ?>
+  <?php if ($tam && !$mesaj_modu): ?>
   <aside class="rb-sag" data-panel="kisiler">
-    <h4>Şu an aktif</h4><div id="rb-aktifler"></div>
-    <h4>Üyeler ve roller</h4><div id="rb-uyeler"></div>
+    <div id="rb-istek-kutu" hidden><h4>Arkadaşlık istekleri</h4><div id="rb-istekler"></div></div>
+    <h4>Arkadaşlarım</h4><div id="rb-arkadaslar"></div>
+    <h4 id="rb-uye-baslik">Üyeler ve roller</h4><div id="rb-uyeler"></div>
   </aside>
   <?php endif; ?>
 </div>

@@ -6,6 +6,7 @@
 <?php endforeach; ?>
 </nav>
 <?php endif; ?>
+<button type="button" id="rb-yukari" aria-label="Yukarı çık" title="Yukarı çık" hidden>↑</button>
 <?php wp_footer(); ?>
 </body>
 </html>
