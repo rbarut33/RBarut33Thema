@@ -449,3 +449,53 @@ html body.rb-tema .rb-cipler>.secili,html body.rb-tema .page-numbers.current,htm
 html body.rb-tema .rb-yazi :is(button,input[type=submit],.rb-abone-btn,.rb-cip,.rb-kucuk,.rb-begen,.comment-reply-link,.rb-gecis a) {
   background:#8e0e2b!important;color:#fff!important;border-color:#b3163a!important;
 }
+
+
+/* Nihai buton renkleri: krem zemin, bordo ikon/yazı; hover koyu yeşil. */
+html body.rb-tema :is(button,input[type=submit],.rb-abone-btn,.rb-cip,.rb-kucuk,.rb-git,.page-numbers,.rb-sekme button,.rb-begen,.comment-reply-link,.rb-gecis a,.rb-hizli a):not(.rb-satir):not(.rb-ad) {
+  background:#fbf1d3!important;
+  color:#8e0e2b!important;
+  border:1px solid #d8c08c!important;
+  box-shadow:none!important;
+}
+html body.rb-tema :is(button,input[type=submit],.rb-abone-btn,.rb-cip,.rb-kucuk,.rb-git,.page-numbers,.rb-sekme button,.rb-begen,.comment-reply-link,.rb-gecis a,.rb-hizli a):not(.rb-satir):not(.rb-ad) :is(svg,i) {
+  color:#8e0e2b!important;
+  fill:currentColor!important;
+}
+html body.rb-tema :is(button,input[type=submit],.rb-abone-btn,.rb-cip,.rb-kucuk,.rb-git,.page-numbers,.rb-sekme button,.rb-begen,.comment-reply-link,.rb-gecis a,.rb-hizli a):not(.rb-satir):not(.rb-ad):hover {
+  background:#24543b!important;
+  color:#fff!important;
+  border-color:#24543b!important;
+}
+html body.rb-tema :is(button,input[type=submit],.rb-abone-btn,.rb-cip,.rb-kucuk,.rb-git,.page-numbers,.rb-sekme button,.rb-begen,.comment-reply-link,.rb-gecis a,.rb-hizli a):not(.rb-satir):not(.rb-ad):hover :is(svg,i) {
+  color:#fff!important;
+  fill:currentColor!important;
+}
+html body.rb-tema .rb-ust :is(.rb-yuvarlak,.rb-arama button,#rb-ara-btn) {
+  background:#fbf1d3!important;
+  color:#8e0e2b!important;
+  border:1px solid #d8c08c!important;
+}
+html body.rb-tema .rb-ust :is(.rb-yuvarlak,.rb-arama button,#rb-ara-btn) svg {
+  color:#8e0e2b!important;
+  fill:currentColor!important;
+}
+html body.rb-tema .rb-ust :is(.rb-yuvarlak,.rb-arama button,#rb-ara-btn):hover {
+  background:#24543b!important;
+  color:#fff!important;
+  border-color:#24543b!important;
+}
+html body.rb-tema .rb-ust :is(.rb-yuvarlak,.rb-arama button,#rb-ara-btn):hover svg {
+  color:#fff!important;
+  fill:currentColor!important;
+}
+html body.rb-tema .rb-yazi :is(button,input[type=submit],.rb-abone-btn,.rb-cip,.rb-kucuk,.rb-begen,.comment-reply-link,.rb-gecis a) {
+  background:#fbf1d3!important;
+  color:#8e0e2b!important;
+  border-color:#d8c08c!important;
+}
+html body.rb-tema .rb-yazi :is(button,input[type=submit],.rb-abone-btn,.rb-cip,.rb-kucuk,.rb-begen,.comment-reply-link,.rb-gecis a):hover {
+  background:#24543b!important;
+  color:#fff!important;
+  border-color:#24543b!important;
+}
