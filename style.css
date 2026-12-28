@@ -1010,6 +1010,7 @@ html body.rb-tema .rb-kart :is(h2,h3,p){min-width:0;overflow-wrap:anywhere}
 html body.rb-tema .rb-iki .rb-izgara .rb-kart{grid-template-columns:40% minmax(0,1fr);grid-template-rows:auto auto auto;row-gap:4px;min-width:0;align-items:start}
 html body.rb-tema .rb-iki .rb-izgara .rb-kart>.rb-kapak{grid-column:1;grid-row:1/span 3;align-self:center}
 html body.rb-tema .rb-iki .rb-izgara .rb-kart>.rb-meta{grid-column:2;grid-row:1;min-width:0;align-self:end}
+html body.rb-tema .rb-iki .rb-izgara .rb-kart>.rb-tarih{grid-column:2;grid-row:2;align-self:start}
 html body.rb-tema .rb-iki .rb-izgara .rb-kart>.rb-kart-alt{flex-wrap:nowrap;gap:4px}
 html body.rb-tema .rb-baslik-satir{display:flex;align-items:flex-start;gap:8px}
 html body.rb-tema .rb-baslik-satir h1{flex:1 1 auto;min-width:0;margin:0;color:#8e0e2b!important;font-size:clamp(20px,4.8vw,30px);font-weight:700;line-height:1.2}
