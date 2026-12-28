@@ -124,6 +124,24 @@ function rb_cevir_oge($tur, $id, $hedef) {
     return $s;
 }
 
+/* Görünen arayüz metinleri: yalnız kısa, düz metin; aynı IP saatlik 600 sınırını içerik çevirisiyle paylaşır. */
+function rb_cevir_ui_metni($metin, $hedef) {
+    $ham = trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags((string) $metin)));
+    if (!$ham || mb_strlen($ham, 'UTF-8') > 240 || !preg_match('/\p{L}{2}/u', $ham)) return null;
+    $anahtar = 'rb_c_ui_'.md5($hedef.'|'.$ham);
+    $s = get_transient($anahtar);
+    if ($s !== false) return $s;
+    $sinir = 'rb_cs_'.md5(rb_ip());
+    $n = (int) get_transient($sinir);
+    if ($n >= 600) return null;
+    set_transient($sinir, $n + 1, HOUR_IN_SECONDS);
+    $c = rb_cevir_parcalar([$ham], $hedef);
+    if ($c === null) return null;
+    $s = $c ? ['metin' => $c[0][0], 'kaynak' => $c[1]] : ['ayni' => true];
+    set_transient($anahtar, $s, 30 * DAY_IN_SECONDS);
+    return $s;
+}
+
 add_action('rest_api_init', function () {
     register_rest_route('rb/v1', '/cevir', ['methods' => 'POST', 'permission_callback' => 'rb_ceviri_acik', 'callback' => function ($q) {
         $hedef = (string) $q['hedef'];
@@ -137,6 +155,19 @@ add_action('rest_api_init', function () {
             $c = rb_cevir_oge($tur, $id, $hedef);
             if ($c === null) continue;
             $son[] = ['t' => $tur, 'id' => $id] + $c;
+        }
+        return $son;
+    }]);
+    register_rest_route('rb/v1', '/cevir-ui', ['methods' => 'POST', 'permission_callback' => 'rb_ceviri_acik', 'callback' => function ($q) {
+        $hedef = (string) $q['hedef'];
+        if (!isset(RB_DILLER[$hedef])) return rb_hata('Dil desteklenmiyor.', 400);
+        $metinler = (array) $q['metinler'];
+        if (count($metinler) > 8) return rb_hata('Bir istekte en fazla 8 arayüz metni çevrilebilir.', 400);
+        $son = []; $basla = time();
+        foreach (array_values($metinler) as $i => $metin) {
+            if (!is_string($metin) || mb_strlen($metin, 'UTF-8') > 240 || time() - $basla > 15) continue;
+            $c = rb_cevir_ui_metni($metin, $hedef);
+            if ($c && empty($c['ayni']) && isset($c['metin'])) $son[] = ['i' => $i, 'metin' => $c['metin'], 'kaynak' => $c['kaynak'] ?? ''];
         }
         return $son;
     }]);
