@@ -1309,3 +1309,21 @@ html body.rb-tema .rb-ekler button:is(:hover,:focus-visible){border:0!important;
 .rb-facebook-baslik p{margin:3px 0;color:var(--soluk)}
 .rb-facebook-akis{width:100%;min-height:680px;border:0;background:var(--yuzey)}
 @media(max-width:700px){.rb-facebook-baslik{gap:12px}.rb-facebook-baslik>img{width:72px;height:72px}.rb-platform-liste>a{grid-template-columns:32px minmax(0,1fr) auto;gap:8px;padding:7px 8px}}
+
+
+/* Arkadaşlar: kullanıcı adıyla ekleme ve kişisel davet baloncuğu. */
+.rb-arkadas-araclar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.rb-arkadas-ara{flex:1 1 260px;min-width:0}
+.rb-arkadas-ara>label{display:block;margin:0 0 5px;font-weight:700}
+.rb-arkadas-ara>div{display:flex;gap:6px;min-width:0}
+.rb-arkadas-ara input{flex:1;min-width:0}
+.rb-arkadas-ara button,.rb-davet-baloncuk>button{flex:none;padding:8px 12px;border:1px solid var(--bordo);background:#fff;color:var(--bordo)}
+.rb-davet-ac{display:grid;place-items:center;width:42px;height:42px;flex:none;border:1px solid var(--bordo);background:#fff;color:var(--bordo);font-size:22px}
+.rb-davet-dialog{width:min(440px,calc(100% - 28px));max-width:none;padding:0;border:1px solid var(--bordo);background:transparent;color:var(--yazi)}
+.rb-davet-dialog::backdrop{background:rgba(20,15,12,.48)}
+.rb-davet-baloncuk{position:relative;padding:20px;background:var(--yuzey,#fbf4d8);border:1px solid var(--cizgi)}
+.rb-davet-baloncuk h3{margin:0 32px 8px 0}
+.rb-davet-baloncuk p{line-height:1.5}
+.rb-davet-baloncuk input{width:100%;margin:5px 0 10px}
+.rb-davet-kapat{position:absolute;right:8px;top:7px;border:0;background:transparent;color:var(--bordo);font-size:25px}
+@media(max-width:480px){.rb-arkadas-ara>div{flex-wrap:wrap}.rb-arkadas-ara input{flex-basis:100%}.rb-arkadas-ara button{width:100%}}
