@@ -429,3 +429,23 @@ html body.rb-tema .rb-ust #rb-ara-btn:hover {
   background:var(--bordo2)!important;
   color:#fff!important;
 }
+
+
+/* Genel buton standardı: üst menüdeki sade bordo ikon görünümü tüm arayüze yayılsın. */
+html body.rb-tema :is(button,input[type=submit],.rb-abone-btn,.rb-cip,.rb-kucuk,.rb-git,.page-numbers,.rb-sekme button,.rb-begen,.comment-reply-link,.rb-gecis a,.rb-hizli a):not(.rb-satir):not(.rb-ad) {
+  appearance:none;background:var(--bordo)!important;color:#fff!important;border:1px solid var(--bordo2)!important;border-radius:10px!important;box-shadow:none!important;
+  font:inherit;font-size:13px;font-weight:600;line-height:1.2;padding:7px 10px;min-height:32px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;cursor:pointer;
+  transition:background-color .15s ease,border-color .15s ease;
+}
+html body.rb-tema :is(button,input[type=submit],.rb-abone-btn,.rb-cip,.rb-kucuk,.rb-git,.page-numbers,.rb-sekme button,.rb-begen,.comment-reply-link,.rb-gecis a,.rb-hizli a):not(.rb-satir):not(.rb-ad):hover {
+  background:var(--bordo2)!important;color:#fff!important;border-color:var(--bordo2)!important;
+}
+html body.rb-tema :is(.rb-yuvarlak,.rb-kucuk,.rb-sil) {width:34px;min-width:34px;height:34px;min-height:34px;padding:5px!important;border-radius:9px!important}
+html body.rb-tema :is(.rb-yuvarlak,.rb-kucuk,.rb-sil) svg {width:19px;height:19px}
+html body.rb-tema .rb-satir,html body.rb-tema .rb-ad {background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+html body.rb-tema .rb-cipler>.secili,html body.rb-tema .page-numbers.current,html body.rb-tema .rb-begen.secili,html body.rb-tema .rb-kucuk.secili,html body.rb-tema .rb-sekme .secili {
+  background:var(--bordo2)!important;color:#fff!important;border-color:var(--bordo2)!important;
+}
+html body.rb-tema .rb-yazi :is(button,input[type=submit],.rb-abone-btn,.rb-cip,.rb-kucuk,.rb-begen,.comment-reply-link,.rb-gecis a) {
+  background:#8e0e2b!important;color:#fff!important;border-color:#b3163a!important;
+}
