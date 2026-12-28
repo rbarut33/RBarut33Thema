@@ -183,13 +183,16 @@
     okuma.style.width = (t > 0 ? Math.min(100, h.scrollTop / t * 100) : 0) + '%';
   }, { passive: true });
 
-  var boyut = 17;
-  try { boyut = +localStorage.getItem('rb_boyut') || 17; } catch (e) {}
-  function uygula() { document.documentElement.style.setProperty('--okuma', boyut + 'px'); }
+  var normalBoyut = 17, boyut = normalBoyut;
+  try { boyut = +localStorage.getItem('rb_boyut') || normalBoyut; } catch (e) {}
+  function uygula() {
+    document.documentElement.style.setProperty('--okuma', boyut + 'px');
+    document.documentElement.style.setProperty('--rb-satir', (boyut * 1.75) + 'px');
+  }
   uygula();
   document.querySelectorAll('[data-boyut]').forEach(function (d) {
     d.onclick = function () {
-      boyut = Math.max(14, Math.min(24, boyut + +d.dataset.boyut)); uygula();
+      boyut = +d.dataset.boyut === 0 ? normalBoyut : Math.max(14, Math.min(24, boyut + +d.dataset.boyut)); uygula();
       try { localStorage.setItem('rb_boyut', boyut); } catch (e) {}
     };
   });

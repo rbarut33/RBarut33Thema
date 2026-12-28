@@ -147,6 +147,12 @@ add_action('template_redirect', function () {
 add_filter('get_comment_author_url', function ($url, $id, $c) {
     return (!is_admin() && $c && $c->user_id) ? rb_uye_url($c->user_id) : $url;
 }, 10, 3);
+add_filter('get_avatar', function ($html, $id_or_email, $size, $default, $alt, $args) {
+    if (is_admin() || !is_singular() || !($id_or_email instanceof WP_Comment) || !$id_or_email->user_id) return $html;
+    $durum = rb_durum((int) $id_or_email->user_id);
+    $etiket = ['online' => 'Çevrim içi', 'offline' => 'Çevrimdışı', 'dnd' => 'Rahatsız etmeyin'][$durum];
+    return '<span class="rb-yorum-avatar-durum" title="'.esc_attr($etiket).'">'.$html.'<i class="rb-durum-nokta rb-durum-'.esc_attr($durum).'" aria-label="'.esc_attr($etiket).'"></i></span>';
+}, 10, 6);
 /* Yorumda adın yanında arkadaş ekle ve mesaj simgeleri. */
 add_filter('get_comment_author_link', function ($html, $ad, $id) {
     if (is_admin() || is_feed() || !is_singular()) return $html;

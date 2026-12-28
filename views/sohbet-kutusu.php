@@ -3,6 +3,13 @@
   <?php if ($tam && $mesaj_modu): ?>
   <aside class="rb-sol" aria-label="Mesajlar">
     <h4>Mesajlar</h4><div id="rb-ozeller"></div>
+    <details class="rb-mesaj-ayar" id="rb-mesaj-ayar"><summary>Mesaj ayarları</summary>
+      <label><input type="checkbox" data-mesaj-ayar="onizleme" checked> Son mesaj önizlemesini göster</label>
+      <label><input type="checkbox" data-mesaj-ayar="sira" checked> Sıra bilgisini göster</label>
+      <label><input type="checkbox" data-mesaj-ayar="ses" checked> Özel mesaj sesi</label>
+      <small>Bir konuşmayı sola kaydırarak gizleyebilir, sağa kaydırarak yalnızca kendi listenizden silebilirsiniz.</small>
+    </details>
+    <h4 id="rb-gizli-baslik" hidden>Gizli mesajlar</h4><div id="rb-gizliler" hidden></div>
     <div id="rb-bulunan" hidden><h4>Yeni mesaj</h4><div id="rb-kisiler"></div></div>
   </aside>
   <?php endif; ?>

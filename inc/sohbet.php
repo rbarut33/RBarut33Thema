@@ -87,12 +87,24 @@ function rb_liste_degistir($uid, $anahtar, $kisi, $ekle) {
     if ($ekle) $l[] = $kisi;
     update_user_meta($uid, $anahtar, array_values($l));
 }
+function rb_durum($id) {
+    $tercih = sanitize_key((string) get_user_meta($id, 'rb_durum', true));
+    if ($tercih === 'offline') return 'offline';
+    if ($tercih === 'dnd') return 'dnd';
+    return (int) get_user_meta($id, 'rb_son', true) > time() - 30 ? 'online' : 'offline';
+}
+function rb_durum_html($id) {
+    $durum = rb_durum($id);
+    $etiket = ['online' => 'Çevrim içi', 'offline' => 'Çevrimdışı', 'dnd' => 'Rahatsız etmeyin'][$durum];
+    return '<span class="rb-presence rb-presence-'.esc_attr($durum).'" role="status"><i aria-hidden="true"></i>'.esc_html($etiket).'</span>';
+}
 function rb_kisi($id) {
     static $c = [];
     if (isset($c[$id])) return $c[$id];
     $u = get_userdata($id);
     if (!$u) return null;
     $yt = get_user_meta($id, 'rb_yt_rol', true);
+    $durum = rb_durum($id);
     return $c[$id] = [
         'id' => (int) $id,
         'ad' => $u->display_name,
@@ -100,14 +112,15 @@ function rb_kisi($id) {
         'foto' => rb_foto($id),
         'rutbe' => rb_rutbe($id),
         'rol' => $yt && $yt !== 'abone' ? RB_YT_ROL[$yt] : '',
-        'aktif' => (int) get_user_meta($id, 'rb_son', true) > time() - 30,
+        'aktif' => $durum !== 'offline',
+        'durum' => $durum,
     ];
 }
 function rb_kisiler($ids) { return array_values(array_filter(array_map('rb_kisi', $ids))); }
 
 add_action('rest_api_init', function () {
     $uye = function () { return is_user_logged_in() && rb_onayli(get_current_user_id()); };
-    $yol = ['yukle' => ['POST', 'rb_api_yukle'], 'kisiler' => ['GET', 'rb_api_kisiler'], 'akis' => ['GET', 'rb_api_akis'], 'mesaj' => ['POST', 'rb_api_yaz'], 'arkadas' => ['POST', 'rb_api_arkadas'], 'yonet' => ['POST', 'rb_api_yonet'], 'sikayet' => ['POST', 'rb_api_sikayet'], 'yoksay' => ['POST', 'rb_api_yoksay']];
+    $yol = ['yukle' => ['POST', 'rb_api_yukle'], 'kisiler' => ['GET', 'rb_api_kisiler'], 'akis' => ['GET', 'rb_api_akis'], 'mesaj' => ['POST', 'rb_api_yaz'], 'konusma' => ['POST', 'rb_api_konusma'], 'arkadas' => ['POST', 'rb_api_arkadas'], 'yonet' => ['POST', 'rb_api_yonet'], 'sikayet' => ['POST', 'rb_api_sikayet'], 'yoksay' => ['POST', 'rb_api_yoksay']];
     foreach ($yol as $ad => $v) register_rest_route('rb/v1', '/'.$ad, ['methods' => $v[0], 'callback' => $v[1], 'permission_callback' => $uye]);
     register_rest_route('rb/v1', '/sil/(?P<id>\d+)', ['methods' => 'POST', 'callback' => 'rb_api_sil', 'permission_callback' => $uye]);
 });
@@ -120,6 +133,9 @@ function rb_api_akis(WP_REST_Request $q) {
     update_user_meta($ben, 'rb_ip', rb_ip());
     $son = absint($q['son']);
     $ozel = absint($q['ozel']);
+    $silinen_konusmalar = (array) get_user_meta($ben, 'rb_silinmis_konusmalar', true);
+    $silme_esigi = $ozel ? absint($silinen_konusmalar[$ozel] ?? 0) : 0;
+    $son = max($son, $silme_esigi);
     $oda = sanitize_title((string) $q['oda']);
     if (!isset(rb_odalar()[$oda])) $oda = array_key_first(rb_odalar());
     $kosul = $ozel
@@ -144,18 +160,31 @@ function rb_api_akis(WP_REST_Request $q) {
     }
     $aktif = get_users(['meta_key' => 'rb_son', 'meta_value' => time() - 30, 'meta_compare' => '>', 'meta_type' => 'NUMERIC', 'fields' => 'ID', 'number' => 100]);
     $yeni = [];
+    $gizliler = [];
+    $gizli_ids = rb_liste($ben, 'rb_gizli_konusmalar');
     $konusmalar = $wpdb->get_results($wpdb->prepare("SELECT IF(user_id=%d, hedef, user_id) AS kisi, MAX(IF(hedef=%d, id, 0)) AS son, MAX(id) AS en_son FROM $t WHERE hedef=%d OR (user_id=%d AND hedef>0) GROUP BY kisi ORDER BY en_son DESC", $ben, $ben, $ben, $ben));
     foreach ($konusmalar as $r) {
         if (in_array((int) $r->kisi, $yoksay, true) || in_array((int) $r->kisi, rb_blok_ilgili($ben), true)) continue;
+        if ((int) $r->en_son <= absint($silinen_konusmalar[(int) $r->kisi] ?? 0)) continue;
         $k = rb_kisi($r->kisi);
-        if ($k) $yeni[] = $k + ['son' => (int) $r->son];
+        if ($k) {
+            $son_mesaj = $wpdb->get_row($wpdb->prepare("SELECT user_id, metin FROM $t WHERE id=%d", (int) $r->en_son));
+            $k['son'] = (int) $r->son;
+            $k['en_son'] = (int) $r->en_son;
+            $k['son_gonderen_id'] = $son_mesaj ? (int) $son_mesaj->user_id : 0;
+            $k['son_gonderen'] = !$son_mesaj || (int) $son_mesaj->user_id === $ben ? 'Sen' : $k['ad'];
+            $k['son_metni'] = $son_mesaj ? mb_substr(wp_strip_all_tags($son_mesaj->metin), 0, 120) : '';
+            $k['sira'] = $son_mesaj && (int) $son_mesaj->user_id !== $ben ? 'Sıra sende' : 'Sıra onda';
+            if (in_array((int) $r->kisi, $gizli_ids, true)) $gizliler[] = $k;
+            else $yeni[] = $k;
+        }
     }
     $ceza = rb_ceza_aktif($ben, ['sustur']);
     $uyari = rb_ceza_aktif($ben, ['uyari']);
     $uyeler = get_users(['fields' => 'ID', 'number' => 300, 'orderby' => 'registered', 'order' => 'DESC']);
     $uyeler = array_unique(array_merge(get_users(['role' => 'administrator', 'fields' => 'ID']), $uyeler));
     $liste = array_values(array_filter(rb_kisiler($uyeler), function ($k) { return rb_onayli($k['id']); }));
-    usort($liste, function ($a, $b) { return [$b['rutbe'], $b['aktif'], $a['ad']] <=> [$a['rutbe'], $a['aktif'], $b['ad']]; });
+    usort($liste, function ($a, $b) { $sirala = ['online' => 0, 'dnd' => 1, 'offline' => 2]; return [$sirala[$a['durum']] ?? 2, $a['rutbe'], $a['ad']] <=> [$sirala[$b['durum']] ?? 2, $b['rutbe'], $b['ad']]; });
     /* Görebildiğim mesajlardan sonradan düzenlenenler. */
     $duzenlenen = [];
     $d = array_keys((array) get_option('rb_duzenlenen', []));
@@ -172,8 +201,10 @@ function rb_api_akis(WP_REST_Request $q) {
         'arkadaslar' => rb_kisiler(rb_liste($ben, 'rb_arkadas')),
         'istekler' => rb_kisiler(rb_liste($ben, 'rb_istek')),
         'ozeller' => $yeni,
+        'gizliler' => $gizliler,
         'yoksay' => $yoksay,
         'oda' => rb_oda_ayar($oda),
+        'durum' => rb_durum($ben),
         'susturma' => $ceza ? ['bitis' => (int) $ceza->bitis, 'sebep' => $ceza->sebep] : null,
         'uyari' => $uyari ? ['id' => (int) $uyari->id, 'sebep' => $uyari->sebep] : null,
     ];
@@ -297,6 +328,28 @@ function rb_api_sil(WP_REST_Request $q) {
     return ['ok' => true];
 }
 
+/* Konuşmayı yalnızca bu kullanıcının listesinde gizle veya sil; karşı tarafın kopyasına dokunulmaz. */
+function rb_api_konusma(WP_REST_Request $q) {
+    global $wpdb;
+    $ben = get_current_user_id();
+    $kisi = absint($q['id']);
+    $islem = sanitize_key((string) $q['islem']);
+    if (!$kisi || $kisi === $ben || !get_userdata($kisi) || !in_array($islem, ['gizle', 'ac', 'sil'], true)) return rb_hata('Konuşma işlemi geçersiz.', 400);
+    $t = rb_t('mesaj');
+    $kosul = $wpdb->prepare('((user_id=%d AND hedef=%d) OR (user_id=%d AND hedef=%d))', $ben, $kisi, $kisi, $ben);
+    $en_son = (int) $wpdb->get_var("SELECT MAX(id) FROM $t WHERE $kosul");
+    if (!$en_son) return rb_hata('Konuşma bulunamadı.', 404);
+    if ($islem === 'gizle') rb_liste_degistir($ben, 'rb_gizli_konusmalar', $kisi, true);
+    elseif ($islem === 'ac') rb_liste_degistir($ben, 'rb_gizli_konusmalar', $kisi, false);
+    else {
+        $silinen = (array) get_user_meta($ben, 'rb_silinmis_konusmalar', true);
+        $silinen[$kisi] = max(absint($silinen[$kisi] ?? 0), $en_son);
+        update_user_meta($ben, 'rb_silinmis_konusmalar', $silinen);
+        rb_liste_degistir($ben, 'rb_gizli_konusmalar', $kisi, false);
+    }
+    return ['ok' => true];
+}
+
 function rb_api_sikayet(WP_REST_Request $q) {
     global $wpdb;
     $t = rb_t('mesaj');
@@ -360,6 +413,7 @@ function rb_sohbet_kutusu($tam = true, $mod = 'oda') {
         'giphy' => $mod === 'ozel' ? (string) get_theme_mod('rb_giphy') : '',
         'mesajUrl' => esc_url_raw(rb_url('mesajlar')),
         'kisi' => $mod === 'ozel' ? absint($_GET['kisi'] ?? 0) : 0,
+        'durum' => rb_durum($ben),
     ]);
     include get_template_directory().'/views/sohbet-kutusu.php';
 }

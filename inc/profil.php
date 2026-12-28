@@ -59,6 +59,8 @@ function rb_profil_bilgi_kaydet($id, array $p) {
     update_user_meta($id, 'rb_gorunurluk', in_array($g, ['herkes', 'arkadaslar', 'gizli'], true) ? $g : 'herkes');
     $mi = sanitize_key($p['mesaj_izni'] ?? 'herkes');
     update_user_meta($id, 'rb_mesaj_izni', array_key_exists($mi, rb_mesaj_izinleri()) ? $mi : 'herkes');
+    $durum = sanitize_key($p['durum'] ?? 'oto');
+    update_user_meta($id, 'rb_durum', in_array($durum, ['oto', 'dnd', 'offline'], true) ? $durum : 'oto');
     $dil = sanitize_key($p['dil'] ?? 'oto');
     update_user_meta($id, 'rb_dil', isset(RB_DILLER[$dil]) || $dil === 'kapali' ? $dil : 'oto');
     if (current_user_can('edit_posts')) rb_bagis_kaydet($id, $p['bagis'] ?? '');
@@ -107,10 +109,15 @@ function rb_profil_formu($id) {
     echo '<label>Profilimi kim görsün<select name="gorunurluk">';
     foreach (['herkes' => 'Herkese açık', 'arkadaslar' => 'Yalnızca arkadaşlarım', 'gizli' => 'Kapalı'] as $k => $v) echo '<option value="'.$k.'"'.selected($k, $g, false).'>'.$v.'</option>';
     echo '</select></label>';
+    echo '<div class="rb-mesaj-ayar"><h4>Mesaj ve çevrim içi durumu</h4>';
     $mi = get_user_meta($id, 'rb_mesaj_izni', true) ?: 'herkes';
     echo '<label>Bana özel mesaj kimler yazsın<select name="mesaj_izni">';
     foreach (rb_mesaj_izinleri() as $k => $v) echo '<option value="'.$k.'"'.selected($k, $mi, false).'>'.$v.'</option>';
     echo '</select></label>';
+    $durum = get_user_meta($id, 'rb_durum', true) ?: 'oto';
+    echo '<label>Durumum<select name="durum">';
+    foreach (['oto' => 'Otomatik (aktifken çevrim içi)', 'dnd' => 'Rahatsız etmeyin', 'offline' => 'Çevrimdışı'] as $k => $v) echo '<option value="'.$k.'"'.selected($k, $durum, false).'>'.$v.'</option>';
+    echo '</select></label><small>Rahatsız etmeyin ve çevrimdışı durumunda sesli ve anlık mesaj uyarıları gösterilmez.</small></div>';
     $dil = get_user_meta($id, 'rb_dil', true) ?: 'oto';
     echo '<label>Dilim (çeviri)<select name="dil" class="rb-dil-profil">';
     foreach (['oto' => 'Cihaz dili'] + RB_DILLER + ['kapali' => 'Çeviri kapalı'] as $k => $v) echo '<option value="'.esc_attr($k).'"'.selected($k, $dil, false).'>'.esc_html($v).'</option>';

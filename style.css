@@ -1,6 +1,6 @@
 /*
 Theme Name: RBarut33
-Version: 6.24.13
+Version: 6.24.14
 Description: Krem, bordo ve altın sarısı, video platformu düzeninde site, YouTube bölümü ve üyelere özel sohbet.
 Text Domain: rbarut33
 Update URI: https://github.com/rbarut33/RBarut33Thema
@@ -1103,3 +1103,45 @@ html body.rb-tema .rb-yeni-eski>a:is(:hover,:focus-visible) b{color:#14532d!impo
 html body.rb-tema .rb-yeni-eski>a:is(:hover,:focus-visible) .rb-pencerecik>span{color:#14532d!important}
 html body.rb-tema .rb-yeni-eski>.rb-yok{opacity:.35}
 @media(max-width:480px){html body.rb-tema .rb-iki .rb-izgara .rb-kart{grid-template-columns:40% minmax(0,1fr)!important;gap:2px 6px!important;padding:4px 0!important}html body.rb-tema .rb-kart-yazar{max-width:9ch}html body.rb-tema .rb-kart .rb-kart-icon{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important}}
+
+
+/* 6.24.14: yazı boyutu sıfırlama, yazı satırları ve durum göstergeleri */
+html body.rb-tema .rb-yazi-duzen{grid-template-columns:minmax(0,1fr)!important;gap:0!important;justify-content:stretch}
+html body.rb-tema .rb-yazi-duzen>.rb-yazi{width:100%;max-width:none;border:0!important;border-radius:0!important;box-shadow:none!important;padding:16px 18px;background:#fbf4d8!important}
+html body.rb-tema .rb-yazi-duzen .rb-yazi .rb-icerik{--rb-satir:calc(var(--okuma,17px)*1.75);line-height:1.75!important;background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--rb-satir) - 1px),rgba(0,0,0,.22) calc(var(--rb-satir) - 1px) var(--rb-satir))!important;background-size:100% var(--rb-satir)!important;border:0!important;border-left:1px solid rgba(0,0,0,.38)!important;margin:0;padding:0 0 0 16px}
+html body.rb-tema .rb-yazi-duzen .rb-yazi .rb-icerik :is(p,ul,ol,li,h2,h3,h4){line-height:1.75!important}
+html body.rb-tema .rb-yazi-duzen .rb-yazi .rb-icerik :is(p,ul,ol,h2,h3,h4){margin-bottom:var(--rb-satir)}
+html body.rb-tema .rb-yazi .rb-araclar .rb-boyut-sifirla{font-size:12px;font-weight:700}
+
+/* Durum ışığı: avatarın altında; çevrimiçi yeşil, çevrimdışı gri, rahatsız etmeyin kırmızı. */
+.rb-avatar-durum,.rb-yorum-avatar-durum{position:relative;display:inline-grid;flex:none;line-height:0;vertical-align:middle}
+.rb-avatar-durum>.rb-avatar{display:block}
+.rb-yorum-avatar-durum .avatar{display:block;margin:0!important}
+.rb-durum-nokta{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border:2px solid #fbf4d8;border-radius:50%!important;background:#858585;z-index:2}
+.rb-durum-online{background:#198b45}.rb-durum-offline{background:#858585}.rb-durum-dnd{background:#d21f36}
+.rb-yorum-avatar-durum .rb-durum-nokta{width:12px;height:12px;right:1px;bottom:1px}
+.rb-uye-offline{filter:grayscale(.85);opacity:.62}
+.rb-uye-online{filter:none;opacity:1}
+.rb-uye-durum{padding:5px 8px;margin:8px 0 2px;border-bottom:1px solid rgba(142,14,43,.2);font-size:12px}
+.rb-uye-durum-online{color:#198b45}.rb-uye-durum-dnd{color:#c51931}.rb-uye-durum-offline{color:#777}
+
+/* Özel konuşma satırları: okunur önizleme, sıra ve görünür yönetim eylemleri. */
+.rb-konusma-satiri{align-items:flex-start;position:relative;gap:7px;padding:8px 5px;border-bottom:1px solid rgba(142,14,43,.16)}
+.rb-konusma-bilgi{display:block;flex:1;min-width:0}
+.rb-konusma-bilgi>.rb-isim{display:block;font-weight:700}
+.rb-konusma-onizleme,.rb-konusma-sira{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;line-height:1.35}
+.rb-konusma-onizleme{color:var(--soluk)}.rb-konusma-sira{color:#8e0e2b;font-weight:600}
+.rb-konusma-eylemler{display:flex;gap:3px;flex:none}
+.rb-konusma-eylem{padding:3px 5px;border:0;background:transparent;color:#8e0e2b;font-size:11px}
+.rb-konusma-eylem:hover,.rb-konusma-eylem:focus-visible{background:#14532d!important;color:#fff!important}
+.rb-konusma-satiri[data-swiped="1"]{background:rgba(142,14,43,.12)}
+#rb-gizli-baslik{margin-top:14px;padding-top:8px;border-top:1px solid rgba(142,14,43,.35);color:#8e0e2b}
+
+/* Yeşil zeminli genel hover düğmelerinde metin beyaz; sade kart simgeleri yeşil kalır. */
+html body.rb-tema :is(button,input[type=submit],.rb-abone-btn,.rb-cip):is(:hover,:focus-visible){color:#fff!important}
+html body.rb-tema .rb-kart .rb-kart-icon:is(:hover,:focus-visible){color:#14532d!important}
+@media(max-width:700px){
+ html body.rb-tema .rb-yazi-duzen>.rb-yazi{padding:12px 10px}
+ .rb-konusma-satiri{gap:5px;padding:7px 3px}
+ .rb-konusma-eylem{padding:4px 3px}
+}

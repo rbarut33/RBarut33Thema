@@ -46,13 +46,16 @@ function rb_canli_durum($tazele = false) {
 add_action('rest_api_init', function () {
     register_rest_route('rb/v1', '/durum', ['methods' => 'GET', 'permission_callback' => '__return_true', 'callback' => function () {
         global $wpdb;
-        $c = ['canli' => rb_canli_durum(true), 'ozeller' => []];
+        $c = ['canli' => rb_canli_durum(true), 'ozeller' => [], 'dnd' => false];
         $ben = get_current_user_id();
         if ($ben && rb_onayli($ben)) {
             update_user_meta($ben, 'rb_son', time());
             $t = rb_t('mesaj');
             $yoksay = rb_liste($ben, 'rb_yoksay');
+            $silinen = (array) get_user_meta($ben, 'rb_silinmis_konusmalar', true);
+            $c['dnd'] = in_array(rb_durum($ben), ['dnd', 'offline'], true);
             foreach ($wpdb->get_results($wpdb->prepare("SELECT user_id, MAX(id) AS son FROM $t WHERE hedef=%d GROUP BY user_id", $ben)) as $r) {
+                if ((int) $r->son <= absint($silinen[(int) $r->user_id] ?? 0)) continue;
                 $u = get_userdata($r->user_id);
                 if ($u && !in_array((int) $r->user_id, $yoksay, true) && !in_array((int) $r->user_id, rb_blok_ilgili($ben), true)) $c['ozeller'][] = ['id' => (int) $r->user_id, 'ad' => $u->display_name, 'son' => (int) $r->son];
             }
