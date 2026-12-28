@@ -13,6 +13,8 @@ add_action('customize_register', function ($wp) {
         'rb_tt_canli' => ['TikTok bağlantısı', 'text'], 'rb_tt_sayi' => ['TikTok takipçi sayısı', 'text'],
         'rb_giphy' => ['GIPHY API anahtarı (özel mesajda GIF arama)', 'text'],
         'rb_destek_url' => ['Bağış butonunun bağlantısı', 'text'],
+        'rb_app_play_url' => ['RBarut33 Android uygulaması — Google Play bağlantısı', 'url'],
+        'rb_app_apk_url' => ['RBarut33 Android uygulaması — APK indirme bağlantısı', 'url'],
         'rb_ceviri' => ['Otomatik çeviri (kişinin diline)', 'checkbox'],
         'rb_ceviri_anahtar' => ['Google Cloud Translation API anahtarı (isteğe bağlı)', 'text'],
         'rb_yasak_kelime' => ['Sohbette yıldızlanacak kelimeler (virgülle)', 'text'],
@@ -27,7 +29,7 @@ add_action('customize_register', function ($wp) {
     foreach ($alanlar as $id => $v) {
         $wp->add_setting($id, [
             'default' => in_array($id, ['rb_yon_youtube', 'rb_ceviri'], true) ? 1 : ($v[1] === 'checkbox' ? 0 : ''),
-            'sanitize_callback' => $v[1] === 'checkbox' ? 'absint' : 'sanitize_text_field',
+            'sanitize_callback' => $v[1] === 'checkbox' ? 'absint' : ($v[1] === 'url' ? 'esc_url_raw' : 'sanitize_text_field'),
         ]);
         $wp->add_control($id, ['label' => $v[0], 'section' => 'rb_settings', 'type' => $v[1]]);
     }
