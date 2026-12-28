@@ -295,14 +295,17 @@
     var l = $('rb-uyeler'), baslik = $('rb-uye-baslik');
     if (!l || l.contains(document.activeElement)) return;
     l.textContent = '';
-    var arkadaslar = (veri.arkadaslar || []).filter(function (k) { return k.id !== C.ben; });
-    if (baslik) baslik.hidden = !arkadaslar.length;
-    l.hidden = !arkadaslar.length;
-    arkadaslar.sort(function (a, b) {
+    var arkadasIds = (veri.arkadaslar || []).map(function (k) { return +k.id; });
+    var uyeler = (veri.uyeler || []).filter(function (k) {
+      return +k.id !== C.ben && arkadasIds.indexOf(+k.id) < 0;
+    });
+    if (baslik) baslik.hidden = !uyeler.length;
+    l.hidden = !uyeler.length;
+    uyeler.sort(function (a, b) {
       var sira = { online: 0, dnd: 1, offline: 2 };
       return (sira[a.durum || (a.aktif ? 'online' : 'offline')] ?? 2) - (sira[b.durum || (b.aktif ? 'online' : 'offline')] ?? 2) || a.ad.localeCompare(b.ad, 'tr');
     });
-    arkadaslar.forEach(function (k) {
+    uyeler.forEach(function (k) {
       var durum = k.durum || (k.aktif ? 'online' : 'offline');
       var s = el('div', 'rb-satir rb-uye-' + durum), a = avatar(k);
       s.appendChild(durumluAvatar(k));
@@ -314,9 +317,38 @@
       l.appendChild(s);
     });
   }
+
   function panelleriCiz() {
     if (!tamSayfa) return;
-    satirlar('rb-arkadaslar', veri.arkadaslar, function (s, k) { tiklanir(s, function () { ozeleGec(k); }); });
+    var arkadasListe = (veri.arkadaslar || []).filter(function (k) { return +k.id !== C.ben; });
+    arkadasListe.sort(function (a, b) {
+      var sira = { online: 0, dnd: 1, offline: 2 };
+      return (sira[a.durum || (a.aktif ? 'online' : 'offline')] ?? 2) - (sira[b.durum || (b.aktif ? 'online' : 'offline')] ?? 2) || a.ad.localeCompare(b.ad, 'tr');
+    });
+    var arkadasKutusu = $('rb-arkadaslar');
+    if (arkadasKutusu) {
+      arkadasKutusu.textContent = '';
+      var gruplar = [
+        { durum: 'online', baslik: 'Çevrim içi' },
+        { durum: 'dnd', baslik: 'Rahatsız etmeyin' },
+        { durum: 'offline', baslik: 'Çevrim dışı' }
+      ];
+      gruplar.forEach(function (grup) {
+        var kisiler = arkadasListe.filter(function (k) { return (k.durum || (k.aktif ? 'online' : 'offline')) === grup.durum; });
+        if (!kisiler.length) return;
+        arkadasKutusu.appendChild(el('h5', 'rb-arkadas-grup-baslik', grup.baslik));
+        kisiler.forEach(function (k) {
+          var s = el('div', 'rb-satir');
+          s.appendChild(durumluAvatar(k));
+          s.appendChild(el('span', 'rb-isim', k.ad));
+          tiklanir(s, function () { ozeleGec(k); });
+          arkadasKutusu.appendChild(s);
+        });
+      });
+      var arkadasBaslik = arkadasKutusu.previousElementSibling;
+      if (arkadasBaslik) arkadasBaslik.hidden = !arkadasListe.length;
+      arkadasKutusu.hidden = !arkadasListe.length;
+    }
     konusmaSatirlari('rb-ozeller', veri.ozeller, false);
     konusmaSatirlari('rb-gizliler', veri.gizliler, true);
     if ($('rb-gizli-baslik')) $('rb-gizli-baslik').hidden = !veri.gizliler.length;
