@@ -1289,3 +1289,23 @@ html body.rb-tema .rb-pencere-ust [data-ac="kisiler"]{border:0!important;backgro
 html body.rb-tema .rb-pencere-ust [data-ac="kisiler"]:is(:hover,:focus-visible,.secili){border:0!important;background:#14532d!important;color:#fff!important}
 html body.rb-tema .rb-ekler button{border:0!important;background:transparent!important;box-shadow:none!important;color:#8e0e2b!important}
 html body.rb-tema .rb-ekler button:is(:hover,:focus-visible){border:0!important;background:#14532d!important;color:#fff!important}
+
+
+/* 6.24.31: platform bağlantıları sabit köşe çubuğu yerine yan menünün altında. */
+.rb-platform-grup .rb-platform-liste{display:grid;gap:2px}
+.rb-platform-liste>a{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;min-width:0;padding:7px 10px}
+.rb-platform-liste>a img{display:block;width:30px;height:30px;border-radius:50%;object-fit:cover}
+.rb-platform-liste>a>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb-platform-liste>a>small{font-size:11px;color:var(--soluk);white-space:nowrap}
+.rb-platform-liste>a:is(:hover,:focus-visible){background:#14532d;color:#fff}
+.rb-platform-liste>a:is(:hover,:focus-visible)>small{color:#fff}
+.rb-kanal-sekmeler{display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--cizgi);margin:0 0 16px;padding:0 0 8px}
+.rb-kanal-sekmeler a{padding:8px 14px;color:var(--yazi);white-space:nowrap}
+.rb-kanal-sekmeler a.secili{border-bottom:3px solid var(--bordo);font-weight:700}
+.rb-facebook-sayfa{max-width:1000px;margin:0 auto}
+.rb-facebook-baslik{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--cizgi);margin-bottom:18px}
+.rb-facebook-baslik>img{width:96px;height:96px;object-fit:cover;border-radius:50%}
+.rb-facebook-baslik h1{margin:0 0 4px}
+.rb-facebook-baslik p{margin:3px 0;color:var(--soluk)}
+.rb-facebook-akis{width:100%;min-height:680px;border:0;background:var(--yuzey)}
+@media(max-width:700px){.rb-facebook-baslik{gap:12px}.rb-facebook-baslik>img{width:72px;height:72px}.rb-platform-liste>a{grid-template-columns:32px minmax(0,1fr) auto;gap:8px;padding:7px 8px}}
