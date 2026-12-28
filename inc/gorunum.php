@@ -74,9 +74,10 @@ function rb_yazi_karti() {
     echo '<div class="rb-kart-alt"><span class="rb-kart-kategoriler">';
     if ($kategoriler) echo '<span class="rb-kategori-simgesi" aria-hidden="true">'.rb_ikon('etiket').'</span>';
     foreach ($kategoriler as $c) echo '<a href="'.esc_url(get_category_link($c)).'">'.esc_html($c->name).'</a>';
-    echo '</span><span class="rb-kart-actions">'.rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), $baslik, 'rb-kart-icon rb-kart-gonder');
-    echo '<button type="button" class="rb-kart-icon rb-kart-paylas" data-paylas="'.esc_url($url).'" data-baslik="'.esc_attr($baslik).'" title="Paylaş" aria-label="Yazıyı paylaş">'.rb_ikon('paylas').'</button>';
-    echo '<a class="rb-kart-icon rb-kart-yorum" href="'.esc_url($url.'#comments').'" aria-label="'.$yorum.' yorum" title="'.$yorum.' yorum">'.rb_ikon('yorum').'<span>'.esc_html(number_format_i18n($yorum)).'</span></a></span></div></div></article>';
+    echo '</span><span class="rb-kart-actions">';
+    echo '<a class="rb-kart-icon rb-kart-yorum" href="'.esc_url($url.'#comments').'" aria-label="'.$yorum.' yorum" title="'.$yorum.' yorum">'.rb_ikon('yorum').'<span>'.esc_html(number_format_i18n($yorum)).'</span></a>';
+    echo rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), $baslik, 'rb-kart-icon rb-kart-gonder');
+    echo '<button type="button" class="rb-kart-icon rb-kart-paylas" data-paylas="'.esc_url($url).'" data-baslik="'.esc_attr($baslik).'" title="Paylaş" aria-label="Yazıyı paylaş">'.rb_ikon('paylas').'</button></span></div></div></article>';
 }
 
 /* Yalnızca onaylı üyeler özel mesajla gönderebilir. */
