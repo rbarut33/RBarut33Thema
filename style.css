@@ -5,7 +5,7 @@ Description: Krem, bordo ve altın sarısı, video platformu düzeninde site, Yo
 Text Domain: rbarut33
 Update URI: https://github.com/rbarut33/RBarut33Thema
 */
-:root{--zemin:#f5f2ec;--yuzey:#fffdf9;--yuzey2:#eee8df;--cizgi:#d8cec2;--bordo:#8e0e2b;--bordo2:#6d0a21;--altin:#9b6b24;--sari:#c49a52;--yazi:#282321;--soluk:#675e58;--ust:56px;--yan:232px}
+:root{--zemin:#fbf4d8;--yuzey:#fbf4d8;--yuzey2:#fbf4d8;--cizgi:#8e0e2b;--bordo:#8e0e2b;--bordo2:#8e0e2b;--altin:#8e0e2b;--sari:#8e0e2b;--yazi:#21170f;--soluk:rgba(33,23,15,.76);--ust:56px;--yan:232px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{color-scheme:light}
@@ -987,11 +987,16 @@ html body.rb-tema .rb-oklar>span:not(.rb-orta-logo){opacity:.35}
 html body.rb-tema .rb-oklar .rb-orta-logo img{height:28px;width:auto}
 
 
-/* ---- Son rötuşlar: sabit ve dengeli tema paleti, taşmayan kartlar/etiketler ---- */
-html{background:#f5f2ec;color-scheme:light}
-html body.rb-tema{background:#f5f2ec!important;color:#282321}
-html body.rb-tema :is(.rb-ust,.rb-yan,.rb-alt,.rb-ana,.rb-kutu,.rb-sol,.rb-sag,.rb-pencere,.rb-izle-sag,.rb-kanal,.rb-platform){background-color:#fffdf9}
-html body.rb-tema :is(.rb-grup,.rb-pencere-ust,.rb-yorumlar){border-color:#d8cec2}
+/* ---- Renk ve yerleşim son düzeni: tek krem zemin, bordo vurgu ---- */
+:root{color-scheme:light}
+html,html body.rb-tema,html body.rb-tema .rb-kor{background:#fbf4d8!important;color:#21170f}
+html body.rb-tema :is(.rb-ust,.rb-yan,.rb-alt,.rb-ana,.rb-kutu,.rb-sol,.rb-sag,.rb-pencere,.rb-izle-sag,.rb-kanal,.rb-platform,.rb-yazi,.rb-yorumlar,.rb-tarih,.rb-meta){background-color:#fbf4d8}
+html body.rb-tema :is(.rb-grup,.rb-pencere-ust,.rb-yorumlar){border-color:rgba(142,14,43,.42)}
+html body.rb-tema a{color:#173b72}
+html body.rb-tema a:is(:hover,:focus-visible){color:#73a9e8!important;background-color:rgba(0,92,42,.12)!important}
+html body.rb-tema :is(button,input[type=submit],.rb-abone-btn,.rb-cip):is(:hover,:focus-visible){background-color:#14532d!important;color:#d8f3df!important}
+html body.rb-tema a[download],html body.rb-tema a[href$=".zip"],html body.rb-tema a[href*=".zip?"]{background:#fff!important;color:#173b72!important}
+html body.rb-tema a[download]:is(:hover,:focus-visible),html body.rb-tema a[href$=".zip"]:is(:hover,:focus-visible),html body.rb-tema a[href*=".zip?"]:is(:hover,:focus-visible){background:#fff!important;color:#73a9e8!important}
 html body.rb-tema :is(.rb-etiket,.rb-kart-etiketler a,.rb-cipler>*){max-width:100%;overflow-wrap:anywhere}
 html body.rb-tema .rb-yazi .rb-cipler{flex-wrap:wrap;overflow:visible;white-space:normal}
 html body.rb-tema .rb-yazi .rb-cipler>*{flex:0 1 auto;min-width:0;white-space:normal}
