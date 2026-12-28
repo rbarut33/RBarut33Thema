@@ -61,7 +61,7 @@ function rb_paylasim_bilgisi() {
 
     if (!$baslik) $baslik = $site;
     if (!$aciklama) $aciklama = get_bloginfo('description') ?: $site;
-    if (!$resim) $resim = get_site_icon_url(512);
+    /* Sosyal paylaşım görseli yatay logo olmalı; site ikonu favicon olarak ayrı kalır. */
     if (!$resim) $resim = get_template_directory_uri() . '/assets/logo-wide.png';
 
     $url = is_singular() ? get_permalink() : home_url(add_query_arg([], $GLOBALS['wp']->request ?? ''));
