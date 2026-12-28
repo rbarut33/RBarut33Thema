@@ -1921,3 +1921,16 @@ html body.rb-tema header.rb-ust .rb-ust-sol>a.rb-logo>img{
     height:auto!important;
   }
 }
+
+
+/* 6.24.97: yazı sonu önceki/sonraki gezinmesinin üst-alt boşluklarını sıfırla. */
+html body.rb-tema .rb-yazi-duzen>.rb-yazi{
+  padding-bottom:0!important;
+}
+html body.rb-tema .rb-yazi-duzen .rb-yeni-eski{
+  margin-top:0!important;
+  margin-bottom:0!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+  row-gap:0!important;
+}
