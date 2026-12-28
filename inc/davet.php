@@ -45,18 +45,3 @@ add_action('user_register', function ($uye) {
     setcookie('rb_davet', '', time() - HOUR_IN_SECONDS, COOKIEPATH ?: '/', COOKIE_DOMAIN, is_ssl(), true);
     unset($_COOKIE['rb_davet']);
 }, 20);
-
-/* Yönetim istatistikleri için davet kayıtlarını davetçi bazında grupla. */
-function rb_davet_istatistikleri() {
-    $uyeler = get_users(['meta_key' => 'rb_davet_eden', 'meta_compare' => 'EXISTS', 'number' => -1, 'orderby' => 'registered', 'order' => 'DESC']);
-    $liste = [];
-    foreach ($uyeler as $u) {
-        $eden = absint(get_user_meta($u->ID, 'rb_davet_eden', true));
-        if (!$eden) continue;
-        if (!isset($liste[$eden])) $liste[$eden] = ['adet' => 0, 'uyeler' => []];
-        $liste[$eden]['adet']++;
-        $liste[$eden]['uyeler'][] = $u;
-    }
-    uasort($liste, function ($a, $b) { return $b['adet'] <=> $a['adet']; });
-    return $liste;
-}
