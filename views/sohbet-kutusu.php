@@ -62,7 +62,7 @@
   <aside class="rb-sag" data-panel="kisiler">
     <div id="rb-istek-kutu" hidden><h4>Arkadaşlık istekleri</h4><div id="rb-istekler"></div></div>
     <h4>Arkadaşlarım</h4><div id="rb-arkadaslar"></div>
-    <h4 id="rb-uye-baslik">Üyeler ve roller</h4><div id="rb-uyeler"></div>
+    <h4 id="rb-uye-baslik" hidden>Arkadaşlar</h4><div id="rb-uyeler" hidden></div>
   </aside>
   <?php endif; ?>
 </div>
