@@ -137,7 +137,7 @@ function rb_kesfet() {
     foreach (rb_en_iyi_uyeler() as $id => $n) {
         $u = get_userdata($id);
         if (!$u) continue;
-        echo '<li class="rb-uye">'.['🏆 1', '🏆 2', '🏆 3'][$i++].' '.rb_avatar_img(rb_foto($id)).'<b>'.esc_html($u->display_name).'</b><small>'.esc_html(number_format_i18n((int) $n)).' yorum</small></li>';
+        echo '<li class="rb-uye">'.['<span aria-label="Altın kupa">🏆</span>', '<span aria-label="Gümüş kupa" style="filter:grayscale(1);">🏆</span>', '<span aria-label="Bronz madalya">🥉</span>'][$i++].' '.rb_avatar_img(rb_foto($id)).'<b>'.esc_html($u->display_name).'</b><small>'.esc_html(number_format_i18n((int) $n)).' yorum</small></li>';
     }
     if (!$i) echo '<li><small>Yazılara yorum yapan üyeler burada görünür.</small></li>';
     echo '</ol></section></div>';
