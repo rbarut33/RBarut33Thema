@@ -96,7 +96,7 @@ function rb_hesap_kaydet($id, array $p) {
 function rb_profil_formu($id) {
     $u = get_userdata($id);
     $m = function ($k) use ($id) { return esc_attr((string) get_user_meta($id, $k, true)); };
-    echo '<div class="rb-kutu rb-profil-formu"><h3>Profilim</h3>'.rb_avatar_img(rb_foto($id), 'rb-buyuk');
+    echo '<div class="rb-kutu rb-profil-formu"><h3>Profilim</h3><span class="rb-profil-avatar-durum">'.rb_avatar_img(rb_foto($id), 'rb-buyuk').rb_durum_html($id).'</span>';
     rb_form('profil', 'profil');
     echo '<label>Görünen ad<input name="ad" maxlength="40" value="'.esc_attr($u->display_name).'"></label>';
     echo '<label>Fotoğraf bağlantısı<input type="url" name="foto" placeholder="https://…" value="'.$m('rb_foto').'"></label>';

@@ -1145,3 +1145,12 @@ html body.rb-tema .rb-kart .rb-kart-icon:is(:hover,:focus-visible){color:#14532d
  .rb-konusma-satiri{gap:5px;padding:7px 3px}
  .rb-konusma-eylem{padding:4px 3px}
 }
+
+
+/* 6.24.16: durum ışığı fotoğrafın hemen altında profil alanında da görünür. */
+.rb-profil-avatar-durum{display:grid;justify-items:center;gap:5px;width:max-content;margin:6px 0 10px}
+.rb-profil-avatar-durum .rb-presence{display:inline-flex;align-items:center;gap:5px;font-size:11px;line-height:1.2;color:var(--soluk)}
+.rb-profil-avatar-durum .rb-presence>i{display:inline-block;width:9px;height:9px;border-radius:50%!important;background:#858585}
+.rb-profil-avatar-durum .rb-presence-online>i{background:#198b45}
+.rb-profil-avatar-durum .rb-presence-offline>i{background:#858585}
+.rb-profil-avatar-durum .rb-presence-dnd>i{background:#d21f36}
