@@ -1065,3 +1065,41 @@ html body.rb-tema .rb-cek-kutu li.burada{background:rgba(142,14,43,.08)}
 .rb-app-install__close{position:absolute;top:9px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:#8e0e2b;font-size:24px;line-height:1}
 .rb-app-install__close:hover{background:rgba(142,14,43,.09)}
 @media(min-width:701px){#rb-app-install{display:none!important}}
+
+
+/* Liste kartı: başlık üstte kalır; 16:9 görsel yanında metaveri ortalanır. */
+html body.rb-tema .rb-iki .rb-izgara .rb-kart{grid-template-columns:minmax(0,40%) minmax(0,1fr)!important;grid-template-rows:auto!important;gap:3px 8px!important;padding:5px 0!important;align-items:stretch!important}
+html body.rb-tema .rb-iki .rb-izgara .rb-kart>.rb-kapak{grid-column:1!important;grid-row:1!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;align-self:center!important}
+html body.rb-tema .rb-iki .rb-izgara .rb-kart>.rb-kapak img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
+html body.rb-tema .rb-kart>.rb-kart-icerik{grid-column:2!important;grid-row:1!important;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;gap:2px;min-width:0;min-height:0;height:100%}
+html body.rb-tema .rb-kart-icerik>.rb-meta{flex:0 0 auto;align-self:stretch!important;min-width:0;margin:0!important}
+html body.rb-tema .rb-kart-icerik>.rb-meta>div,html body.rb-tema .rb-kart-icerik>.rb-meta h3{min-width:0;width:100%;margin:0;text-align:left}
+html body.rb-tema .rb-kart-icerik>.rb-kart-meta{flex:1 1 auto;display:grid!important;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr)!important;align-items:center;gap:3px;width:100%;min-width:0;max-width:100%;margin:0!important;padding:0!important;font-size:11px;line-height:1.25}
+html body.rb-tema .rb-kart-byline{grid-column:2;display:flex;align-items:center;justify-self:center;gap:4px;min-width:0;max-width:100%;white-space:nowrap;color:#21170f}
+html body.rb-tema .rb-kart-yazar{display:block;max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body.rb-tema .rb-kart-tarih{flex:none;white-space:nowrap;font-style:normal}
+html body.rb-tema .rb-kart .rb-kart-yorum{grid-column:3;display:inline-flex;align-items:center;justify-self:end;gap:3px;min-width:0;margin:0;color:#8e0e2b!important;font-size:11px;line-height:1.2;text-decoration:none;white-space:nowrap}
+html body.rb-tema .rb-kart .rb-kart-yorum svg{width:15px;height:15px;flex:none}
+html body.rb-tema .rb-kart .rb-kart-yorum:is(:hover,:focus-visible){color:#14532d!important;filter:drop-shadow(0 1px 3px rgba(20,83,45,.28))}
+html body.rb-tema .rb-kart-icerik>.rb-kart-alt{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;min-width:0;max-width:100%;margin:0!important}
+html body.rb-tema .rb-kart-kategoriler{display:flex;align-items:center;gap:7px;flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap}
+html body.rb-tema .rb-kart-kategoriler>a{display:inline-block;flex:0 1 auto;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#8e0e2b!important;font-size:11px;line-height:1.3;text-decoration:none;white-space:nowrap}
+html body.rb-tema .rb-kart-kategoriler>a:is(:hover,:focus-visible){color:#14532d!important;filter:drop-shadow(0 1px 2px rgba(20,83,45,.22))}
+html body.rb-tema .rb-kart-actions{display:flex;align-items:center;justify-content:flex-end;gap:2px;flex:none}
+html body.rb-tema .rb-kart .rb-kart-icon{display:inline-grid!important;place-items:center;flex:none;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;padding:5px!important;border:0!important;border-radius:50%!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;color:#8e0e2b!important;cursor:pointer;transition:color .15s ease,transform .15s ease,filter .15s ease}
+html body.rb-tema .rb-kart .rb-kart-icon svg{display:block;width:17px;height:17px}
+html body.rb-tema .rb-kart .rb-kart-icon:is(:hover,:focus-visible){background:transparent!important;background-color:transparent!important;border:0!important;color:#14532d!important;filter:drop-shadow(0 1px 3px rgba(20,83,45,.35));transform:translateY(-1px) scale(1.04)}
+html body.rb-tema .rb-kart .rb-kart-icon:focus-visible{outline:2px solid #14532d;outline-offset:2px}
+html body.rb-tema .rb-kart .rb-kart-icon:active{transform:scale(.94)}
+
+/* Yazı altı önceki/sonraki: kayan başlık ve okların çerçevesiz, sade hali. */
+html body.rb-tema .rb-yeni-eski{gap:8px!important;margin:6px 0 20px!important;background:transparent!important}
+html body.rb-tema .rb-yeni-eski>a:not(.rb-orta-logo),html body.rb-tema .rb-yeni-eski>span:not(.rb-orta-logo){display:flex;align-items:center;gap:5px;min-width:0;width:100%;height:auto;min-height:28px;padding:0;background:transparent!important;border:0!important;box-shadow:none!important;color:#8e0e2b!important;text-decoration:none}
+html body.rb-tema .rb-yeni-eski>.eski{flex-direction:row-reverse}
+html body.rb-tema .rb-yeni-eski b{display:inline-grid;place-items:center;flex:none;width:26px;height:28px;padding:0;background:transparent!important;border:0!important;border-radius:0!important;color:#8e0e2b!important;font-size:22px;line-height:1;letter-spacing:0;transition:color .15s ease,transform .15s ease,filter .15s ease}
+html body.rb-tema .rb-yeni-eski .rb-pencerecik{display:block;flex:1;min-width:0;padding:0;background:transparent!important;border:0!important;box-shadow:none!important;overflow:hidden;white-space:nowrap}
+html body.rb-tema .rb-yeni-eski .rb-pencerecik>span{border:0!important;background:transparent!important;box-shadow:none!important;color:#21170f!important;font-size:12px}
+html body.rb-tema .rb-yeni-eski>a:is(:hover,:focus-visible) b{color:#14532d!important;filter:drop-shadow(0 1px 3px rgba(20,83,45,.35));transform:scale(1.08)}
+html body.rb-tema .rb-yeni-eski>a:is(:hover,:focus-visible) .rb-pencerecik>span{color:#14532d!important}
+html body.rb-tema .rb-yeni-eski>.rb-yok{opacity:.35}
+@media(max-width:480px){html body.rb-tema .rb-iki .rb-izgara .rb-kart{grid-template-columns:40% minmax(0,1fr)!important;gap:2px 6px!important;padding:4px 0!important}html body.rb-tema .rb-kart-yazar{max-width:9ch}html body.rb-tema .rb-kart .rb-kart-icon{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important}}
