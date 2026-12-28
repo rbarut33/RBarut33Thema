@@ -1,6 +1,6 @@
 <?php
 if (!defined('ABSPATH')) exit;
-define('RB_VERSION', '6.24.21');
+define('RB_VERSION', '6.24.22');
 require get_template_directory().'/inc/ayarlar.php';
 require get_template_directory().'/inc/app-install.php';
 require get_template_directory().'/inc/youtube.php';
