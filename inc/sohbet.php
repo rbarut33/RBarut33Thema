@@ -96,7 +96,7 @@ function rb_durum($id) {
 function rb_durum_html($id) {
     $durum = rb_durum($id);
     $etiket = ['online' => 'Çevrim içi', 'offline' => 'Çevrimdışı', 'dnd' => 'Rahatsız etmeyin'][$durum];
-    return '<span class="rb-presence rb-presence-'.esc_attr($durum).'" role="status"><i aria-hidden="true"></i>'.esc_html($etiket).'</span>';
+    return '<i class="rb-durum-nokta rb-durum-'.esc_attr($durum).'" role="img" aria-label="'.esc_attr($etiket).'"></i>';
 }
 function rb_kisi($id) {
     static $c = [];

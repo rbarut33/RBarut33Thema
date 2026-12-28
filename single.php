@@ -12,13 +12,14 @@
 <div class="rb-yazi-duzen<?php echo $yazi_mi ? '' : ' rb-tek'; ?>">
 <div class="rb-yazi-sutun">
     <?php if ($yazi_mi): ?>
-    <div class="rb-yazar rb-yazar-alani"><?php echo rb_avatar_img(rb_foto((int) get_the_author_meta('ID'))); ?>
-      <div class="rb-yazar-ad"><b><?php the_author(); ?></b><?php echo rb_takip_dugmesi((int) get_the_author_meta('ID')); ?><?php echo rb_durum_html((int) get_the_author_meta('ID')); ?></div>
+    <?php $yazar_id = (int) get_the_author_meta('ID'); ?>
+    <div class="rb-yazar rb-yazar-alani"><span class="rb-avatar-durum rb-yazar-avatar"><?php echo rb_avatar_img(rb_foto($yazar_id)).rb_durum_html($yazar_id); ?></span>
+      <div class="rb-yazar-ad"><b><?php the_author(); ?></b><?php echo rb_takip_dugmesi($yazar_id); ?></div>
       <span class="rb-araclar">
         <button type="button" class="rb-cip" data-boyut="-1" aria-label="Yazıyı küçült">A−</button>
         <button type="button" class="rb-cip" data-boyut="1" aria-label="Yazıyı büyüt">A+</button>
         <button type="button" class="rb-cip rb-boyut-sifirla" data-boyut="0" aria-label="Yazı boyutunu normale döndür" title="Normal yazı boyutu">A↺</button>
-        <?php echo rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), wp_strip_all_tags(get_the_title()), 'rb-cip'); ?>
+        <?php echo rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), wp_strip_all_tags(get_the_title()), 'rb-yazar-icon rb-yazar-gonder'); ?>
       </span>
       <?php $bagis = rb_bagis_url((int) get_the_author_meta('ID')); ?>
       <a class="rb-bagis" id="rb-destek-ust" href="<?php echo esc_url($bagis); ?>" target="_blank" rel="noopener" title="Bağış yap" aria-label="Bağış yap"><?php echo rb_ikon('bagis'); ?></a>
@@ -49,6 +50,9 @@
   <?php if ($yazi_mi) rb_yeni_eski($sonraki, $onceki); ?>
   <?php if (comments_open() || get_comments_number()) comments_template(); ?>
 </div>
+<?php if ($yazi_mi): ?>
+<aside class="rb-yazi-yan rb-onerilen"><?php rb_kesfet(); ?></aside>
+<?php endif; ?>
 </div>
 <?php endwhile; ?>
 <?php get_footer(); ?>
