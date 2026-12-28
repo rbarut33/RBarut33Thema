@@ -1894,57 +1894,30 @@ html body.rb-tema .rb-platform-kose>a:is(:hover,:focus-visible) img{border-color
 
 
 
-/* 6.24.95: önceki/sonraki başlıklar çerçevesiz; yalnız oklar dairesel. Üst yatay logo kontrollü ölçüde büyütüldü. */
-html body.rb-tema .rb-yeni-eski>a:not(.rb-orta-logo),
-html body.rb-tema .rb-yeni-eski>span:not(.rb-orta-logo){
-  min-height:34px!important;
-  padding:0!important;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-}
-html body.rb-tema .rb-yeni-eski b{
-  display:inline-grid!important;
-  flex:0 0 28px!important;
-  width:28px!important;
-  min-width:28px!important;
-  height:28px!important;
-  padding:0!important;
-  place-items:center!important;
-  border:1px solid rgba(142,14,43,.45)!important;
-  border-radius:50%!important;
-  background:rgba(142,14,43,.08)!important;
-  color:#8e0e2b!important;
-  font-size:20px!important;
-  line-height:1!important;
-}
-html body.rb-tema .rb-yeni-eski .rb-pencerecik{
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-}
-/* Yalnız üst menüdeki yatay marka görseli hedeflenir; konu/kart görsellerine dokunulmaz. */
+
+/* 6.24.96: yatay üst logo genişliği; yalnız logo görseli hedeflenir. */
 html body.rb-tema header.rb-ust .rb-ust-sol>a.rb-logo>img{
   display:block!important;
-  width:auto!important;
-  height:42px!important;
-  max-width:min(42vw,300px)!important;
-  max-height:42px!important;
+  width:180px!important;
+  min-width:150px!important;
+  height:auto!important;
+  max-width:42vw!important;
+  max-height:none!important;
   object-fit:contain!important;
 }
 @media(max-width:700px){
   html body.rb-tema header.rb-ust .rb-ust-sol>a.rb-logo>img{
-    height:34px!important;
-    max-width:min(38vw,240px)!important;
-    max-height:34px!important;
+    width:160px!important;
+    min-width:150px!important;
+    max-width:42vw!important;
+    height:auto!important;
   }
 }
 @media(max-width:420px){
   html body.rb-tema header.rb-ust .rb-ust-sol>a.rb-logo>img{
-    height:30px!important;
-    max-width:34vw!important;
-    max-height:30px!important;
+    width:150px!important;
+    min-width:150px!important;
+    max-width:40vw!important;
+    height:auto!important;
   }
 }
