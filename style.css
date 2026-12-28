@@ -1563,3 +1563,10 @@ html body.rb-tema .rb-yazi .rb-baslik-satir>h1{
   padding:0!important;
   text-align:left!important;
 }
+
+/* 6.24.54: sosyal platformlar sol menüden sağ içerik sütununa taşındı. */
+.rb-yazi-yan .rb-platform-grup{display:block;margin-top:16px;padding:10px 0;border-top:1px solid var(--cizgi);border-bottom:0}
+.rb-yazi-yan .rb-platform-grup h4{margin:8px 0 10px;color:var(--soluk)}
+.rb-yazi-yan .rb-platform-liste{display:grid;gap:4px}
+.rb-yazi-yan .rb-platform-liste a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--yazi)}
+.rb-yazi-yan .rb-platform-liste a:hover{background:var(--yuzey2)}
