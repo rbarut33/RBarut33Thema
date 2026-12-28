@@ -1,6 +1,6 @@
 <?php
 if (!defined('ABSPATH')) exit;
-define('RB_VERSION', '6.24.65');
+define('RB_VERSION', '6.24.66');
 require get_template_directory().'/inc/ayarlar.php';
 require get_template_directory().'/inc/social-meta.php';
 require get_template_directory().'/inc/app-install.php';
@@ -49,7 +49,7 @@ function rb_url($s) {
 }
 
 add_action('init', function () {
-    add_rewrite_rule('^(web|chat|youtube|canli|facebook|panel|mesajlar|arkadaslar|engellenenler|uye|istatistik|rastgele|giris)/?$', 'index.php?rb_sayfa=$matches[1]', 'top');
+    add_rewrite_rule('^(web|chat|youtube|canli|facebook|panel|mesajlar|arkadaslar|engellenenler|uye|istatistik|arsiv|rastgele|giris)/?$', 'index.php?rb_sayfa=$matches[1]', 'top');
     add_rewrite_rule('^web/page/([0-9]+)/?$', 'index.php?rb_sayfa=web&paged=$matches[1]', 'top');
     if (get_option('rb_kural_v') !== RB_VERSION) {
         flush_rewrite_rules(false);
@@ -102,7 +102,7 @@ add_action('template_redirect', function () {
         exit;
     }
 
-    $gorunum = ['chat' => 'sohbet', 'canli' => 'canli', 'youtube' => 'youtube', 'facebook' => 'facebook', 'panel' => 'panel', 'mesajlar' => 'mesajlar', 'arkadaslar' => 'arkadaslar', 'istatistik' => 'istatistik', 'engellenenler' => 'engellenenler', 'uye' => 'uye'];
+    $gorunum = ['chat' => 'sohbet', 'canli' => 'canli', 'youtube' => 'youtube', 'facebook' => 'facebook', 'panel' => 'panel', 'mesajlar' => 'mesajlar', 'arkadaslar' => 'arkadaslar', 'istatistik' => 'istatistik', 'arsiv' => 'arsiv', 'engellenenler' => 'engellenenler', 'uye' => 'uye'];
     if (isset($gorunum[$s])) {
         if ($sohbet || $s === 'arkadaslar' || in_array($s, ['istatistik', 'engellenenler', 'uye'], true)) nocache_headers();
         status_header(200);
