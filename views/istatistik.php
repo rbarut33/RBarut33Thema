@@ -22,7 +22,20 @@ foreach ($yazarlar as $y => [$adet, $okuma, $yorum]) {
     echo '<li><b>'.esc_html($u ? $u->display_name : 'Silinmiş üye').'</b><span>'.$adet.' yazı, '.number_format_i18n($okuma).' okunma, '.number_format_i18n($yorum).' yorum</span></li>';
 }
 if (!$yazarlar) echo '<li>Yayınlanmış yazın olunca burada görünür.</li>';
-echo '</ul></section><section class="rb-kutu"><h3>Yazılar</h3><ul>';
+echo '</ul></section>';
+if ($tumu) {
+    $davetler = rb_davet_istatistikleri();
+    echo '<section class="rb-kutu rb-davet-istatistik"><h3>Arkadaş davet istatistikleri</h3>';
+    if (!$davetler) echo '<p>Henüz davet bağlantısıyla kayıt olan üye yok.</p>';
+    foreach ($davetler as $davetci => $bilgi) {
+        $u = get_userdata($davetci);
+        echo '<details><summary><b>'.esc_html($u ? $u->display_name : 'Silinmiş üye').'</b> · '.number_format_i18n($bilgi['adet']).' davet</summary><ul>';
+        foreach ($bilgi['uyeler'] as $yeni) echo '<li>'.rb_avatar_img(rb_foto($yeni->ID)).' '.esc_html($yeni->display_name).' <small>'.esc_html(wp_date('d.m.Y H:i', (int) get_user_meta($yeni->ID, 'rb_davet_tarihi', true) ?: strtotime($yeni->user_registered))).'</small></li>';
+        echo '</ul></details>';
+    }
+    echo '</section>';
+}
+echo '<section class="rb-kutu"><h3>Yazılar</h3><ul>';
 foreach ($yazilar as $p) echo '<li><a href="'.esc_url(get_permalink($p)).'">'.esc_html(wp_strip_all_tags(get_the_title($p))).'</a><span>'.number_format_i18n($okunma($p)).' okunma, '.(int) $p->comment_count.' yorum</span></li>';
 echo '</ul></section></div>';
 get_footer();
