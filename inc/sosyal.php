@@ -113,7 +113,7 @@ function rb_konu_listesi($baslik, $yazilar, $birim) {
 
 /* Onaylanmış web yorumları tüm zamanlar için sayılır; sohbet mesajları girmez. Yönetici ve yetkili hesaplar sıralamaya girmez. */
 function rb_en_iyi_uyeler() {
-    $s = get_transient('rb_en_yorum2');
+    $s = get_transient('rb_en_yorum3');
     if ($s !== false) return $s;
     global $wpdb;
         $s = [];
@@ -122,11 +122,11 @@ function rb_en_iyi_uyeler() {
         $s[(int) $r->u] = (int) $r->n;
         if (count($s) === 3) break;
     }
-    set_transient('rb_en_yorum2', $s, 10 * MINUTE_IN_SECONDS);
+    set_transient('rb_en_yorum3', $s, 10 * MINUTE_IN_SECONDS);
     return $s;
 }
-add_action('transition_comment_status', function () { delete_transient('rb_en_yorum2'); });
-add_action('comment_post', function () { delete_transient('rb_en_yorum2'); });
+add_action('transition_comment_status', function () { delete_transient('rb_en_yorum3'); });
+add_action('comment_post', function () { delete_transient('rb_en_yorum3'); });
 
 function rb_kesfet() {
     echo '<div class="rb-kesfet">';
