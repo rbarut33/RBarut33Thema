@@ -1673,3 +1673,18 @@ html body.rb-tema .rb-arsiv-liste a{display:inline-flex;align-items:center;paddi
 html body.rb-tema .rb-arsiv-liste a:hover{color:#14532d;background:rgba(20,83,45,.08)}
 html body.rb-tema .rb-arsiv-yillar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 18px}
 html body.rb-tema .rb-arsiv-yillar a{justify-content:flex-start}
+
+
+/* Kategoriler sayfası: yıl, kategori, etiket ve güncel popüler konular */
+.rb-arsiv{max-width:980px;margin:0 auto}
+.rb-arsiv-baslik{font-size:22px;margin:8px 0 20px}
+.rb-arsiv-bolum{padding:16px 0;border-bottom:1px solid var(--cizgi)}
+.rb-arsiv-bolum h2{font-size:18px;margin:0 0 12px}
+.rb-arsiv-liste{display:flex;flex-wrap:wrap;gap:8px}
+.rb-arsiv-liste>a,.rb-arsiv-yillar a{display:inline-flex;gap:6px;align-items:center;padding:7px 12px;background:rgba(142,14,43,.07);border:1px solid rgba(142,14,43,.28);border-radius:18px;color:var(--yazi)}
+.rb-arsiv-liste small,.rb-arsiv-oneri small{color:var(--soluk);font-size:12px}
+.rb-arsiv-populer h3,.rb-arsiv-oneriler h3{font-size:15px;margin:14px 0 8px}
+.rb-arsiv-populer ul,.rb-arsiv-oneri ul{margin:0;padding:0 0 0 20px}
+.rb-arsiv-populer li,.rb-arsiv-oneri li{padding:4px 0}
+.rb-arsiv-oneri{padding:10px 0;border-top:1px solid rgba(142,14,43,.18)}
+.rb-arsiv-oneri h4{font-size:14px;margin:0 0 5px}
