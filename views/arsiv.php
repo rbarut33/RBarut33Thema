@@ -37,8 +37,8 @@ $rb_onerilen = array_slice($rb_onerilen,0,6,true);
   </section>
 
   <section class="rb-arsiv-bolum">
-    <h2>Kategoriler</h2>
-    <div class="rb-arsiv-liste">
+    <h2><span class="rb-arsiv-baslik-ikonu rb-arsiv-kategori-ikonu" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>Kategoriler</h2>
+    <div class="rb-arsiv-liste rb-arsiv-kategoriler">
       <?php foreach ($rb_kategoriler as $c): ?>
         <a href="<?php echo esc_url(get_category_link($c)); ?>"><?php echo esc_html($c->name); ?> <small>(<?php echo (int)$c->count; ?>)</small></a>
       <?php endforeach; ?>
@@ -47,8 +47,8 @@ $rb_onerilen = array_slice($rb_onerilen,0,6,true);
   </section>
 
   <section class="rb-arsiv-bolum">
-    <h2>Etiketler</h2>
-    <div class="rb-arsiv-liste">
+    <h2><span class="rb-arsiv-baslik-ikonu rb-arsiv-etiket-ikonu" aria-hidden="true"><?php echo rb_ikon('etiket'); ?></span>Etiketler</h2>
+    <div class="rb-arsiv-liste rb-arsiv-etiketler">
       <?php foreach ($rb_etiketler as $t): ?>
         <a href="<?php echo esc_url(get_tag_link($t)); ?>"><?php echo esc_html($t->name); ?> <small>(<?php echo (int)$t->count; ?>)</small></a>
       <?php endforeach; ?>
@@ -57,7 +57,7 @@ $rb_onerilen = array_slice($rb_onerilen,0,6,true);
   </section>
 
   <section class="rb-arsiv-bolum">
-    <h2>Popüler Konular ve Önerilen Etiketler</h2>
+    <h2><span class="rb-arsiv-baslik-ikonu rb-arsiv-populer-ikonu" aria-hidden="true">★</span>Popüler Konular ve Önerilen Etiketler</h2>
     <?php if ($rb_populer_yazilar): ?>
       <div class="rb-arsiv-populer">
         <h3>Güncel Popüler Konular</h3>
@@ -72,7 +72,7 @@ $rb_onerilen = array_slice($rb_onerilen,0,6,true);
           <h3>Popüler Konulardan Önerilen Etiket ve Kategoriler</h3>
           <?php foreach ($rb_onerilen as $rb_item): $rb_t = $rb_item['term']; ?>
             <div class="rb-arsiv-oneri">
-              <h4><a href="<?php echo esc_url(get_term_link($rb_t)); ?>"><?php echo esc_html($rb_t->name); ?></a> <small>(<?php echo (int)$rb_t->count; ?> konu)</small></h4>
+              <h4 class="<?php echo $rb_t->taxonomy === 'category' ? 'rb-arsiv-oneri-kategori' : 'rb-arsiv-oneri-etiket'; ?>"><a href="<?php echo esc_url(get_term_link($rb_t)); ?>"><?php echo esc_html($rb_t->name); ?></a> <small>(<?php echo (int)$rb_t->count; ?> konu)</small></h4>
               <ul>
                 <?php foreach ($rb_item['posts'] as $rb_p): ?>
                   <li><a href="<?php echo esc_url(get_permalink($rb_p)); ?>"><?php echo esc_html(get_the_title($rb_p)); ?></a></li>
