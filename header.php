@@ -84,9 +84,10 @@
     <?php endforeach; ?>
     </div>
   <?php endif; ?>
+  <div class="rb-grup rb-platform-grup"><h4>Sosyal platformlar</h4><div class="rb-platform-liste"><?php echo rb_platformlar(); ?></div></div>
   <div class="rb-grup"><h4>Dil / Language</h4><?php echo rb_dil_secici(); ?></div>
   <p class="rb-surum">RBarut33 v<?php echo esc_html(RB_VERSION); ?></p>
 </nav>
-<aside class="rb-platform-kose" aria-label="RBarut33 platform bağlantıları"><?php echo rb_platformlar(); ?></aside>
+
 <div id="rb-perde" hidden></div>
 <main class="rb-ana">
