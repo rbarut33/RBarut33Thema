@@ -5,7 +5,7 @@ $rb_kategoriler = get_categories(['hide_empty'=>true,'orderby'=>'name','order'=>
 $rb_etiketler = get_tags(['hide_empty'=>true,'orderby'=>'name','order'=>'ASC']);
 ?>
 <div class="rb-arsiv">
-  <h1 class="rb-arsiv-baslik">Kategoriler ve Arşiv</h1>
+  <h1 class="rb-arsiv-baslik">Kategoriler</h1>
   <section class="rb-arsiv-bolum">
     <h2>Kategoriler</h2>
     <div class="rb-arsiv-liste">
