@@ -1702,3 +1702,14 @@ html body.rb-tema .rb-arsiv-yillar a{justify-content:flex-start}
 .rb-arsiv-oneri-kategori>a{color:#245B38}
 .rb-arsiv-oneri-etiket>a{color:#43865A}
 .rb-arsiv-oneri-kategori>a:hover,.rb-arsiv-oneri-etiket>a:hover{text-decoration:underline}
+
+
+/* Sohbet: arkadaş paneli ve üyeler düğmesinin okunur hover durumu. */
+html body.rb-tema .rb-pencere-ust button[data-ac="kisiler"]:is(:hover,:focus-visible,.secili){
+  background:#14532d!important;
+  border-color:#14532d!important;
+  color:#fff!important;
+}
+html body.rb-tema .rb-pencere-ust button[data-ac="kisiler"]{
+  transition:background-color .15s ease,color .15s ease,border-color .15s ease;
+}
