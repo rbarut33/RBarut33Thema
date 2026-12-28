@@ -1327,3 +1327,56 @@ html body.rb-tema .rb-ekler button:is(:hover,:focus-visible){border:0!important;
 .rb-davet-baloncuk input{width:100%;margin:5px 0 10px}
 .rb-davet-kapat{position:absolute;right:8px;top:7px;border:0;background:transparent;color:var(--bordo);font-size:25px}
 @media(max-width:480px){.rb-arkadas-ara>div{flex-wrap:wrap}.rb-arkadas-ara input{flex-basis:100%}.rb-arkadas-ara button{width:100%}}
+
+
+/* 6.24.42: önceki/sonraki gezinme düğmeleri ve kayan başlıklar. */
+html body.rb-tema .rb-yeni-eski{
+  gap:4px!important;
+  margin:0 0 8px!important;
+}
+html body.rb-tema .rb-yeni-eski>a:not(.rb-orta-logo),
+html body.rb-tema .rb-yeni-eski>span:not(.rb-orta-logo){
+  min-height:34px!important;
+  padding:4px 9px!important;
+  border:1px solid rgba(142,14,43,.28)!important;
+  border-radius:12px!important;
+  background:rgba(142,14,43,.075)!important;
+  color:#8e0e2b!important;
+  box-shadow:none!important;
+}
+html body.rb-tema .rb-yeni-eski>.eski{border-radius:12px!important}
+html body.rb-tema .rb-yeni-eski b{
+  background:transparent!important;
+  border:0!important;
+  color:#8e0e2b!important;
+}
+html body.rb-tema .rb-yeni-eski .rb-pencerecik>span:not([hidden]){
+  animation-duration:18s!important;
+}
+html body.rb-tema .rb-yeni-eski>a:is(:hover,:focus-visible),
+html body.rb-tema .nav-links a.page-numbers:is(:hover,:focus-visible),
+html body.rb-tema .rb-gezinme a:is(:hover,:focus-visible){
+  background:rgba(142,14,43,.16)!important;
+  border-color:rgba(142,14,43,.5)!important;
+  color:#8e0e2b!important;
+}
+html body.rb-tema .nav-links{
+  gap:4px!important;
+  margin-top:4px!important;
+}
+html body.rb-tema .nav-links a.page-numbers,
+html body.rb-tema .rb-gezinme a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:7px 13px!important;
+  border:1px solid rgba(142,14,43,.28)!important;
+  border-radius:12px!important;
+  background:rgba(142,14,43,.075)!important;
+  color:#8e0e2b!important;
+}
+html body.rb-tema .nav-links .page-numbers.current{
+  background:rgba(142,14,43,.18)!important;
+  border-color:rgba(142,14,43,.42)!important;
+  color:#8e0e2b!important;
+}
