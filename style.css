@@ -1713,3 +1713,12 @@ html body.rb-tema .rb-pencere-ust button[data-ac="kisiler"]:is(:hover,:focus-vis
 html body.rb-tema .rb-pencere-ust button[data-ac="kisiler"]{
   transition:background-color .15s ease,color .15s ease,border-color .15s ease;
 }
+
+
+/* Sohbet arkadaş listesi: satırları hafif ayır, sıkışıklığı önle. */
+#rb-uyeler .rb-satir{
+  padding:7px 5px;
+  border-bottom:1px solid rgba(142,14,43,.16);
+  border-radius:0;
+}
+#rb-uyeler .rb-satir:last-child{border-bottom:0}
