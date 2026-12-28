@@ -1814,3 +1814,40 @@ html body.rb-tema .rb-platform-kose>a.rb-p-kick img{border-color:#2a7d0c!importa
 html body.rb-tema .rb-platform-kose>a.rb-p-fb:is(:hover,:focus-visible){background:rgba(23,97,196,.28)!important}
 html body.rb-tema .rb-platform-kose>a.rb-p-tw:is(:hover,:focus-visible){background:rgba(100,65,165,.28)!important}
 html body.rb-tema .rb-platform-kose>a.rb-p-kick:is(:hover,:focus-visible){background:rgba(42,125,12,.28)!important}
+
+
+/* 6.24.84: sosyal platform satırlarında logo ve ad solda, takipçi sayısı en sağda. YouTube simgesinin zıplama animasyonu kaldırıldı. */
+html body.rb-tema .rb-yazi-yan .rb-platform-liste>a{
+  display:flex!important;
+  align-items:center!important;
+  gap:6px!important;
+  min-width:0!important;
+  padding:7px 6px!important;
+}
+html body.rb-tema .rb-yazi-yan .rb-platform-liste>a img{
+  flex:0 0 30px!important;
+  width:30px!important;
+  height:30px!important;
+  margin:0!important;
+}
+html body.rb-tema .rb-yazi-yan .rb-platform-liste>a>span{
+  flex:0 1 auto!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+html body.rb-tema .rb-yazi-yan .rb-platform-liste>a>small{
+  flex:0 0 auto!important;
+  margin-left:auto!important;
+  padding-left:4px!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+}
+html body.rb-tema .rb-youtube .rb-kanal>img,
+html body.rb-tema .rb-platform-liste>a.rb-p-yt img{
+  animation:none!important;
+  transform:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
