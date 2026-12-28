@@ -41,6 +41,7 @@
   <?php $diger = new WP_Query(['posts_per_page' => 6, 'post__not_in' => [get_the_ID()], 'category__in' => wp_get_post_categories(get_the_ID()), 'ignore_sticky_posts' => true, 'post_status' => 'publish']);
   if ($diger->have_posts()) { echo '<h2>Sıradaki yazılar</h2>'; while ($diger->have_posts()) { $diger->the_post(); rb_yazi_karti(); } wp_reset_postdata(); }
   rb_kesfet(); ?>
+  <div class="rb-grup rb-platform-grup"><h4>Sosyal platformlar</h4><div class="rb-platform-liste"><?php echo rb_platformlar(); ?></div></div>
 </aside>
 <?php endif; ?>
 </div>
