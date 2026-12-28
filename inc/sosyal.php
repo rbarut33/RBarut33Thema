@@ -117,7 +117,7 @@ function rb_en_iyi_uyeler() {
     if ($s !== false) return $s;
     global $wpdb;
         $s = [];
-    foreach ($wpdb->get_results($wpdb->prepare("SELECT user_id AS u, COUNT(*) AS n FROM {$wpdb->comments} WHERE comment_approved='1' AND comment_type='comment' AND user_id>0 GROUP BY user_id ORDER BY n DESC, user_id ASC)) as $r) {
+    foreach ($wpdb->get_results("SELECT user_id AS u, COUNT(*) AS n FROM {$wpdb->comments} WHERE comment_approved='1' AND comment_type='comment' AND user_id>0 GROUP BY user_id ORDER BY n DESC, user_id ASC") as $r) {
         if (!get_userdata($r->u) || user_can($r->u, 'manage_options') || user_can($r->u, 'edit_others_posts') || rb_rutbe($r->u) >= 2 || rb_engelli($r->u)) continue;
         $s[(int) $r->u] = (int) $r->n;
         if (count($s) === 3) break;
