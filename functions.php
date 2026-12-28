@@ -19,6 +19,7 @@ require get_template_directory().'/inc/ceviri.php';
 require get_template_directory().'/inc/duzenle.php';
 require get_template_directory().'/inc/profil.php';
 require get_template_directory().'/inc/arkadaslik.php';
+require get_template_directory().'/inc/davet.php';
 require get_template_directory().'/inc/etiket.php';
 require get_template_directory().'/inc/takip.php';
 require get_template_directory().'/inc/update-checker.php';
