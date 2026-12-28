@@ -292,34 +292,26 @@
   }
 
   function uyeListesi() {
-    var l = $('rb-uyeler'); if (!l || l.contains(document.activeElement)) return;
+    var l = $('rb-uyeler'), baslik = $('rb-uye-baslik');
+    if (!l || l.contains(document.activeElement)) return;
     l.textContent = '';
-    var acik = (veri.uyeler || []).filter(function (k) { return k.durum === 'online'; }).length;
-    if ($('rb-uye-baslik')) $('rb-uye-baslik').textContent = 'Üyeler ve roller · ' + acik + ' çevrim içi';
-    var adlar = { 4: 'Yönetici', 3: 'Moderatörler', 2: 'Moderatör asistanları', 1: 'Üyeler' };
-    var arkadasIds = (veri.arkadaslar || []).map(function (a) { return a.id; });
-    [['online', 'Çevrimiçi'], ['dnd', 'Rahatsız etmeyin'], ['offline', 'Çevrimdışı']].forEach(function (st) {
-      var aktifGrup = (veri.uyeler || []).filter(function (k) { return (k.durum || (k.aktif ? 'online' : 'offline')) === st[0]; });
-      if (!aktifGrup.length) return;
-      l.appendChild(el('h5', 'rb-uye-durum rb-uye-durum-' + st[0], st[1] + ' (' + aktifGrup.length + ')'));
-      [4, 3, 2, 1].forEach(function (r) {
-        var grup = aktifGrup.filter(function (k) { return k.rutbe === r; });
-        if (!grup.length) return;
-        l.appendChild(el('small', 'rb-uye-rol', adlar[r]));
-        grup.forEach(function (k) {
-          var s = el('div', 'rb-satir rb-uye-' + st[0]), a = avatar(k);
-          s.appendChild(durumluAvatar(k)); s.appendChild(el('span', 'rb-isim', k.ad));
-          if (k.rol) s.appendChild(el('span', 'rb-etiket', k.rol));
-          if (k.id !== C.ben) {
-            var m = dugme('✉', function () { this.blur(); ozeleGec(k); }); m.title = 'Özel mesaj'; s.appendChild(m);
-            if (arkadasIds.indexOf(k.id) < 0) {
-              var e = dugme('＋', function () { this.blur(); arkadas(k.id, 'iste'); durum('Arkadaşlık isteği gönderildi.'); }); e.title = 'Arkadaş ekle'; s.appendChild(e);
-            }
-            a.onclick = function () { kisiMenusu(k); }; s.querySelector('.rb-isim').onclick = a.onclick;
-          }
-          l.appendChild(s);
-        });
-      });
+    var arkadaslar = (veri.arkadaslar || []).filter(function (k) { return k.id !== C.ben; });
+    if (baslik) baslik.hidden = !arkadaslar.length;
+    l.hidden = !arkadaslar.length;
+    arkadaslar.sort(function (a, b) {
+      var sira = { online: 0, dnd: 1, offline: 2 };
+      return (sira[a.durum || (a.aktif ? 'online' : 'offline')] ?? 2) - (sira[b.durum || (b.aktif ? 'online' : 'offline')] ?? 2) || a.ad.localeCompare(b.ad, 'tr');
+    });
+    arkadaslar.forEach(function (k) {
+      var durum = k.durum || (k.aktif ? 'online' : 'offline');
+      var s = el('div', 'rb-satir rb-uye-' + durum), a = avatar(k);
+      s.appendChild(durumluAvatar(k));
+      s.appendChild(el('span', 'rb-isim', k.ad));
+      var m = dugme('✉', function () { this.blur(); ozeleGec(k); });
+      m.title = 'Özel mesaj'; m.setAttribute('aria-label', 'Özel mesaj'); s.appendChild(m);
+      a.onclick = function () { kisiMenusu(k); };
+      s.querySelector('.rb-isim').onclick = a.onclick;
+      l.appendChild(s);
     });
   }
   function panelleriCiz() {
