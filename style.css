@@ -1891,3 +1891,75 @@ html body.rb-tema .rb-platform-kose>a.rb-p-kick:is(:hover,:focus-visible){backgr
 html body.rb-tema .rb-platform-kose>a.rb-p-ig:is(:hover,:focus-visible){background:rgba(184,42,110,.30)!important;border-color:#b82a6e!important}
 html body.rb-tema .rb-platform-kose>a.rb-p-tt:is(:hover,:focus-visible){background:rgba(11,122,118,.30)!important;border-color:#0b7a76!important}
 html body.rb-tema .rb-platform-kose>a:is(:hover,:focus-visible) img{border-color:#fff!important}
+
+
+/* 6.24.94: kayan konu başlıkları çerçevesiz; yalnız yön okları ayrı dairesel düğme. Yatay üst logo büyütüldü. */
+html body.rb-tema .rb-yeni-eski>a:not(.rb-orta-logo),
+html body.rb-tema .rb-yeni-eski>span:not(.rb-orta-logo){
+  min-height:34px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body.rb-tema .rb-yeni-eski b{
+  display:inline-grid!important;
+  flex:0 0 32px!important;
+  width:32px!important;
+  min-width:32px!important;
+  height:32px!important;
+  padding:0!important;
+  place-items:center!important;
+  border:1px solid rgba(142,14,43,.52)!important;
+  border-radius:50%!important;
+  background:rgba(142,14,43,.10)!important;
+  color:#8e0e2b!important;
+  font-size:22px!important;
+  line-height:1!important;
+}
+html body.rb-tema .rb-yeni-eski .rb-pencerecik{
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body.rb-tema .rb-ust{
+  height:auto!important;
+  min-height:74px!important;
+  padding-top:5px!important;
+  padding-bottom:5px!important;
+}
+html body.rb-tema .rb-logo img{
+  display:block!important;
+  width:auto!important;
+  height:58px!important;
+  max-width:min(42vw,360px)!important;
+  max-height:58px!important;
+  object-fit:contain!important;
+}
+html body.rb-tema .rb-logo svg{
+  width:auto!important;
+  height:58px!important;
+  max-width:min(42vw,360px)!important;
+  max-height:58px!important;
+}
+@media(max-width:700px){
+  html body.rb-tema .rb-ust{min-height:62px!important}
+  html body.rb-tema .rb-logo img,
+  html body.rb-tema .rb-logo svg{
+    width:auto!important;
+    height:46px!important;
+    max-width:min(38vw,260px)!important;
+    max-height:46px!important;
+  }
+}
+@media(max-width:420px){
+  html body.rb-tema .rb-ust{min-height:58px!important}
+  html body.rb-tema .rb-logo img,
+  html body.rb-tema .rb-logo svg{
+    height:42px!important;
+    max-height:42px!important;
+    max-width:34vw!important;
+  }
+}
