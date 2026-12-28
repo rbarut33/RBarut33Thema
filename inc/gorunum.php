@@ -65,13 +65,12 @@ function rb_yazi_karti() {
     if (has_post_thumbnail()) the_post_thumbnail('medium_large', ['loading' => 'lazy']);
     else echo '<span class="rb-bos-kapak">'.esc_html(mb_substr($baslik, 0, 1)).'</span>';
     echo '</a><div class="rb-meta"><div><h3>'.rb_liste_dugmesi(get_the_ID()).'<a data-cevir="b" data-id="'.get_the_ID().'" href="'.esc_url(get_permalink()).'">'.esc_html($baslik).'</a></h3></div></div>';
-    echo '<div class="rb-tarih"><span class="rb-kart-yazar">'.esc_html(get_the_author()).'</span><span>'.esc_html(get_the_date('j M Y')).'</span></div>';
-    /* Etiketler elle kaydırılır; sağda yorum, gönder ve paylaş. */
+    echo '<div class="rb-tarih"><span class="rb-kart-yazar">'.esc_html(get_the_author()).'</span><span>'.esc_html(get_the_date('j M Y')).'</span><span class="rb-kart-kategoriler">';
+    foreach (array_slice((array) get_the_category(), 0, 2) as $c) echo '<a href="'.esc_url(get_category_link($c)).'">'.esc_html($c->name).'</a>';
+    echo '</span></div>';
+    /* Yorum ve paylaşım düğmeleri kategori/metaveri satırından ayrı kalır. */
     $yorum = (int) get_comments_number();
-    echo '<div class="rb-tarih rb-kart-alt"><span class="rb-kart-etiketler">';
-    foreach (get_the_category() as $c) echo '<a href="'.esc_url(get_category_link($c)).'">'.esc_html($c->name).'</a>';
-    foreach ((array) get_the_tags() as $e) if ($e) echo '<a href="'.esc_url(get_tag_link($e)).'">#'.esc_html($e->name).'</a>';
-    echo '</span><a class="rb-kart-yorum" href="'.esc_url(get_permalink().'#comments').'" aria-label="'.$yorum.' yorum">'.rb_ikon('yorum').$yorum.'</a>';
+    echo '<div class="rb-kart-alt"><a class="rb-kart-yorum" href="'.esc_url(get_permalink().'#comments').'" aria-label="'.$yorum.' yorum">'.rb_ikon('yorum').$yorum.'</a>';
     echo '<span class="rb-kart-dugme">'.rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), $baslik);
     echo '<button type="button" data-paylas="'.esc_url(get_permalink()).'" data-baslik="'.esc_attr($baslik).'" title="Paylaş" aria-label="Paylaş">'.rb_ikon('paylas').'</button></span></div></article>';
 }

@@ -32,8 +32,7 @@
   </article>
   <?php if ($yazi_mi): ?>
   <div class="rb-cipler">
-    <?php foreach (get_the_category() as $c) echo '<a href="'.esc_url(get_category_link($c)).'">'.esc_html($c->name).'</a>';
-    foreach ((array) get_the_tags() as $e) if ($e) echo '<a href="'.esc_url(get_tag_link($e)).'">#'.esc_html($e->name).'</a>'; ?>
+    <?php foreach (array_slice((array) get_the_category(), 0, 2) as $c) echo '<a href="'.esc_url(get_category_link($c)).'">'.esc_html($c->name).'</a>'; ?>
   </div>
   <?php rb_yeni_eski($sonraki, $onceki); endif; ?>
   <?php if (comments_open() || get_comments_number()) comments_template(); ?>

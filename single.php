@@ -25,13 +25,12 @@
       </div>
     <?php endif; ?>
   <article <?php post_class('rb-yazi'); ?>>
-    <div class="rb-baslik-satir"><h1 data-cevir="b" data-id="<?php the_ID(); ?>"><?php the_title(); ?></h1><?php if ($yazi_mi) echo rb_liste_dugmesi(get_the_ID(), 'rb-listeye rb-mini'); ?></div>
+    <div class="rb-baslik-satir"><?php if ($yazi_mi) echo rb_liste_dugmesi(get_the_ID(), 'rb-listeye rb-mini'); ?><h1 data-cevir="b" data-id="<?php the_ID(); ?>"><?php the_title(); ?></h1></div>
     <?php if ($yazi_mi): ?>
     <div class="rb-baslik-alt">
       <small><?php echo esc_html(get_the_date().' · '.$sure.' dk okuma'); ?></small>
       <div class="rb-cipler">
-        <?php foreach (get_the_category() as $c) echo '<a href="'.esc_url(get_category_link($c)).'">'.esc_html($c->name).'</a>';
-        foreach ((array) get_the_tags() as $e) if ($e) echo '<a href="'.esc_url(get_tag_link($e)).'">#'.esc_html($e->name).'</a>'; ?>
+        <?php foreach (array_slice((array) get_the_category(), 0, 2) as $c) echo '<a href="'.esc_url(get_category_link($c)).'">'.esc_html($c->name).'</a>'; ?>
       </div>
     </div>
     <?php endif; ?>
