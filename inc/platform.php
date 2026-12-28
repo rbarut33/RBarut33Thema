@@ -75,8 +75,12 @@ function rb_platform_resmi($p) {
 function rb_platformlar() {
     $out = '';
     foreach (rb_platform_listesi() as $k => $p) {
-        $out .= '<a class="rb-p-'.esc_attr($k).'" href="'.esc_url($p['link']).'" target="_blank" rel="noopener" title="'.esc_attr($p['ad']).'" aria-label="'.esc_attr($p['ad']).'">'.rb_platform_resmi($p).'<span>'.esc_html($p['ad']).'</span>';
-        if ($p['sayi']) $out .= '<small>'.esc_html($p['sayi']).'</small>';
+        /* YouTube ve Facebook önce sitenin kendi kanal sayfasını açar. */
+        $ic = ['yt' => rb_url('youtube'), 'fb' => rb_url('facebook')];
+        $href = $ic[$k] ?? $p['link'];
+        $dis = isset($ic[$k]) ? '' : ' target="_blank" rel="noopener"';
+        $out .= '<a class="rb-p-'.esc_attr($k).'" href="'.esc_url($href).'"'.$dis.' title="'.esc_attr($p['ad']).'" aria-label="'.esc_attr($p['ad']).'">'.rb_platform_resmi($p).'<span>'.esc_html($p['kanal'] ?: $p['ad']).'</span>';
+        if ($p['sayi'] !== '') $out .= '<small>'.esc_html($p['sayi'].' '.$p['birim']).'</small>';
         $out .= '</a>';
     }
     return $out;
