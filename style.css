@@ -406,3 +406,26 @@ body.rb-tema .rb-gecis a{color:var(--yazi)!important}
 
 /* Yorumlardaki soluk bağlantılar okunsun (Yanıtla, tarih, düzenle, çıkış) */
 html body.rb-tema #comments a:not(.rb-cip),html body.rb-tema .comment-metadata,html body.rb-tema .comment-metadata a,html body.rb-tema .logged-in-as a,html body.rb-tema .comment-reply-link{color:#e8b86a!important}
+
+
+/* Üst gezinme araçları: siyah/renksiz ikon düğmeleri bordo palete alındı. */
+html body.rb-tema .rb-ust button.rb-yuvarlak,
+html body.rb-tema .rb-ust .rb-arama button,
+html body.rb-tema .rb-ust #rb-ara-btn {
+  background:var(--bordo)!important;
+  color:#fff!important;
+  border:1px solid var(--bordo2)!important;
+  box-shadow:none!important;
+}
+html body.rb-tema .rb-ust button.rb-yuvarlak svg,
+html body.rb-tema .rb-ust .rb-arama button svg,
+html body.rb-tema .rb-ust #rb-ara-btn svg {
+  color:#fff!important;
+  fill:none;
+}
+html body.rb-tema .rb-ust button.rb-yuvarlak:hover,
+html body.rb-tema .rb-ust .rb-arama button:hover,
+html body.rb-tema .rb-ust #rb-ara-btn:hover {
+  background:var(--bordo2)!important;
+  color:#fff!important;
+}
