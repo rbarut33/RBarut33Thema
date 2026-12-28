@@ -20,10 +20,10 @@
         <button type="button" class="rb-cip" data-boyut="1" aria-label="Yazıyı büyüt">A+</button>
         <button type="button" class="rb-cip rb-boyut-sifirla" data-boyut="0" aria-label="Yazı boyutunu normale döndür" title="Normal yazı boyutu">A↺</button>
         <?php echo rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), wp_strip_all_tags(get_the_title()), 'rb-yazar-icon rb-yazar-gonder'); ?>
+        <button type="button" class="rb-yazar-paylas" data-paylas="<?php echo esc_url(add_query_arg('p', get_the_ID(), home_url('/'))); ?>" data-baslik="<?php echo esc_attr(wp_strip_all_tags(get_the_title())); ?>" title="Paylaş" aria-label="Yazıyı paylaş"><?php echo rb_ikon('paylas'); ?></button>
       </span>
       <?php $bagis = rb_bagis_url((int) get_the_author_meta('ID')); ?>
       <a class="rb-bagis" id="rb-destek-ust" href="<?php echo esc_url($bagis); ?>" target="_blank" rel="noopener" title="Bağış yap" aria-label="Bağış yap"><?php echo rb_ikon('bagis'); ?></a>
-      <button type="button" class="rb-yazar-paylas" data-paylas="<?php echo esc_url(add_query_arg('p', get_the_ID(), home_url('/'))); ?>" data-baslik="<?php echo esc_attr(wp_strip_all_tags(get_the_title())); ?>" title="Paylaş" aria-label="Yazıyı paylaş"><?php echo rb_ikon('paylas'); ?></button>
       </div>
     <?php endif; ?>
   <article <?php post_class('rb-yazi'); ?>>
@@ -31,7 +31,7 @@
     <?php if ($yazi_mi): ?>
     <div class="rb-baslik-alt">
       <small><?php echo esc_html(get_the_date().' · '.$sure.' dk okuma'); ?></small>
-      <div class="rb-kategori-liste"><span class="rb-kategori-simgesi" aria-hidden="true"><?php echo rb_ikon('liste'); ?></span><div class="rb-cipler">
+      <div class="rb-kategori-liste"><span class="rb-kategori-simgesi" aria-hidden="true"><?php echo rb_ikon('etiket'); ?></span><div class="rb-cipler">
         <?php foreach (array_slice((array) get_the_category(), 0, 2) as $c) echo '<a href="'.esc_url(get_category_link($c)).'">'.esc_html($c->name).'</a>'; ?>
       </div></div>
     </div>
@@ -48,7 +48,7 @@
     <?php endif; ?>
   </article>
   <?php if ($yazi_mi) rb_yeni_eski($sonraki, $onceki); ?>
-  <?php if (comments_open() || get_comments_number()) comments_template(); ?>
+  <?php if ($yazi_mi) comments_template(); ?>
 </div>
 <?php if ($yazi_mi): ?>
 <aside class="rb-yazi-yan rb-onerilen"><?php rb_kesfet(); ?></aside>

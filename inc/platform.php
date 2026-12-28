@@ -75,7 +75,7 @@ function rb_platform_resmi($p) {
 function rb_platformlar() {
     $out = '';
     foreach (rb_platform_listesi() as $k => $p) {
-        $out .= '<a class="rb-p-'.esc_attr($k).'" href="'.esc_url($p['link']).'" target="_blank" rel="noopener">'.rb_platform_resmi($p).'<span>'.esc_html($p['ad']).'</span>';
+        $out .= '<a class="rb-p-'.esc_attr($k).'" href="'.esc_url($p['link']).'" target="_blank" rel="noopener" title="'.esc_attr($p['ad']).'" aria-label="'.esc_attr($p['ad']).'">'.rb_platform_resmi($p).'<span>'.esc_html($p['ad']).'</span>';
         if ($p['sayi']) $out .= '<small>'.esc_html($p['sayi']).'</small>';
         $out .= '</a>';
     }

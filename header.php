@@ -83,10 +83,10 @@
       <a class="<?php echo is_category($c->term_id) ? 'secili' : ''; ?>" href="<?php echo esc_url(get_category_link($c)); ?>"><span><?php echo esc_html($c->name); ?></span><small><?php echo (int) $c->count; ?></small></a>
     <?php endforeach; ?>
     </div>
-    <div class="rb-grup"><h4>Platformlar</h4><?php echo rb_platformlar(); ?></div>
   <?php endif; ?>
   <div class="rb-grup"><h4>Dil / Language</h4><?php echo rb_dil_secici(); ?></div>
   <p class="rb-surum">RBarut33 v<?php echo esc_html(RB_VERSION); ?></p>
 </nav>
+<aside class="rb-platform-kose" aria-label="RBarut33 platform bağlantıları"><?php echo rb_platformlar(); ?></aside>
 <div id="rb-perde" hidden></div>
 <main class="rb-ana">

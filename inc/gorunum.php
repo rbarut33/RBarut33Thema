@@ -6,6 +6,8 @@ function rb_ikon($ad) {
     if ($ad === 'tik') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="rb-bayrak" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
     /* Bağış: ele bırakılan TL parası (kalp yok). */
     if ($ad === 'bagis') return '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="6.8" r="5.6"/><path d="M11.7 3.9v5.8c2.1 0 3.4-1 3.8-2.8M9.9 7.1l3.9-1.7M9.9 9l3.9-1.7"/></g><path fill="currentColor" d="M1.5 14.5h3v8h-3zM5.5 15.4c1.2-1 2.4-1.4 3.8-1.4h3.6c1.7 0 1.8 2.2.2 2.4l-2.8.4v.6l4.4-.2 4.200-2c1.7-.7 2.900 1.300 1.400 2.400l-4.800 3.600c-.8.6-1.700.8-2.700.600L5.5 20.6z"/></svg>';
+    /* Kategori: soy ağacı gibi dallanıp ayrılan konu grupları. */
+    if ($ad === 'etiket') return '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v4M6 11h12M6 11v2m12-2v2"/><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="3" y="13" width="6" height="8" rx="1"/><rect x="15" y="13" width="6" height="8" rx="1"/></g></svg>';
     $p = [
         'liste' => 'M3 4h4v4H3zm6 1h12v2H9zM3 10h4v4H3zm6 1h12v2H9zM3 16h4v4H3zm6 1h12v2H9z',
         'zar' => 'M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zm3 3.500a1.500 1.500 0 100 3 1.500 1.500 0 000-3zm8 0a1.500 1.500 0 100 3 1.500 1.500 0 000-3zm-4 4a1.500 1.500 0 100 3 1.500 1.500 0 000-3zm-4 4a1.500 1.500 0 100 3 1.500 1.500 0 000-3zm8 0a1.500 1.500 0 100 3 1.500 1.500 0 000-3z',
@@ -70,7 +72,7 @@ function rb_yazi_karti() {
     $yorum = (int) get_comments_number();
     $kategoriler = array_slice((array) get_the_category(), 0, 2);
     echo '<div class="rb-kart-alt"><span class="rb-kart-kategoriler">';
-    if ($kategoriler) echo '<span class="rb-kategori-simgesi" aria-hidden="true">'.rb_ikon('liste').'</span>';
+    if ($kategoriler) echo '<span class="rb-kategori-simgesi" aria-hidden="true">'.rb_ikon('etiket').'</span>';
     foreach ($kategoriler as $c) echo '<a href="'.esc_url(get_category_link($c)).'">'.esc_html($c->name).'</a>';
     echo '</span><span class="rb-kart-actions">'.rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), $baslik, 'rb-kart-icon rb-kart-gonder');
     echo '<button type="button" class="rb-kart-icon rb-kart-paylas" data-paylas="'.esc_url($url).'" data-baslik="'.esc_attr($baslik).'" title="Paylaş" aria-label="Yazıyı paylaş">'.rb_ikon('paylas').'</button>';

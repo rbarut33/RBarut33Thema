@@ -584,11 +584,14 @@
   });
   $('rb-emoji-btn').onclick = function () { emoji.hidden = !emoji.hidden; };
 
-  function panelKapat() { kutu.querySelectorAll('[data-panel]').forEach(function (p) { p.classList.remove('acik'); }); }
+  function panelKapat() {
+    kutu.querySelectorAll('[data-panel]').forEach(function (p) { p.classList.remove('acik'); });
+    kutu.querySelectorAll('[data-ac]').forEach(function (d) { d.classList.remove('secili'); });
+  }
   kutu.querySelectorAll('[data-ac]').forEach(function (d) {
     d.onclick = function () {
       var p = kutu.querySelector('[data-panel="' + d.dataset.ac + '"]'), a = p.classList.contains('acik');
-      panelKapat(); if (!a) p.classList.add('acik');
+      panelKapat(); if (!a) { p.classList.add('acik'); d.classList.add('secili'); }
     };
   });
 
