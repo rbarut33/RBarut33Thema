@@ -1501,3 +1501,65 @@ html body.rb-giris-sayfa:has(.rb-akis) .rb-ucan svg{
 @media(prefers-reduced-motion:reduce){
   html body.rb-giris-sayfa:has(.rb-akis) .rb-ucan svg{animation:none!important}
 }
+
+
+/* 6.24.52: okuma listesi simgesinde yeşil parlama/hover kaldırıldı; yazı başlığı sola hizalandı. */
+html body.rb-tema .rb-listeye.secili .rb-bayrak{
+  fill:#8e0e2b!important;
+  stroke:#8e0e2b!important;
+}
+html body.rb-tema .rb-listeye.secili svg{
+  filter:none!important;
+}
+html body.rb-tema .rb-listeye:is(:hover,:focus-visible),
+html body.rb-tema .rb-yazi .rb-baslik-satir>.rb-listeye:is(:hover,:focus-visible){
+  background:transparent!important;
+  color:#8e0e2b!important;
+  filter:none!important;
+  box-shadow:none!important;
+}
+html body.rb-tema .rb-yazi .rb-baslik-satir{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0 0 3px!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+html body.rb-tema .rb-yazi .rb-baslik-satir>.rb-listeye{
+  position:absolute!important;
+  left:-25px!important;
+  top:0!important;
+  z-index:1;
+  display:grid!important;
+  place-items:center!important;
+  width:22px!important;
+  height:28px!important;
+  min-width:22px!important;
+  min-height:28px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#8e0e2b!important;
+  box-shadow:none!important;
+}
+html body.rb-tema .rb-yazi .rb-baslik-satir>.rb-listeye.secili{
+  background:transparent!important;
+  color:#8e0e2b!important;
+}
+html body.rb-tema .rb-yazi .rb-baslik-satir>.rb-listeye svg{
+  width:18px!important;
+  height:18px!important;
+  filter:none!important;
+}
+html body.rb-tema .rb-yazi .rb-baslik-satir>h1{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  text-align:left!important;
+}
