@@ -1263,6 +1263,19 @@ html body.rb-tema .rb-sohbet .rb-pencere-ust button[data-ac="kisiler"]:is(:hover
  html body.rb-tema .rb-ana{padding-top:calc(var(--ust) + 8px)}
 }
 
+/* 6.24.22: remove inherited article frame and flush the recommendation sidebar to the top. */
+html body.rb-tema .rb-yazi-duzen:not(.rb-tek),
+html body.rb-tema .rb-yazi-duzen:not(.rb-tek)>.rb-yazi-sutun,
+html body.rb-tema .rb-yazi-duzen:not(.rb-tek)>.rb-yazi-yan{border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important}
+html body.rb-tema .rb-yazi-duzen:not(.rb-tek){padding:0!important;background:transparent!important}
+html body.rb-tema .rb-yazi-duzen:not(.rb-tek)>.rb-yazi-sutun{margin:0!important;background:transparent!important}
+html body.rb-tema .rb-yazi-duzen:not(.rb-tek)>.rb-yazi-yan{margin-top:0!important;padding-top:0!important;align-self:start}
+html body.rb-tema .rb-yazi-duzen:not(.rb-tek)>.rb-yazi-yan>.rb-kesfet{margin-top:0!important;padding-top:0!important}
+html body.rb-tema .rb-yazi-duzen:not(.rb-tek)>.rb-yazi-yan .rb-kesfet>:first-child{margin-top:0!important}
+html body.rb-tema .rb-yazi-duzen:not(.rb-tek) .rb-yazi .rb-icerik{border:0!important;border-left:0!important;border-right:0!important}
+html body.rb-tema .rb-yazi-duzen:not(.rb-tek) .rb-yazar-avatar>.rb-avatar{border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important}
+@media(max-width:799px){html body.rb-tema .rb-yazi-duzen:not(.rb-tek)>.rb-yazi-yan{grid-column:1;margin-top:0!important}}
+
 /* Chat controls: no hollow burgundy button frames; icon-only controls stay borderless. */
 html body.rb-tema .rb-sohbet :is(.rb-sol,.rb-sag,.rb-pencere){border:0!important;border-radius:0!important;box-shadow:none!important}
 html body.rb-tema .rb-sohbet .rb-pencere-ust{border-bottom:0!important}

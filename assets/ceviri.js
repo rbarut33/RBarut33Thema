@@ -107,8 +107,11 @@
   }
   function yerlestir(x, c, h) {
     temizle(x);
-    var tur = x.dataset.cevir, y = document.createElement(tur === 'i' || tur === 'y' ? 'div' : 'span');
-    y.className = x.className.replace('rb-yazi-metni', 'rb-yazi-metni rb-cevrilen'); y.lang = h; y.dir = 'auto';
+    var tur = x.dataset.cevir, baglanti = tur === 'b' && x.tagName === 'A';
+    var y = baglanti ? x.cloneNode(false) : document.createElement(tur === 'i' || tur === 'y' ? 'div' : 'span');
+    y.className = (y.className || '').replace('rb-yazi-metni', 'rb-yazi-metni rb-cevrilen');
+    if (!y.classList.contains('rb-cevrilen')) y.classList.add('rb-cevrilen');
+    y.removeAttribute('data-cevir'); y.removeAttribute('data-id'); y.hidden = false; y.lang = h; y.dir = 'auto';
     if (tur === 'i') { y.innerHTML = c.metin; if (window.rbSadelestir) window.rbSadelestir(y); }
     else yaz(y, c.metin);
     x.hidden = true; x.rbKopya = y; x.parentNode.insertBefore(y, x.nextSibling);

@@ -5,7 +5,8 @@ if (!defined('ABSPATH')) exit;
    dışarıdan serbest metin kabul edilmez. Özelleştir'de Google anahtarı varsa resmi servis, yoksa anahtarsız servis. */
 const RB_DILLER = ['tr' => 'Türkçe', 'en' => 'English', 'de' => 'Deutsch', 'fr' => 'Français', 'es' => 'Español', 'it' => 'Italiano', 'nl' => 'Nederlands', 'pt' => 'Português', 'ru' => 'Русский', 'az' => 'Azərbaycanca', 'ar' => 'العربية', 'fa' => 'فارسی', 'ku' => 'Kurdî', 'zh' => '中文', 'ja' => '日本語', 'ko' => '한국어'];
 
-function rb_ceviri_acik() { return (bool) get_theme_mod('rb_ceviri', 1); }
+/* Translation is paused until links and full-page content are safely verified. */
+function rb_ceviri_acik() { return false; }
 
 /* Metin listesi -> [[çeviri, kaynak dil], ...] ya da null. */
 function rb_cevir_servis(array $m, $hedef) {
