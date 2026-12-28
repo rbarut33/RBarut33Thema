@@ -16,6 +16,20 @@
   if (perde) perde.onclick = kapat;
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') kapat(); });
 
+
+  var kategoriBtn = q('#rb-kategori-ac'), kategoriPanel = q('#rb-kategori-panel');
+  function kategoriKapat() { if (kategoriPanel) kategoriPanel.hidden = true; if (kategoriBtn) kategoriBtn.setAttribute('aria-expanded','false'); }
+  if (kategoriBtn && kategoriPanel) {
+    kategoriBtn.addEventListener('click', function () {
+      var acik = kategoriPanel.hidden;
+      kategoriPanel.hidden = !acik;
+      kategoriBtn.setAttribute('aria-expanded', acik ? 'true' : 'false');
+    });
+    var kategoriKapatBtn = q('#rb-kategori-kapat');
+    if (kategoriKapatBtn) kategoriKapatBtn.addEventListener('click', kategoriKapat);
+    document.addEventListener('click', function(e) { if (!kategoriPanel.hidden && !kategoriPanel.contains(e.target) && !kategoriBtn.contains(e.target)) kategoriKapat(); });
+  }
+
   var ara = q('#rb-ara-btn');
   if (ara) ara.onclick = function () { if (b.classList.toggle('rb-ara-acik')) q('.rb-arama input').focus(); };
 
