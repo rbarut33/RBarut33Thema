@@ -16,13 +16,6 @@ add_action('init', function () {
         $login = sanitize_user(wp_unslash($_GET['ref']), true);
         $u = $login ? get_user_by('login', $login) : false;
         if ($u) $ham = rb_davet_token($u->ID);
-    } elseif (!empty($_GET['davet'])) {
-        /* Önceki sürümün davet bağlantıları da çalışmaya devam eder. */
-        $parca = explode('.', sanitize_text_field(wp_unslash($_GET['davet'])), 2);
-        if (count($parca) === 2) {
-            $id = absint($parca[0]);
-            if ($id && get_userdata($id) && hash_equals(rb_davet_token($id), $parca[0].'.'.$parca[1])) $ham = $parca[0].'.'.$parca[1];
-        }
     }
     if (!$ham) return;
     $id = absint(explode('.', $ham, 2)[0]);
