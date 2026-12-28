@@ -28,10 +28,10 @@
   </form>
   <div class="rb-ust-sag">
     <?php if ($bolum === 'web'): ?>
-      <button type="button" class="rb-yuvarlak rb-kategori-ac" id="rb-kategori-ac" aria-expanded="false" aria-controls="rb-kategori-panel" title="Kategori etiketleri" aria-label="Kategori etiketlerini aç"><?php echo rb_ikon('etiket'); ?></button>
+      <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('arsiv')); ?>" title="Kategoriler, etiketler ve arşiv" aria-label="Kategoriler, etiketler ve arşiv"><?php echo rb_ikon('etiket'); ?></a>
       <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('rastgele')); ?>" title="Rastgele konu" aria-label="Rastgele konu"><?php echo rb_ikon('zar'); ?></a>
     <?php else: ?>
-      <button type="button" class="rb-yuvarlak rb-kategori-ac" id="rb-kategori-ac" aria-expanded="false" aria-controls="rb-kategori-panel" title="Kategori etiketleri" aria-label="Kategori etiketlerini aç"><?php echo rb_ikon('etiket'); ?></button>
+      <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('arsiv')); ?>" title="Kategoriler, etiketler ve arşiv" aria-label="Kategoriler, etiketler ve arşiv"><?php echo rb_ikon('etiket'); ?></a>
     <?php endif; ?>
     <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('chat')); ?>" title="Sohbet" aria-label="Sohbet"><?php echo rb_ikon('sohbet'); ?></a>
     <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('mesajlar')); ?>" title="Mesajlar" aria-label="Mesajlar"><?php echo rb_ikon('posta'); ?><em class="rb-sayac" data-rozet="mesajlar" hidden></em></a>
@@ -67,34 +67,7 @@
   <?php $yt_mi = $bolum === 'yt'; rb_uye_formu(rb_url($yt_mi ? 'chat' : 'web'), $yt_mi); ?>
 </dialog>
 <?php endif; ?>
-<?php
-$rb_kategoriler = get_categories(['hide_empty' => true, 'orderby' => 'name', 'order' => 'ASC']);
-$rb_aktif_kategori = is_category() ? get_queried_object() : null;
-$rb_etiketler = [];
-if ($rb_aktif_kategori && !is_wp_error($rb_aktif_kategori)) {
-  $rb_yazilar = get_posts(['cat' => (int) $rb_aktif_kategori->term_id, 'posts_per_page' => 100, 'fields' => 'ids', 'no_found_rows' => true]);
-  if ($rb_yazilar) {
-    foreach (wp_get_object_terms($rb_yazilar, 'post_tag', ['orderby' => 'name', 'order' => 'ASC']) as $rb_t) $rb_etiketler[$rb_t->term_id] = $rb_t;
-  }
-}
-?>
-<nav class="rb-yatay-menu" aria-label="Ana menü">
-  <div class="rb-yatay-ogeler">
-  <?php foreach (rb_menu_ogeleri() as $o): ?>
-    <a class="<?php echo $aktif === $o[0] ? 'secili' : ''; ?>" href="<?php echo esc_url(rb_url($o[0])); ?>"><?php echo rb_ikon($o[1]); ?><span><?php echo esc_html($o[2]); ?></span><?php if ($o[0] === 'mesajlar') echo '<em class="rb-sayac" data-rozet="mesajlar" hidden></em>'; ?></a>
-  <?php endforeach; ?>
-  <?php if (get_theme_mod('rb_destek_url')): ?><a href="<?php echo esc_url(get_theme_mod('rb_destek_url')); ?>"><?php echo rb_ikon('bagis'); ?><span>Destek ol</span></a><?php endif; ?>
-  </div>
-  <?php if ($bolum === 'web'): ?>
-  <div class="rb-yatay-kategoriler" aria-label="Kategoriler">
-    <?php foreach ($rb_kategoriler as $c): ?><a class="<?php echo $rb_aktif_kategori && $rb_aktif_kategori->term_id === $c->term_id ? 'secili' : ''; ?>" href="<?php echo esc_url(get_category_link($c)); ?>"><?php echo esc_html($c->name); ?></a><?php endforeach; ?>
-  </div>
-  <?php endif; ?>
-</nav>
-<section class="rb-kategori-panel" id="rb-kategori-panel" hidden aria-label="Kategori etiketleri">
-  <div class="rb-kategori-panel-ust"><strong><?php echo $rb_aktif_kategori ? esc_html($rb_aktif_kategori->name).' etiketleri' : 'Kategori etiketleri'; ?></strong><button type="button" id="rb-kategori-kapat" aria-label="Kapat">✕</button></div>
-  <?php if ($rb_etiketler): ?><div class="rb-etiket-listesi"><?php foreach ($rb_etiketler as $rb_t): ?><a href="<?php echo esc_url(get_tag_link($rb_t)); ?>"><?php echo esc_html($rb_t->name); ?></a><?php endforeach; ?></div><?php else: ?><p>Bu kategori için etiket bulunamadı. Önce bir kategori seçin.</p><?php endif; ?>
-</section>
+
 
 <div id="rb-perde" hidden></div>
 <main class="rb-ana">
