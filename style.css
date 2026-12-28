@@ -1092,6 +1092,33 @@ html body.rb-tema .rb-kart .rb-kart-icon:is(:hover,:focus-visible){background:tr
 html body.rb-tema .rb-kart .rb-kart-icon:focus-visible{outline:2px solid #14532d;outline-offset:2px}
 html body.rb-tema .rb-kart .rb-kart-icon:active{transform:scale(.94)}
 
+/* Card metadata and category labels: left-aligned byline, categories first, comment action last. */
+html body.rb-tema .rb-kart-icerik>.rb-kart-meta{display:flex!important;align-items:center;justify-content:flex-start!important;flex:1 1 auto!important;min-width:0;width:100%;text-align:left}
+html body.rb-tema .rb-kart-byline{grid-column:auto;justify-self:start!important;justify-content:flex-start!important;align-items:center;gap:5px;width:100%;max-width:100%;font-size:12px;line-height:1.35;text-align:left}
+html body.rb-tema .rb-kart-yazar{max-width:14ch;font-size:12px;font-weight:600}
+html body.rb-tema .rb-kart-tarih{font-size:12px;color:#574d40}
+html body.rb-tema .rb-kart-kategoriler{display:flex;align-items:center;gap:4px;flex:1 1 auto;min-width:0;overflow:hidden}
+html body.rb-tema .rb-kategori-simgesi{display:inline-grid;place-items:center;flex:none;width:15px;height:15px;color:#14532d}
+html body.rb-tema .rb-kategori-simgesi svg{display:block;width:15px;height:15px}
+html body.rb-tema .rb-kart-kategoriler>a{flex:0 1 auto;min-width:0;max-width:100%;padding:1px 7px!important;border:1px solid rgba(20,83,45,.34)!important;border-radius:999px!important;background:rgba(20,83,45,.07)!important;color:#14532d!important;font-size:11px;font-weight:650;line-height:1.4;text-decoration:none}
+html body.rb-tema .rb-kart-kategoriler>a:is(:hover,:focus-visible){border-color:#14532d!important;background:#14532d!important;color:#fff!important;filter:none}
+html body.rb-tema .rb-kart-actions>a.rb-kart-yorum{display:inline-flex!important;align-items:center;justify-content:center;gap:3px;width:auto!important;min-width:30px!important;height:30px!important;padding:3px 4px!important;color:#8e0e2b!important;text-decoration:none;white-space:nowrap}
+html body.rb-tema .rb-kart-actions>a.rb-kart-yorum svg{width:17px;height:17px;flex:none}
+html body.rb-tema .rb-kart-actions>a.rb-kart-yorum span{font-size:11px;line-height:1}
+html body.rb-tema .rb-kart-actions>a.rb-kart-yorum:is(:hover,:focus-visible){color:#14532d!important;filter:drop-shadow(0 1px 2px rgba(20,83,45,.25))}
+html body.rb-tema .rb-yazi .rb-baslik-satir{display:grid!important;grid-template-columns:26px minmax(0,1fr);align-items:start;gap:5px;width:100%;min-width:0;margin:0 0 3px!important;padding:0!important;border:0!important;text-align:left}
+html body.rb-tema .rb-yazi .rb-baslik-satir>.rb-listeye{grid-column:1;display:inline-grid!important;place-items:center;align-self:start;width:24px!important;height:28px!important;min-width:24px!important;min-height:28px!important;margin:0!important;padding:2px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#8e0e2b!important}
+html body.rb-tema .rb-yazi .rb-baslik-satir>.rb-listeye svg{display:block;width:18px;height:18px}
+html body.rb-tema .rb-yazi .rb-baslik-satir>.rb-listeye:is(:hover,:focus-visible){color:#14532d!important;filter:drop-shadow(0 1px 2px rgba(20,83,45,.25))}
+html body.rb-tema .rb-yazi .rb-baslik-satir>h1{grid-column:2;min-width:0;width:100%;margin:0!important;padding:0!important;border:0!important;border-bottom:0!important;box-shadow:none!important;color:#8e0e2b!important;font-size:clamp(20px,3.2vw,28px);font-weight:700;line-height:1.22;text-align:left;overflow-wrap:anywhere}
+html body.rb-tema .rb-yazi .rb-kategori-liste{display:flex;align-items:center;gap:5px;min-width:0}
+html body.rb-tema .rb-yazi .rb-kategori-liste>.rb-kategori-simgesi{width:16px;height:16px}
+html body.rb-tema .rb-yazi .rb-kategori-liste>.rb-kategori-simgesi svg{width:16px;height:16px}
+html body.rb-tema .rb-yazi .rb-kategori-liste>.rb-cipler{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:0;padding:0;min-width:0}
+html body.rb-tema .rb-yazi .rb-kategori-liste .rb-cipler>a{padding:2px 8px!important;border:1px solid rgba(20,83,45,.34)!important;border-radius:999px!important;background:rgba(20,83,45,.07)!important;color:#14532d!important;font-size:12px;font-weight:600;line-height:1.4;text-decoration:none}
+html body.rb-tema .rb-yazi .rb-kategori-liste .rb-cipler>a:is(:hover,:focus-visible){border-color:#14532d!important;background:#14532d!important;color:#fff!important}
+@media(max-width:480px){html body.rb-tema .rb-kart-yazar{max-width:11ch;font-size:11.5px}html body.rb-tema .rb-kart-tarih{font-size:11.5px}html body.rb-tema .rb-yazi .rb-baslik-satir{grid-template-columns:24px minmax(0,1fr);gap:4px}html body.rb-tema .rb-yazi .rb-baslik-satir>.rb-listeye{width:22px!important;min-width:22px!important}}
+
 /* Yazı altı önceki/sonraki: kayan başlık ve okların çerçevesiz, sade hali. */
 html body.rb-tema .rb-yeni-eski{gap:8px!important;margin:6px 0 20px!important;background:transparent!important}
 html body.rb-tema .rb-yeni-eski>a:not(.rb-orta-logo),html body.rb-tema .rb-yeni-eski>span:not(.rb-orta-logo){display:flex;align-items:center;gap:5px;min-width:0;width:100%;height:auto;min-height:28px;padding:0;background:transparent!important;border:0!important;box-shadow:none!important;color:#8e0e2b!important;text-decoration:none}

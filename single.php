@@ -31,9 +31,9 @@
     <?php if ($yazi_mi): ?>
     <div class="rb-baslik-alt">
       <small><?php echo esc_html(get_the_date().' · '.$sure.' dk okuma'); ?></small>
-      <div class="rb-cipler">
+      <div class="rb-kategori-liste"><span class="rb-kategori-simgesi" aria-hidden="true"><?php echo rb_ikon('liste'); ?></span><div class="rb-cipler">
         <?php foreach (array_slice((array) get_the_category(), 0, 2) as $c) echo '<a href="'.esc_url(get_category_link($c)).'">'.esc_html($c->name).'</a>'; ?>
-      </div>
+      </div></div>
     </div>
     <?php endif; ?>
     <?php if (has_post_thumbnail() && !$resim_var) the_post_thumbnail('large', ['class' => 'rb-one']); ?>
