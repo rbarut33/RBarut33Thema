@@ -208,9 +208,9 @@ img.rb-avatar{object-fit:cover;background:var(--yuzey2);padding:0}
 .rb-yazi-duzen>.rb-yazi{--yazi:#000;--soluk:#000;--yuzey:#fbf4d8;--yuzey2:#fbf4d8;--cizgi:#8e0e2b;--altin:#8e0e2b;background:#fbf4d8;color:var(--yazi);border:1px solid var(--cizgi);border-radius:14px;padding:22px 24px;box-shadow:0 10px 30px rgba(122,60,20,.16)}
 .rb-yazi a:not(.rb-abone-btn){color:#8e0e2b}
 .rb-yazi .rb-icerik a{text-decoration:underline}
-.rb-yazi .rb-icerik{background:repeating-linear-gradient(transparent 0 31px,#8e0e2b 31px 32px);background-attachment:local;border:0;border-left:2px solid #8e0e2b;border-radius:0;padding:0 0 0 16px;line-height:32px}
-.rb-yazi .rb-icerik p,.rb-yazi .rb-icerik ul,.rb-yazi .rb-icerik ol{margin:0 0 32px}
-.rb-yazi .rb-icerik h2,.rb-yazi .rb-icerik h3,.rb-yazi .rb-icerik h4{line-height:32px;margin:0 0 32px}
+.rb-yazi .rb-icerik{--rb-satir:1.75em;background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--rb-satir) - 1px),#8e0e2b calc(var(--rb-satir) - 1px) var(--rb-satir));background-size:100% var(--rb-satir);background-attachment:local;border:0;border-left:2px solid #8e0e2b;border-radius:0;padding:0 0 0 16px;line-height:1.75}
+.rb-yazi .rb-icerik p,.rb-yazi .rb-icerik ul,.rb-yazi .rb-icerik ol{margin:0 0 var(--rb-satir)}
+.rb-yazi .rb-icerik h2,.rb-yazi .rb-icerik h3,.rb-yazi .rb-icerik h4{line-height:1.75;margin:0 0 var(--rb-satir)}
 /* Editörde seçilmiş koyu zemine göre renkler kağıtta da okunsun. */
 .rb-yazi .rb-icerik :not(a){color:inherit!important;background-color:transparent!important}
 .rb-yazi .rb-icerik pre,.rb-yazi .rb-icerik blockquote{background-color:var(--yuzey2)!important}
@@ -923,18 +923,26 @@ html body.rb-tema #rb-yukari:is(:hover,:focus-visible){background:#fbf4d8!import
 
 /* ---- Son düzen: tek palet (defter sarısı + bordo), siyah yazı, minimal düğmeler ---- */
 html body.rb-tema .rb-yazi-duzen>.rb-yazi{--yazi:#000;--soluk:#000;--altin:#8e0e2b;--cizgi:#8e0e2b;background:#fbf4d8;color:#000;border:1px solid #8e0e2b;box-shadow:none;padding:16px 18px}
-html body.rb-tema .rb-yazi-duzen .rb-yazi .rb-icerik{color:#000!important;background:repeating-linear-gradient(transparent 0 31px,#8e0e2b 31px 32px)!important;background-attachment:local;border:0!important;border-left:1px solid #8e0e2b!important;margin:0;padding:0 0 0 16px;box-shadow:none}
+html body.rb-tema .rb-yazi-duzen .rb-yazi .rb-icerik{--rb-satir:1.75em;color:#000!important;background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--rb-satir) - 1px),#8e0e2b calc(var(--rb-satir) - 1px) var(--rb-satir))!important;background-size:100% var(--rb-satir)!important;background-attachment:local;border:0!important;border-left:1px solid #8e0e2b!important;margin:0;padding:0 0 0 16px;box-shadow:none;line-height:1.75}
 html body.rb-tema .rb-yazi-duzen .rb-yazi :is(p,li,span,small,td,th,blockquote,em,strong,b,div){color:#000!important}
 html body.rb-tema .rb-yazi-duzen .rb-yazi :is(h1,h2,h3,h4,a){color:#8e0e2b!important}
 html body.rb-tema .rb-yazi-duzen .rb-yazi h1{border-color:#8e0e2b!important}
 html body.rb-tema .rb-yazi-duzen .rb-yazi .rb-icerik blockquote,html body.rb-tema .rb-yazi-duzen .rb-yazi .rb-icerik pre{background:#fbf4d8!important;border:1px solid #8e0e2b}
+html body.rb-tema .rb-yazi-duzen .rb-yazi .rb-icerik :is(p,ul,ol,h2,h3,h4){line-height:1.75;margin-bottom:var(--rb-satir)}
 
 /* Başlık satırı: okuma listesi düğmesi başlığın yanında sabit */
 .rb-baslik-satir{display:flex;align-items:flex-start;gap:8px}
 .rb-baslik-satir h1{flex:1 1 auto;min-width:0;margin:0}
-html body.rb-tema .rb-listeye.rb-mini{flex:none;width:28px;height:28px;margin-top:6px;padding:0;background:transparent!important;border:1px solid #8e0e2b;border-radius:50%;color:#8e0e2b;display:grid;place-items:center}
+html body.rb-tema .rb-listeye.rb-mini{flex:none;width:24px;height:24px;min-width:24px;min-height:24px;margin-top:6px;padding:0;background:transparent!important;border:0;border-radius:50%;color:#8e0e2b;display:grid;place-items:center}
 html body.rb-tema .rb-listeye.rb-mini svg{width:14px;height:14px}
 html body.rb-tema .rb-listeye.rb-mini.secili{background:#8e0e2b!important;color:#fbf4d8!important}
+html body.rb-tema .rb-liste-bas{flex-wrap:nowrap;gap:4px;min-width:0}
+html body.rb-tema .rb-liste-bas b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body.rb-tema .rb-liste-bas button,html body.rb-tema .rb-okuma-serit button{flex:none;min-height:28px;padding:3px 8px;border:0!important;background:transparent;color:#8e0e2b;font-size:12px;line-height:1.2;white-space:nowrap}
+html body.rb-tema .rb-liste-panel ol{flex-wrap:nowrap;overflow-x:auto;max-width:100%}
+html body.rb-tema .rb-liste-panel li{flex:none}
+html body.rb-tema .rb-liste-panel li a{padding:5px 7px}
+html body.rb-tema .rb-liste-panel .rb-sil{padding:0 8px}
 
 /* Yazar kutusu: avatar | ad | küçük araçlar | bağış */
 .rb-yazar-ad{flex:1 1 auto;min-width:0}

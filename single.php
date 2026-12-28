@@ -17,7 +17,6 @@
       <span class="rb-araclar">
         <button type="button" class="rb-cip" data-boyut="-1" aria-label="Yazıyı küçült">A−</button>
         <button type="button" class="rb-cip" data-boyut="1" aria-label="Yazıyı büyüt">A+</button>
-        <button type="button" class="rb-cip" data-paylas="<?php echo esc_url(get_permalink()); ?>" data-baslik="<?php echo esc_attr(wp_strip_all_tags(get_the_title())); ?>" title="Paylaş" aria-label="Paylaş"><?php echo rb_ikon('paylas'); ?></button>
         <?php echo rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), wp_strip_all_tags(get_the_title()), 'rb-cip'); ?>
       </span>
       <?php $bagis = rb_bagis_url((int) get_the_author_meta('ID')); ?>
@@ -41,7 +40,6 @@
       <?php echo rb_oy_kutusu(get_the_ID()); ?>
       <span class="rb-alt-sag-sag">
         <?php echo rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), wp_strip_all_tags(get_the_title()), 'rb-paylas-alt'); ?>
-        <button type="button" class="rb-paylas-alt" data-paylas="<?php echo esc_url(get_permalink()); ?>" data-baslik="<?php echo esc_attr(wp_strip_all_tags(get_the_title())); ?>" title="Paylaş" aria-label="Paylaş"><?php echo rb_ikon('paylas'); ?></button>
       </span>
     </div>
     <?php endif; ?>

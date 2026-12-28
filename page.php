@@ -20,7 +20,6 @@
         <?php echo rb_liste_dugmesi(get_the_ID(), 'rb-cip'); ?>
         <button type="button" class="rb-cip" data-boyut="-1" aria-label="Yazıyı küçült">A−</button>
         <button type="button" class="rb-cip" data-boyut="1" aria-label="Yazıyı büyüt">A+</button>
-        <button type="button" class="rb-cip" data-paylas="<?php echo esc_url(get_permalink()); ?>" data-baslik="<?php echo esc_attr(wp_strip_all_tags(get_the_title())); ?>" title="Paylaş" aria-label="Paylaş"><?php echo rb_ikon('paylas'); ?></button>
         <?php echo rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), wp_strip_all_tags(get_the_title()), 'rb-cip'); ?>
       </span></div>
     <?php endif; ?>

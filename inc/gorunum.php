@@ -68,11 +68,10 @@ function rb_yazi_karti() {
     echo '<div class="rb-tarih"><span class="rb-kart-yazar">'.esc_html(get_the_author()).'</span><span>'.esc_html(get_the_date('j M Y')).'</span><span class="rb-kart-kategoriler">';
     foreach (array_slice((array) get_the_category(), 0, 2) as $c) echo '<a href="'.esc_url(get_category_link($c)).'">'.esc_html($c->name).'</a>';
     echo '</span></div>';
-    /* Yorum ve paylaşım düğmeleri kategori/metaveri satırından ayrı kalır. */
+    /* Yorum ve gönder düğmeleri kategori/metaveri satırından ayrı kalır. */
     $yorum = (int) get_comments_number();
     echo '<div class="rb-kart-alt"><a class="rb-kart-yorum" href="'.esc_url(get_permalink().'#comments').'" aria-label="'.$yorum.' yorum">'.rb_ikon('yorum').$yorum.'</a>';
-    echo '<span class="rb-kart-dugme">'.rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), $baslik);
-    echo '<button type="button" data-paylas="'.esc_url(get_permalink()).'" data-baslik="'.esc_attr($baslik).'" title="Paylaş" aria-label="Paylaş">'.rb_ikon('paylas').'</button></span></div></article>';
+    echo '<span class="rb-kart-dugme">'.rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), $baslik).'</span></div></article>';
 }
 
 /* Yalnızca onaylı üyeler özel mesajla gönderebilir. */

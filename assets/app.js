@@ -43,6 +43,7 @@
     if (navigator.clipboard) navigator.clipboard.writeText(adres).then(function () { bildir('Bağlantı kopyalandı.'); }, elle);
     else elle();
   }
+  /* Canlı yayın paylaşımını koru; yazı ve kart şablonları artık data-paylas üretmiyor. */
   document.addEventListener('click', function (e) {
     var k = e.target.closest('[data-kopyala]'); if (k) { kopyala(k.dataset.kopyala); return; }
     var p = e.target.closest('[data-paylas]'); if (!p) return;
@@ -50,7 +51,6 @@
     if (navigator.share) navigator.share({ title: p.dataset.baslik || document.title, url: adres }).catch(function () {});
     else kopyala(adres);
   });
-
   /* Arkadaşa gönder ve Mesajlar'da yazı seçme: aynı küçük pencere. */
   var S = window.RB_SITE || {};
   function getir(url, secenek) {
