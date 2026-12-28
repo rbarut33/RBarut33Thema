@@ -8,6 +8,11 @@
        <a class="rb-cip" href="<?php echo esc_url(RB_YT_KANAL); ?>" target="_blank" rel="noopener">YouTube’da aç</a></p>
   </div>
 </section>
+<nav class="rb-kanal-sekmeler" aria-label="YouTube kanal bölümleri">
+  <a class="secili" href="<?php echo esc_url(rb_url('youtube')); ?>">Videolar</a>
+  <a href="<?php echo esc_url(rb_url('canli')); ?>">Canlı yayın</a>
+  <a href="<?php echo esc_url(RB_YT_KANAL.'/live'); ?>" target="_blank" rel="noopener">YouTube'da aç</a>
+</nav>
 <div class="rb-cipler">
   <button type="button" class="secili" data-sirala="tarih">En yeni</button>
   <button type="button" data-sirala="izlenme">Popüler</button>
