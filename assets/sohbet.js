@@ -232,27 +232,33 @@
     var m = el('div'); m.id = 'rb-kisi'; m.setAttribute('role', 'dialog');
     var varMi = (veri.arkadaslar || []).some(function (a) { return a.id === k.id; });
     var yok = (veri.yoksay || []).indexOf(k.id) >= 0;
+    var kapat = dugme('✕', menuKapat, 'rb-kisi-kapat');
+    kapat.title = 'Kapat'; kapat.setAttribute('aria-label', 'Kapat'); m.appendChild(kapat);
     var a = avatar(k); a.classList.add('rb-buyuk'); m.appendChild(a);
     m.appendChild(el('b', '', k.ad));
-    function sec(y, f) { m.appendChild(dugme(y, function () { menuKapat(); f(); }, 'rb-cip')); }
+    function sec(y, f, hedef) { (hedef || m).appendChild(dugme(y, function () { menuKapat(); f(); }, 'rb-cip')); }
     sec('@ Bahset', function () { metin.value += '@' + (k.etiket || k.ad) + ' '; metin.focus(); });
     sec('✉️ Özel mesaj', function () { ozeleGec(k); });
     sec(varMi ? 'Arkadaşlıktan çıkar' : 'Arkadaş ekle', function () { arkadas(k.id, varMi ? 'sil' : 'iste'); if (!varMi) durum('Arkadaşlık isteği gönderildi.'); });
     if (k.rutbe < 2) sec(yok ? 'Yok saymayı kaldır' : 'Yok say', function () { api('yoksay', 'POST', { id: k.id }).then(function () { sifirla(); }).catch(hata); });
     if (C.rutbe > k.rutbe) {
+      var yonetim = el('div', 'rb-kisi-yonetim');
       var ceza = function (tur, soruDk) {
         var dk = 0;
         if (soruDk) { dk = prompt('Kaç dakika? (0 = süresiz)', '10'); if (dk === null) return; if (!/^\d+$/.test(dk)) { durum('Süreyi sayı olarak yaz.'); return; } }
         var sebep = prompt('Sebep:', ''); if (sebep === null) return;
         api('yonet', 'POST', { id: k.id, islem: tur, dk: +dk, sebep: sebep }).then(function () { durum('İşlem uygulandı.'); cek(); }).catch(hata);
       };
-      if (yetkili('sustur')) { sec('⚠ Uyar', function () { ceza('uyari'); }); sec('🔇 Sustur', function () { ceza('sustur', true); }); }
-      if (yetkili('at')) sec('👢 At (5 dk)', function () { ceza('at'); });
-      if (yetkili('yasak')) { sec('⛔ Yasakla', function () { ceza('yasak', true); }); if (C.rutbe >= 3) sec('🌐 IP yasağı', function () { ceza('ip', true); }); }
+      if (yetkili('sustur')) { sec('⚠ Uyar', function () { ceza('uyari'); }, yonetim); sec('🔇 Sustur', function () { ceza('sustur', true); }, yonetim); }
+      if (yetkili('at')) sec('👢 At (5 dk)', function () { ceza('at'); }, yonetim);
+      if (yetkili('yasak')) { sec('⛔ Yasakla', function () { ceza('yasak', true); }, yonetim); if (C.rutbe >= 3) sec('🌐 IP yasağı', function () { ceza('ip', true); }, yonetim); }
+      if (yonetim.childNodes.length) {
+        yonetim.insertBefore(el('b', 'rb-kisi-yonetim-baslik', 'Yönetim seçenekleri'), yonetim.firstChild);
+        m.appendChild(yonetim);
+      }
     }
-    sec('Vazgeç', function () {});
     kutu.appendChild(m);
-    m.querySelector('button').focus();
+    kapat.focus();
   }
 
   function baslik() { kutu.classList.toggle('rb-secili', !!ozel); $('rb-oda-adi').textContent = ozel ? '🔒 ' + (ozelAd || 'Özel mesaj') : mesajModu ? 'Mesajlar' : '# ' + C.odalar[oda]; }
