@@ -2020,3 +2020,27 @@ html body.rb-tema #rb-kisi>.rb-cip{
   min-height:30px!important;
   padding:5px 8px!important;
 }
+
+
+/* 6.24.103: Üye menüsünde sağ üstte X ve ayrı yönetim alanı. */
+html body.rb-tema #rb-kisi{position:absolute!important;padding-top:38px!important}
+html body.rb-tema #rb-kisi .rb-kisi-kapat{
+  position:absolute!important;top:6px!important;right:7px!important;
+  width:28px!important;height:28px!important;min-height:28px!important;
+  display:grid!important;place-items:center!important;
+  padding:0!important;border:0!important;border-radius:4px!important;
+  background:transparent!important;color:#8e0e2b!important;
+  font-size:19px!important;line-height:1!important;
+}
+html body.rb-tema #rb-kisi .rb-kisi-kapat:hover{
+  background:#14532d!important;color:#fff!important;
+}
+html body.rb-tema #rb-kisi .rb-kisi-yonetim{
+  display:flex!important;flex-direction:column!important;gap:3px!important;
+  margin-top:7px!important;padding-top:8px!important;
+  border-top:1px solid rgba(142,14,43,.35)!important;
+}
+html body.rb-tema #rb-kisi .rb-kisi-yonetim-baslik{
+  display:block!important;margin:0 0 4px!important;
+  color:#8e0e2b!important;font-size:12px!important;
+}
