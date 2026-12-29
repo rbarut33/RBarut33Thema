@@ -2256,7 +2256,7 @@ html body.rb-tema .rb-yazar-detay .rb-yazar-sosyal>*{
   margin:0!important;
 }
 html body.rb-tema .rb-yazar-detay .rb-yazar-hakkinda{margin:0!important;line-height:1.5!important}
-html body.rb.tema .rb-yazar-detay .rb-yazar-konu-listesi{min-width:0}
+html body.rb-tema .rb-yazar-detay .rb-yazar-konu-listesi{min-width:0}
 html body.rb-tema .rb-yazar-detay .rb-yazar-konu-listesi>b{display:block;margin-bottom:3px}
 html body.rb-tema .rb-yazar-detay .rb-yazar-konu-listesi ul{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;padding:0;list-style:none}
 html body.rb-tema .rb-yazar-detay .rb-yazar-konu-listesi li{margin:0;padding:0}
