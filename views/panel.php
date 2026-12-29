@@ -150,6 +150,42 @@ echo '</nav>';
 
 if ($sekme === 'profil') {
     rb_profil_formu($ben);
+
+    /* Oy geçmişi: tek arama alanı ve tek tür filtresi. Yalnızca giriş yapan üyenin kendi kayıtları. */
+    $oy_turu = sanitize_key($_GET['oy_turu'] ?? 'tumu');
+    if (!in_array($oy_turu, ['tumu', 'faydali', 'faydasiz'], true)) $oy_turu = 'tumu';
+    $oy_ara = sanitize_text_field(wp_unslash($_GET['oy_ara'] ?? ''));
+    $oy_sayfa = max(1, absint($_GET['oy_sayfa'] ?? 1));
+    $oylar = array_values(array_filter(rb_oy_gecmisi($ben), function ($kayit) use ($oy_turu, $oy_ara) {
+        if ($oy_turu !== 'tumu' && $kayit['tur'] !== $oy_turu) return false;
+        if ($oy_ara !== '') {
+            $baslik = get_the_title($kayit['id']);
+            if (mb_stripos(wp_strip_all_tags($baslik), $oy_ara) === false) return false;
+        }
+        return true;
+    }));
+    $oy_toplam = count($oylar);
+    $oy_sayfa_adet = max(1, (int) ceil($oy_toplam / 20));
+    $oylar = array_slice($oylar, ($oy_sayfa - 1) * 20, 20);
+    echo '<section class="rb-kutu rb-oy-gecmisi"><h3>Oy geçmişim</h3><form method="get" action="'.esc_url(home_url('/')).'" class="rb-oy-gecmis-ara"><input type="hidden" name="rb_sayfa" value="panel"><input type="hidden" name="sekme" value="profil"><label class="screen-reader-text" for="rb-oy-ara">Oy geçmişinde ara</label><input id="rb-oy-ara" type="search" name="oy_ara" value="'.esc_attr($oy_ara).'" placeholder="Konu başlığında ara…"><label class="screen-reader-text" for="rb-oy-turu">Oy türü</label><select id="rb-oy-turu" name="oy_turu"><option value="tumu"'.selected($oy_turu, 'tumu', false).'>Tüm oylar</option><option value="faydali"'.selected($oy_turu, 'faydali', false).'>👍 Faydalı oylar</option><option value="faydasiz"'.selected($oy_turu, 'faydasiz', false).'>👎 Faydasız oylar</option></select><button type="submit" class="rb-cip" aria-label="Oy geçmişini ara" title="Ara">⌕ Ara</button></form>';
+    if (!$oylar) echo '<p class="rb-bos">Bu filtrede gösterilecek oy bulunamadı.</p>';
+    else {
+        echo '<ul class="rb-oy-gecmis-liste">';
+        foreach ($oylar as $oy) {
+            $post = get_post($oy['id']);
+            if (!$post) continue;
+            $faydali = $oy['tur'] === 'faydali';
+            echo '<li><span class="rb-oy-gecmis-el" aria-label="'.($faydali ? 'Faydalı' : 'Faydasız').'" title="'.($faydali ? 'Faydalı' : 'Faydasız').'">'.($faydali ? '👍' : '👎').'</span><a href="'.esc_url(get_permalink($post)).'">'.esc_html(get_the_title($post)).'</a><time datetime="'.esc_attr(wp_date('c', $oy['zaman'])).'">'.esc_html(wp_date('d.m.Y H:i', $oy['zaman'])).'</time></li>';
+        }
+        echo '</ul>';
+        if ($oy_sayfa_adet > 1) {
+            echo '<nav class="nav-links" aria-label="Oy geçmişi sayfaları">';
+            for ($i = 1; $i <= $oy_sayfa_adet; $i++) echo '<a class="page-numbers'.($i === $oy_sayfa ? ' current' : '').'" href="'.esc_url(add_query_arg(['rb_sayfa' => 'panel', 'sekme' => 'profil', 'oy_ara' => $oy_ara, 'oy_turu' => $oy_turu, 'oy_sayfa' => $i], home_url('/'))).'">'.(int) $i.'</a>';
+            echo '</nav>';
+        }
+    }
+    echo '</section>';
+
     $davet_link = rb_davet_url($ben);
     $davet_sayisi = count(get_users(['meta_key' => 'rb_davet_eden', 'meta_value' => $ben, 'number' => -1, 'fields' => 'ID']));
     echo '<section class="rb-kutu rb-davet-kutu"><h3>Arkadaşlarını davet et</h3><p>Bu bağlantıyı paylaş. Bağlantından kayıt olan kişiler davet listene eklenir ve sana arkadaşlık isteği gönderilir.</p><div class="rb-davet-link"><input type="url" readonly value="'.esc_attr($davet_link).'" aria-label="Davet bağlantın"><button type="button" class="rb-cip" data-kopyala="'.esc_attr($davet_link).'">Bağlantıyı kopyala</button></div><p><b>'.number_format_i18n($davet_sayisi).'</b> kişi davetinle kayıt oldu.</p></section>
