@@ -2044,3 +2044,6 @@ html body.rb-tema #rb-kisi .rb-kisi-yonetim-baslik{
   display:block!important;margin:0 0 4px!important;
   color:#8e0e2b!important;font-size:12px!important;
 }
+
+/* Yayın bildirimindeki yönetici imzasını ayrı satırlarda göster. */
+.rb-zil-panel li>a,.rb-zil-panel li>span{white-space:pre-line}
