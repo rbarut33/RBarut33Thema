@@ -1,10 +1,8 @@
 <?php get_header(); ?>
 <?php while (have_posts()): the_post();
     $icerik = apply_filters('the_content', get_the_content());
-    /* İçeride fotoğraf varsa öne çıkan görsel üstte tekrar gösterilmez. */
-    $resim_var = (bool) preg_match('/<img\b/i', $icerik);
     $yazi_mi = is_singular('post');
-    $sure = max(1, (int) ceil(count(preg_split('/\s+/u', trim(wp_strip_all_tags($icerik)), -1, PREG_SPLIT_NO_EMPTY)) / 200));
+    $sure = max(1, (int) ceil(count(preg_split('/\\s+/u', trim(wp_strip_all_tags($icerik)), -1, PREG_SPLIT_NO_EMPTY)) / 200));
     $onceki = $yazi_mi ? get_previous_post() : null;
     $sonraki = $yazi_mi ? get_next_post() : null;
 ?>
@@ -36,7 +34,6 @@
       </div></div>
     </div>
     <?php endif; ?>
-    <?php if (has_post_thumbnail() && !$resim_var) the_post_thumbnail('large', ['class' => 'rb-one']); ?>
     <div class="rb-icerik" data-cevir="i" data-id="<?php the_ID(); ?>"><?php echo $icerik; wp_link_pages(); ?></div>
     <?php if ($yazi_mi && function_exists('jetpack_likes')) jetpack_likes(); ?>
     <?php if ($yazi_mi): ?>
