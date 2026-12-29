@@ -2335,3 +2335,23 @@ html body.rb-tema .rb-icerik-oklari .rb-orta-logo{
   background:transparent!important;
 }
 html body.rb-tema .rb-icerik-oklari .rb-orta-logo img{height:22px!important;width:auto!important}
+
+
+/* İstatistikler: yazı ve davet kayıtlarını ayrı sekmelerde, sayfalı göster. */
+.rb-istatistik-sekmeler{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;border-bottom:1px solid var(--cizgi)}
+.rb-istatistik-sekmeler a{display:inline-block;padding:9px 14px;color:var(--yazi);border-bottom:2px solid transparent;text-decoration:none}
+.rb-istatistik-sekmeler a.secili{border-color:var(--bordo);color:var(--bordo);font-weight:700}
+.rb-istatistik-yazi{padding:12px 0;border-bottom:1px solid var(--cizgi)}
+.rb-istatistik-yazi:last-child{border-bottom:0}
+.rb-istatistik-yazi h4{margin:0 0 5px;font-size:16px}
+.rb-istatistik-tarih{margin:0 0 7px;color:var(--soluk);font-size:13px}
+.rb-istatistik-degerler{display:flex;gap:8px 16px;flex-wrap:wrap;margin:0;font-size:13px}
+.rb-istatistik-davetler{list-style:none;margin:0;padding:0}
+.rb-istatistik-davetler li{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--cizgi)}
+.rb-istatistik-davetler li:last-child{border-bottom:0}
+.rb-istatistik-davetler time{margin-left:auto;color:var(--soluk);font-size:12px}
+.rb-istatistik-sayfalama{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:16px 0 2px}
+.rb-istatistik-sayfalama a,.rb-istatistik-sayfalama span{display:inline-grid;place-items:center;min-width:34px;min-height:34px;padding:5px 9px;border:1px solid var(--cizgi);color:var(--yazi);text-decoration:none}
+.rb-istatistik-sayfalama .aktif{background:var(--bordo);border-color:var(--bordo);color:#fff;font-weight:700}
+.rb-davet-istatistik-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 12px;border:1px solid var(--bordo);color:var(--bordo);background:var(--yuzey);text-decoration:none}
+@media(max-width:520px){.rb-istatistik-davetler li{flex-wrap:wrap}.rb-istatistik-davetler time{width:100%;margin-left:45px}.rb-istatistik-degerler{gap:6px 12px}}
