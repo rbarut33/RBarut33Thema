@@ -8,7 +8,7 @@ function rb_davet_token($id) {
 }
 function rb_davet_url($id) {
     $u = get_userdata(absint($id));
-    return $u ? add_query_arg(['islem' => 'kayit', 'ref' => $u->user_login], rb_url('giris')) : add_query_arg('islem', 'kayit', rb_url('giris'));
+    return $u ? add_query_arg('ref', rawurlencode($u->user_login), home_url('/')) : home_url('/');
 }
 
 /* Yönetici istatistiklerinde davet eden üyeleri ve kayıt olan üyeleri grupla. */
