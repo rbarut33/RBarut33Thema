@@ -90,6 +90,13 @@ function rb_cihaz_sahibi() {
     $p = explode('|', (string) wp_unslash($_COOKIE['rb_cihaz'] ?? ''));
     return (count($p) === 2 && hash_equals(wp_hash('rb_cihaz|'.(int) $p[0]), $p[1])) ? (int) $p[0] : 0;
 }
+/* Siteyi kullanan giriş yapmış üyelerin gerçek son ziyaret zamanını kaydet. */
+add_action('init', function () {
+    if (is_admin() || wp_doing_cron()) return;
+    $ben = get_current_user_id();
+    if ($ben) update_user_meta($ben, 'rb_son', time());
+}, 20);
+
 add_action('init', function () {
     $ben = get_current_user_id();
     if (!$ben || headers_sent() || rb_cihaz_sahibi() === $ben || (!user_can($ben, 'edit_posts') && rb_rutbe($ben) < 2)) return;
