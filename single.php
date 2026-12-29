@@ -20,45 +20,18 @@
         <?php echo rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), wp_strip_all_tags(get_the_title()), 'rb-yazar-icon rb-yazar-gonder'); ?>
         <button type="button" class="rb-yazar-paylas" data-paylas="<?php echo esc_url(add_query_arg('p', get_the_ID(), home_url('/'))); ?>" data-baslik="<?php echo esc_attr(wp_strip_all_tags(get_the_title())); ?>" title="Paylaş" aria-label="Yazıyı paylaş"><?php echo rb_ikon('paylas'); ?></button>
       </span>
-      <?php $bagis = rb_bagis_url((int) get_the_author_meta('ID')); ?>
+      <?php $rb_yazi_sayisi = (int) count_user_posts($yazar_id, 'post', true); ?>
+      <div class="rb-yazar-yazi-baslik">
+        <h1 data-cevir="b" data-id="<?php the_ID(); ?>"><?php the_title(); ?></h1>
+        <?php echo rb_liste_dugmesi(get_the_ID(), 'rb-listeye rb-mini'); ?>
+      </div>
+      <div class="rb-yazar-yazi-sayisi"><span><?php echo esc_html(number_format_i18n($rb_yazi_sayisi)); ?></span><small>yayınlanmış yazı</small></div>
+      <?php $bagis = rb_bagis_url($yazar_id); ?>
       <a class="rb-bagis" id="rb-destek-ust" href="<?php echo esc_url($bagis); ?>" target="_blank" rel="noopener" title="Bağış yap" aria-label="Bağış yap"><?php echo rb_ikon('bagis'); ?></a>
-      <?php
-        $rb_yazar = get_userdata($yazar_id);
-        $rb_ben = get_current_user_id();
-        $rb_profil_acik = rb_profil_gorur($yazar_id, $rb_ben);
-        $rb_yazi_sayisi = (int) count_user_posts($yazar_id, 'post', true);
-        $rb_yazar_yazilari = $rb_profil_acik ? get_posts(['author' => $yazar_id, 'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 5, 'post__not_in' => [get_the_ID()], 'orderby' => 'date', 'order' => 'DESC']) : [];
-      ?>
-      <div class="rb-yazar-detay">
-        <div class="rb-yazar-ozet">
-          <a class="rb-yazar-profil" href="<?php echo esc_url(rb_uye_url($yazar_id)); ?>">Yazar profili</a>
-          <span><?php echo esc_html(rb_rol_adi($yazar_id)); ?></span>
-          <span><?php echo esc_html(number_format_i18n($rb_yazi_sayisi)); ?> yayınlanmış konu</span>
-          <?php if ($rb_yazar && $rb_yazar->user_registered): ?><span>Üyelik: <?php echo esc_html(mysql2date(get_option('date_format'), $rb_yazar->user_registered)); ?></span><?php endif; ?>
-          <?php if ($rb_profil_acik && $rb_yazar && get_user_meta($yazar_id, 'rb_yas', true)): ?><span><?php echo esc_html((int) get_user_meta($yazar_id, 'rb_yas', true)); ?> yaş</span><?php endif; ?>
-          <?php if ($rb_profil_acik && $rb_yazar && $rb_yazar->user_url): ?><a href="<?php echo esc_url($rb_yazar->user_url); ?>" target="_blank" rel="noopener">Web sitesi</a><?php endif; ?>
-        </div>
-        <?php if ($rb_profil_acik && $rb_yazar && $rb_yazar->description): ?><p class="rb-yazar-hakkinda"><?php echo esc_html($rb_yazar->description); ?></p><?php endif; ?>
-        <div class="rb-yazar-sosyal">
-          <?php if (!$rb_ben): ?><a href="<?php echo esc_url(wp_login_url(rb_uye_url($yazar_id))); ?>">Arkadaş eklemek için giriş yap</a>
-          <?php elseif ($rb_ben !== $yazar_id && !in_array($yazar_id, rb_blok_ilgili($rb_ben), true)):
-            if (in_array($yazar_id, rb_liste($rb_ben, 'rb_arkadas'), true)) echo '<span>Arkadaşınız</span>';
-            elseif (in_array($rb_ben, rb_liste($yazar_id, 'rb_istek'), true)) echo '<span>Arkadaşlık isteği gönderildi</span>';
-            elseif (in_array($yazar_id, rb_liste($rb_ben, 'rb_istek'), true)) rb_sosyal_dugme($yazar_id, 'kabul', 'Arkadaşlık isteğini kabul et');
-            else rb_sosyal_dugme($yazar_id, 'iste', 'Arkadaş ekle');
-            if ($rb_profil_acik) echo '<a href="'.esc_url(add_query_arg('kisi', $yazar_id, rb_url('mesajlar'))).'">Mesaj yaz</a>';
-          endif; ?>
-        </div>
-        <?php if ($rb_yazar_yazilari): ?>
-          <div class="rb-yazar-konu-listesi"><b>Yazarın diğer konuları</b><ul>
-            <?php foreach ($rb_yazar_yazilari as $rb_yazar_yazi): ?><li><a href="<?php echo esc_url(get_permalink($rb_yazar_yazi)); ?>"><?php echo esc_html(wp_strip_all_tags(get_the_title($rb_yazar_yazi))); ?></a></li><?php endforeach; ?>
-          </ul></div>
-        <?php endif; ?>
-      </div>
-      </div>
+
     <?php endif; ?>
   <article <?php post_class('rb-yazi'); ?>>
-    <div class="rb-baslik-satir"><?php if ($yazi_mi) echo rb_liste_dugmesi(get_the_ID(), 'rb-listeye rb-mini'); ?><h1 data-cevir="b" data-id="<?php the_ID(); ?>"><?php the_title(); ?></h1></div>
+    <div class="rb-baslik-satir"><?php if (!$yazi_mi): ?><h1 data-cevir="b" data-id="<?php the_ID(); ?>"><?php the_title(); ?></h1><?php endif; ?></div>
     <?php if ($yazi_mi): ?>
     <div class="rb-baslik-alt">
       <small><?php echo esc_html(get_the_date().' · '.$sure.' dk okuma'); ?></small>
