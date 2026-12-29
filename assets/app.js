@@ -250,8 +250,7 @@
         document.querySelectorAll('.rb-oy[data-id="' + id + '"] button').forEach(function (b) {
           var s = b.dataset.oy === j.secili;
           b.classList.toggle('secili', s); b.setAttribute('aria-pressed', s);
-          var sayac = b.querySelector('.rb-oy-sayi');
-          if (sayac && j.sayilar) sayac.textContent = new Intl.NumberFormat().format(j.sayilar[b.dataset.oy] || 0);
+
         });
       }).catch(function () {}).then(function () { d.disabled = false; });
   });
