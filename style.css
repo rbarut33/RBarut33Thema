@@ -2119,3 +2119,22 @@ html body.rb-tema .rb-oy-gecmis-liste time{font-size:12px;color:#76654f;white-sp
  html body.rb-tema .rb-oy-gecmis-liste li{grid-template-columns:26px minmax(0,1fr)}
  html body.rb-tema .rb-oy-gecmis-liste time{grid-column:2;white-space:normal}
 }
+
+
+/* Yazar alanı: oval portre ve aynı ölçüde, belirgin Destekle butonu. */
+html body.rb-tema .rb-yazi-duzen:not(.rb-tek) .rb-yazar.rb-yazar-alani{grid-template-columns:72px minmax(0,1fr) auto 72px!important;align-items:center!important}
+html body.rb-tema .rb-yazar-alani>.rb-yazar-avatar{width:72px!important;height:88px!important}
+html body.rb-tema .rb-yazar-alani>.rb-avatar-durum>.rb-avatar{width:72px!important;height:88px!important;border-radius:50%!important;object-fit:cover!important}
+html body.rb-tema .rb-yazar-alani>a.rb-bagis{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:72px!important;height:88px!important;min-width:72px!important;min-height:88px!important;padding:8px 4px!important;border:2px solid #800020!important;border-radius:18px!important;background:linear-gradient(145deg,#a83250,#800020)!important;color:#fff!important;box-shadow:0 3px 10px rgba(128,0,32,.24)!important;text-decoration:none!important;transition:transform .18s ease,box-shadow .18s ease,background .18s ease!important}
+html body.rb-tema .rb-yazar-alani>a.rb-bagis svg{width:30px!important;height:30px!important;color:inherit!important}
+html body.rb-tema .rb-yazar-alani>a.rb-bagis:after{content:"Destekle";display:block;color:#fff;font-size:11px;font-weight:800;line-height:1.1;letter-spacing:.1px}
+html body.rb-tema .rb-yazar-alani>a.rb-bagis:is(:hover,:focus-visible){background:#14532d!important;border-color:#14532d!important;color:#fff!important;transform:translateY(-2px);box-shadow:0 5px 14px rgba(20,83,45,.28)!important}
+html body.rb-tema .rb-yazar-alani>a.rb-bagis:focus-visible{outline:3px solid #d6ad55!important;outline-offset:3px}
+@media(max-width:799px){
+ html body.rb-tema .rb-yazi-duzen:not(.rb-tek) .rb-yazar.rb-yazar-alani{grid-template-columns:58px minmax(0,1fr) 58px!important}
+ html body.rb-tema .rb-yazar-alani>.rb-yazar-avatar{width:58px!important;height:72px!important}
+ html body.rb-tema .rb-yazar-alani>.rb-avatar-durum>.rb-avatar{width:58px!important;height:72px!important}
+ html body.rb-tema .rb-yazar-alani>a.rb-bagis{grid-column:3!important;grid-row:1/span 2!important;width:58px!important;height:72px!important;min-width:58px!important;min-height:72px!important;border-radius:15px!important}
+ html body.rb-tema .rb-yazar-alani>a.rb-bagis svg{width:25px!important;height:25px!important}
+ html body.rb-tema .rb-yazar-alani>a.rb-bagis:after{font-size:10px}
+}
