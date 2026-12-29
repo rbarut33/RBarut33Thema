@@ -33,6 +33,7 @@ echo '<label for="rb-kullanici-adi">Kullanıcı adıyla arkadaş ekle</label><di
 $davet = rb_davet_url($ben);
 echo '<button type="button" class="rb-davet-ac" data-rb-davet-ac aria-label="Arkadaşını davet et" title="Davet bağlantısını görüntüle">✉</button>';
 echo '<button type="button" class="rb-davet-ac" data-rb-davet-paylas aria-label="Referansını paylaş" title="Referansını sosyal medyada paylaş">↗</button>';
+echo '<a class="rb-davet-istatistik-link" href="'.esc_url(add_query_arg('istatistik_bolum', 'davet', rb_url('istatistik'))).'">Referans istatistikleri</a>';
 echo '</div>';
 if ($uyari) echo '<p class="rb-bildiri" role="status">'.esc_html($uyari).'</p>';
 echo '<dialog class="rb-davet-dialog" data-rb-davet-dialog><div class="rb-davet-baloncuk"><button type="button" class="rb-davet-kapat" aria-label="Kapat">×</button><h3>Arkadaşını davet et</h3><p>Sana özel referans bağlantını paylaş. Bağlantı, bulunduğun sayfayı açar ve referans kodunu korur. Bu bağlantıyla gelen ziyaretçi daha sonra kayıt olduğunda davetin sana yazılır.</p><input type="text" readonly value="'.esc_attr($davet).'" data-rb-davet-link><button type="button" data-rb-davet-kopyala>Bağlantıyı kopyala</button></div></dialog>';
