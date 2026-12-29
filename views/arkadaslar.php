@@ -35,7 +35,7 @@ echo '<button type="button" class="rb-davet-ac" data-rb-davet-ac aria-label="Ark
 echo '<button type="button" class="rb-davet-ac" data-rb-davet-paylas aria-label="Referansını paylaş" title="Referansını sosyal medyada paylaş">↗</button>';
 echo '</div>';
 if ($uyari) echo '<p class="rb-bildiri" role="status">'.esc_html($uyari).'</p>';
-echo '<dialog class="rb-davet-dialog" data-rb-davet-dialog><div class="rb-davet-baloncuk"><button type="button" class="rb-davet-kapat" aria-label="Kapat">×</button><h3>Arkadaşını davet et</h3><p>Sana özel davet bağlantını paylaş. Bu bağlantıdan kayıt olan kişi arkadaşlık isteği de alır.</p><input type="text" readonly value="'.esc_attr($davet).'" data-rb-davet-link><button type="button" data-rb-davet-kopyala>Bağlantıyı kopyala</button></div></dialog>';
+echo '<dialog class="rb-davet-dialog" data-rb-davet-dialog><div class="rb-davet-baloncuk"><button type="button" class="rb-davet-kapat" aria-label="Kapat">×</button><h3>Arkadaşını davet et</h3><p>Sana özel referans bağlantını paylaş. Bağlantı, bulunduğun sayfayı açar ve referans kodunu korur. Bu bağlantıyla gelen ziyaretçi daha sonra kayıt olduğunda davetin sana yazılır.</p><input type="text" readonly value="'.esc_attr($davet).'" data-rb-davet-link><button type="button" data-rb-davet-kopyala>Bağlantıyı kopyala</button></div></dialog>';
 foreach ([
     ['Arkadaşlık istekleri', 'rb_istek', ['kabul' => 'Kabul et', 'sil' => 'Reddet'], 'Bekleyen istek yok.'],
     ['Arkadaşlarım', 'rb_arkadas', ['sil' => 'Çıkar', 'engelle' => 'Engelle'], 'Henüz arkadaşın yok.'],
@@ -57,7 +57,7 @@ echo '</div>';
   var alan=d.querySelector('[data-rb-davet-link]');
   var url=alan?alan.value:'';
   if(!url)return;
-  var veri={title:'Arkadaşını davet et',text:'RBarut33’e benim referans bağlantımla katıl. Kayıt işlemini bu bağlantı üzerinden başlat:',url:url};
+  var veri={title:'Arkadaşını davet et',text:'RBarut33’te bu sayfayı benim referans bağlantımla ziyaret et. Daha sonra kayıt olursan davetin bana yazılır:',url:url};
   if(navigator.share){navigator.share(veri).catch(function(hata){if(hata&&hata.name!=='AbortError')window.open('https://wa.me/?text='+encodeURIComponent(veri.text+' '+url),'_blank','noopener');});}
   else{window.open('https://wa.me/?text='+encodeURIComponent(veri.text+' '+url),'_blank','noopener');}
  });}
