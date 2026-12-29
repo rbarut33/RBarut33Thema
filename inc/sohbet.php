@@ -160,10 +160,11 @@ function rb_api_akis(WP_REST_Request $q) {
         : array_reverse($wpdb->get_results("SELECT * FROM $t WHERE $kosul ORDER BY id DESC LIMIT 60"));
 
     $yoksay = rb_liste($ben, 'rb_yoksay');
+    $blok = rb_blok_ilgili($ben);
     $mesajlar = [];
     foreach ($satirlar as $m) {
         $k = rb_kisi($m->user_id);
-        if (!$k || in_array($k['id'], rb_blok_ilgili($ben), true)) continue;
+        if (!$k || in_array($k['id'], $blok, true)) continue;
         $x = ['id' => (int) $m->id, 'kim' => $k, 'metin' => $m->metin, 'zaman' => (int) $m->zaman, 'gizli' => in_array($k['id'], $yoksay, true)];
         if ($m->yanit) {
             $y = $wpdb->get_row($wpdb->prepare("SELECT user_id, metin FROM $t WHERE id=%d AND $kosul", $m->yanit));
@@ -177,7 +178,7 @@ function rb_api_akis(WP_REST_Request $q) {
     $gizli_ids = rb_liste($ben, 'rb_gizli_konusmalar');
     $konusmalar = $wpdb->get_results($wpdb->prepare("SELECT IF(user_id=%d, hedef, user_id) AS kisi, MAX(IF(hedef=%d, id, 0)) AS son, MAX(id) AS en_son FROM $t WHERE hedef=%d OR (user_id=%d AND hedef>0) GROUP BY kisi ORDER BY en_son DESC", $ben, $ben, $ben, $ben));
     foreach ($konusmalar as $r) {
-        if (in_array((int) $r->kisi, $yoksay, true) || in_array((int) $r->kisi, rb_blok_ilgili($ben), true)) continue;
+        if (in_array((int) $r->kisi, $yoksay, true) || in_array((int) $r->kisi, $blok, true)) continue;
         if ((int) $r->en_son <= absint($silinen_konusmalar[(int) $r->kisi] ?? 0)) continue;
         $k = rb_kisi($r->kisi);
         if ($k) {
@@ -201,7 +202,6 @@ function rb_api_akis(WP_REST_Request $q) {
     $duzenlenen = [];
     $d = array_keys((array) get_option('rb_duzenlenen', []));
     if ($d) foreach ($wpdb->get_results("SELECT id, metin FROM $t WHERE $kosul AND id IN (".implode(',', array_map('intval', $d)).')') as $x) $duzenlenen[] = ['id' => (int) $x->id, 'metin' => $x->metin];
-    $blok = rb_blok_ilgili($ben);
     $gorunur = function ($l) use ($blok) { return array_values(array_filter($l, function ($k) use ($blok) { return !in_array($k['id'], $blok, true); })); };
     $liste = $gorunur($liste);
     return [
@@ -226,10 +226,11 @@ function rb_api_akis(WP_REST_Request $q) {
 function rb_api_kisiler() {
     $ben = get_current_user_id();
     $arkadas = rb_liste($ben, 'rb_arkadas');
+    $blok = rb_blok_ilgili($ben);
     $ids = array_values(array_unique(array_merge($arkadas, rb_sohbet_uye_ids())));
     $liste = [];
     foreach (rb_kisiler($ids) as $k) {
-        if ($k['id'] === $ben || in_array($k['id'], rb_blok_ilgili($ben), true) || !rb_onayli($k['id']) || in_array($ben, rb_liste($k['id'], 'rb_yoksay'), true)) continue;
+        if ($k['id'] === $ben || in_array($k['id'], $blok, true) || !rb_onayli($k['id']) || in_array($ben, rb_liste($k['id'], 'rb_yoksay'), true)) continue;
         $liste[] = $k + ['arkadas' => in_array($k['id'], $arkadas, true)];
     }
     return $liste;
