@@ -1964,6 +1964,11 @@ html body.rb-tema #rb-odalar .rb-satir.secili{
   color:#fff!important;
 }
 html body.rb-tema #rb-odalar .rb-satir:not(.secili):is(:hover,:focus-visible){
+  background:#8e0e2b!important;
+  border-color:#8e0e2b!important;
+  color:#fff!important;
+}
+html body.rb-tema #rb-odalar .rb-satir:active{
   background:#14532d!important;
   border-color:#14532d!important;
   color:#fff!important;
