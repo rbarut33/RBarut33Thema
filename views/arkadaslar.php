@@ -26,6 +26,7 @@ $satir = function ($id, array $dugmeler, $link = true) {
 };
 get_header();
 echo '<h1 class="screen-reader-text">Arkadaşlarım</h1>';
+echo '<h2 class="screen-reader-text">Arkadaşlık ve davet bölümleri</h2>';
 echo '<div class="rb-sosyal rb-arkadaslar">';
 echo '<div class="rb-arkadas-araclar">';
 echo '<form method="post" class="rb-arkadas-ara">';
