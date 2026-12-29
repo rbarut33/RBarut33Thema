@@ -58,7 +58,10 @@
     <?php if ($yazi_mi): ?>
     <div class="rb-alt-sag">
       <?php echo rb_oy_kutusu(get_the_ID()); ?>
-
+      <span class="rb-alt-sag-sag">
+        <?php echo rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), wp_strip_all_tags(get_the_title()), 'rb-paylas-alt'); ?>
+        <button type="button" class="rb-yazar-paylas" data-paylas="<?php echo esc_url(add_query_arg('p', get_the_ID(), home_url('/'))); ?>" data-baslik="<?php echo esc_attr(wp_strip_all_tags(get_the_title())); ?>" title="Yazıyı paylaş" aria-label="Yazıyı paylaş"><?php echo rb_ikon('paylas'); ?></button>
+      </span>
     </div>
     <?php endif; ?>
   </article>
