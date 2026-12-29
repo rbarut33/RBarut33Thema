@@ -35,7 +35,7 @@ function rb_aktif_sayfa() {
 
 function rb_video_karti($v) {
     $url = add_query_arg('v', $v['id'], rb_url('canli'));
-    echo '<article class="rb-video"><a class="rb-kapak" href="'.esc_url($url).'"><img loading="lazy" src="'.esc_url('https://i.ytimg.com/vi/'.$v['id'].'/hqdefault.jpg').'" alt=""></a>';
+    echo '<article class="rb-video"><a class="rb-kapak" href="'.esc_url($url).'"><img loading="lazy" src="'.esc_url('https://i.ytimg.com/vi/'.$v['id'].'/hqdefault.jpg').'" alt="'.esc_attr(wp_strip_all_tags($v['baslik'])).'"></a>';
     echo '<div class="rb-meta">'.rb_avatar_img(rb_kanal_foto()).'<div><h3><a href="'.esc_url($url).'">'.esc_html($v['baslik']).'</a></h3><p>RBarut33<br>';
     if ($v['izlenme']) echo esc_html(number_format_i18n($v['izlenme'])).' görüntülenme · ';
     echo esc_html(human_time_diff($v['tarih'])).' önce</p></div></div></article>';
@@ -72,9 +72,9 @@ function rb_yazi_karti() {
     $baslik = wp_strip_all_tags(get_the_title());
     $url = get_permalink();
     echo '<article class="rb-video rb-kart"><a class="rb-kapak" href="'.esc_url($url).'">';
-    if (has_post_thumbnail()) the_post_thumbnail('medium_large', ['loading' => 'lazy']);
+    if (has_post_thumbnail()) the_post_thumbnail('medium_large', ['loading' => 'lazy', 'alt' => $baslik]);
     else echo '<span class="rb-bos-kapak">'.esc_html(mb_substr($baslik, 0, 1)).'</span>';
-    echo '</a><div class="rb-kart-icerik"><div class="rb-meta"><div><h3>'.rb_liste_dugmesi(get_the_ID()).'<a data-cevir="b" data-id="'.get_the_ID().'" href="'.esc_url($url).'">'.esc_html($baslik).'</a></h3></div></div>';
+    echo '</a><div class="rb-kart-icerik"><div class="rb-meta"><div><h2>'.rb_liste_dugmesi(get_the_ID()).'<a data-cevir="b" data-id="'.get_the_ID().'" href="'.esc_url($url).'">'.esc_html($baslik).'</a></h2></div></div>';
     echo '<div class="rb-tarih rb-kart-meta"><span class="rb-kart-byline"><span class="rb-kart-yazar">'.esc_html(get_the_author()).'</span><span aria-hidden="true">·</span><time class="rb-kart-tarih" datetime="'.esc_attr(get_the_date('c')).'">'.esc_html(get_the_date('j M Y')).'</time></span></div>';
     $yorum = (int) get_comments_number();
     $kategoriler = array_slice((array) get_the_category(), 0, 2);
