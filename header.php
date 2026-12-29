@@ -31,7 +31,6 @@
   <div class="rb-ust-sag">
     <?php if ($bolum === 'web'): ?>
       <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('rastgele')); ?>" title="Rastgele konu" aria-label="Rastgele konu"><?php echo rb_ikon('zar'); ?></a>
-    <?php else: ?>
     <?php endif; ?>
     <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('chat')); ?>" title="Sohbet" aria-label="Sohbet"><?php echo rb_ikon('sohbet'); ?></a>
     <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('mesajlar')); ?>" title="Mesajlar" aria-label="Mesajlar"><?php echo rb_ikon('posta'); ?><em class="rb-sayac" data-rozet="mesajlar" hidden></em></a>
