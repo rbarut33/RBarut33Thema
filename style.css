@@ -2496,3 +2496,40 @@ html body.rb-tema .rb-yazi .rb-alt-sag>.rb-alt-sag-sag>*{
   html body.rb-tema .rb-yazi .rb-alt-sag{gap:6px!important}
   html body.rb-tema .rb-yazi .rb-alt-sag>.rb-alt-sag-sag{gap:6px!important}
 }
+
+
+/* 6.24.24: publish date belongs to author strip; share/message actions sit at its right edge. */
+html body.rb-tema .rb-yazar-orta>.rb-yazar-alt-bilgi{
+  display:flex!important;
+  align-items:center!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  color:#66594f!important;
+  font-size:10px!important;
+  line-height:1.35!important;
+}
+html body.rb-tema .rb-yazar-orta>.rb-yazar-sag-araclar{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  align-self:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  gap:8px!important;
+  margin:0!important;
+}
+html body.rb-tema .rb-yazar-sag-araclar>*{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+}
+html body.rb-tema .rb-yazi .rb-alt-sag>.rb-alt-sag-sag{display:none!important}
+@media(max-width:799px){
+  html body.rb-tema .rb-yazar-orta>.rb-yazar-alt-bilgi{font-size:9px!important}
+  html body.rb-tema .rb-yazar-orta>.rb-yazar-sag-araclar{gap:5px!important}
+}
