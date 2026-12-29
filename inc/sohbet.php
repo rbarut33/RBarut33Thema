@@ -70,12 +70,25 @@ function rb_onayli($id) {
     /* Üye olan hemen katılır; yalnızca yetkilinin reddettiği, yasakladığı veya attığı giremez. */
     return get_user_meta($id, 'rb_onay', true) !== 'red' && !rb_engelli($id) && !rb_ip_yasakli();
 }
-add_action('user_register', function ($id) { add_user_meta($id, 'rb_onay', '0', true); });
+function rb_sohbet_uye_ids() {
+    $ids = get_transient('rb_sohbet_uye_ids');
+    if (is_array($ids)) return $ids;
+    $uyeler = get_users(['fields' => 'ID', 'number' => 300, 'orderby' => 'registered', 'order' => 'DESC']);
+    $yoneticiler = get_users(['role' => 'administrator', 'fields' => 'ID']);
+    $ids = array_values(array_unique(array_map('intval', array_merge($yoneticiler, $uyeler))));
+    set_transient('rb_sohbet_uye_ids', $ids, 30);
+    return $ids;
+}
+add_action('user_register', function ($id) {
+    add_user_meta($id, 'rb_onay', '0', true);
+    delete_transient('rb_sohbet_uye_ids');
+});
 add_action('delete_user', function ($id) {
     global $wpdb;
     $t = rb_t('mesaj');
     $wpdb->query($wpdb->prepare("DELETE FROM $t WHERE user_id=%d OR hedef=%d", $id, $id));
     $wpdb->delete(rb_t('ceza'), ['user_id' => $id]);
+    delete_transient('rb_sohbet_uye_ids');
 });
 
 function rb_liste($uid, $anahtar) {
@@ -181,8 +194,7 @@ function rb_api_akis(WP_REST_Request $q) {
     }
     $ceza = rb_ceza_aktif($ben, ['sustur']);
     $uyari = rb_ceza_aktif($ben, ['uyari']);
-    $uyeler = get_users(['fields' => 'ID', 'number' => 300, 'orderby' => 'registered', 'order' => 'DESC']);
-    $uyeler = array_unique(array_merge(get_users(['role' => 'administrator', 'fields' => 'ID']), $uyeler));
+    $uyeler = rb_sohbet_uye_ids();
     $liste = array_values(array_filter(rb_kisiler($uyeler), function ($k) { return rb_onayli($k['id']); }));
     usort($liste, function ($a, $b) { $sirala = ['online' => 0, 'dnd' => 1, 'offline' => 2]; return [$sirala[$a['durum']] ?? 2, $a['rutbe'], $a['ad']] <=> [$sirala[$b['durum']] ?? 2, $b['rutbe'], $b['ad']]; });
     /* Görebildiğim mesajlardan sonradan düzenlenenler. */
@@ -214,8 +226,7 @@ function rb_api_akis(WP_REST_Request $q) {
 function rb_api_kisiler() {
     $ben = get_current_user_id();
     $arkadas = rb_liste($ben, 'rb_arkadas');
-    $uyeler = get_users(['fields' => 'ID', 'number' => 300, 'orderby' => 'registered', 'order' => 'DESC']);
-    $ids = array_unique(array_map('intval', array_merge($arkadas, get_users(['role' => 'administrator', 'fields' => 'ID']), $uyeler)));
+    $ids = array_values(array_unique(array_merge($arkadas, rb_sohbet_uye_ids())));
     $liste = [];
     foreach (rb_kisiler($ids) as $k) {
         if ($k['id'] === $ben || in_array($k['id'], rb_blok_ilgili($ben), true) || !rb_onayli($k['id']) || in_array($ben, rb_liste($k['id'], 'rb_yoksay'), true)) continue;
