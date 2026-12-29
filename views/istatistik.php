@@ -36,6 +36,6 @@ if ($tumu) {
     echo '</section>';
 }
 echo '<section class="rb-kutu"><h3>Yazılar</h3><ul>';
-foreach ($yazilar as $p) echo '<li><a href="'.esc_url(get_permalink($p)).'">'.esc_html(wp_strip_all_tags(get_the_title($p))).'</a><span>'.number_format_i18n($okunma($p)).' okunma, '.(int) $p->comment_count.' yorum</span></li>';
+foreach ($yazilar as $p) echo '<li id="rb-yazi-'.(int) $p->ID.'"><a href="'.esc_url(get_permalink($p)).'">'.esc_html(wp_strip_all_tags(get_the_title($p))).'</a><span>'.number_format_i18n($okunma($p)).' okunma, '.(int) $p->comment_count.' yorum</span></li>';
 echo '</ul></section></div>';
 get_footer();
