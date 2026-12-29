@@ -10,6 +10,28 @@ function rb_davet_url($id) {
     $u = get_userdata(absint($id));
     return $u ? add_query_arg('ref', rawurlencode($u->user_login), home_url('/')) : home_url('/');
 }
+
+/* Yönetici istatistiklerinde davet eden üyeleri ve kayıt olan üyeleri grupla. */
+function rb_davet_istatistikleri() {
+    $kayitlar = get_users([
+        'meta_key' => 'rb_davet_eden',
+        'meta_compare' => 'EXISTS',
+        'number' => -1,
+        'orderby' => 'registered',
+        'order' => 'ASC',
+        'fields' => 'all',
+    ]);
+    $sonuc = [];
+    foreach ($kayitlar as $uye) {
+        $davetci = absint(get_user_meta($uye->ID, 'rb_davet_eden', true));
+        if (!$davetci) continue;
+        if (!isset($sonuc[$davetci])) $sonuc[$davetci] = ['adet' => 0, 'uyeler' => []];
+        $sonuc[$davetci]['adet']++;
+        $sonuc[$davetci]['uyeler'][] = $uye;
+    }
+    return $sonuc;
+}
+
 add_action('init', function () {
     $ham = '';
     if (!empty($_GET['ref'])) {
