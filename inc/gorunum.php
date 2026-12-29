@@ -86,15 +86,19 @@ function rb_gonder_dugmesi($adres, $baslik, $sinif = '') {
     return '<button type="button"'.($sinif ? ' class="'.esc_attr($sinif).'"' : '').' data-gonder="'.esc_url($adres).'" data-baslik="'.esc_attr($baslik).'" title="Arkadaşa gönder" aria-label="Arkadaşa gönder">'.rb_ikon('gonder').'</button>';
 }
 
-/* Liste altı: yalnızca ‹ (daha yeniler) ve › (daha eskiler). */
+/* İçerik listesi: sabit Yeni / Eski etiketleri; olmayan sayfa bağlantısı gösterilmez. */
 function rb_sayfa_oklari() {
     global $wp_query, $paged;
-    $sayfa = max(1, (int) $paged); $son = (int) $wp_query->max_num_pages;
-    echo '<nav class="rb-oklar" aria-label="Konu listesi sayfaları">';
-    foreach ([[$sayfa > 1, $sayfa - 1, '‹', 'Daha yeniler'], [$sayfa < $son, $sayfa + 1, '›', 'Daha eskiler']] as [$var, $no, $im, $ad]) {
-        if ($var) echo '<a href="'.esc_url(get_pagenum_link($no, false)).'" title="'.$ad.'" aria-label="'.$ad.'">'.$im.'</a>';
-        else echo '<span aria-hidden="true">'.$im.'</span>';
-        if ($im === '‹') echo rb_orta_logo();
+    $sayfa = max(1, (int) $paged);
+    $son = (int) $wp_query->max_num_pages;
+    echo '<nav class="rb-yeni-eski rb-icerik-oklari" aria-label="Konu listesi sayfaları">';
+    foreach ([
+        [$sayfa > 1, $sayfa - 1, 'yeni', '‹', 'Yeni', 'Daha yeni konular'],
+        [$sayfa < $son, $sayfa + 1, 'eski', '›', 'Eski', 'Daha eski konular']
+    ] as [$var, $no, $sinif, $simge, $etiket, $aciklama]) {
+        if ($sinif === 'eski') echo rb_orta_logo();
+        if (!$var) continue;
+        echo '<a class="'.$sinif.'" href="'.esc_url(get_pagenum_link($no, false)).'" title="'.esc_attr($aciklama).'" aria-label="'.esc_attr($aciklama).'"><b>'.$simge.'</b><span class="rb-sabit-etiket">'.$etiket.'</span></a>';
     }
     echo '</nav>';
 }
