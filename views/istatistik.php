@@ -7,6 +7,12 @@ $arg = ['post_type' => 'post', 'post_status' => 'publish', 'numberposts' => -1, 
 if (!$tumu) $arg['author'] = $ben;
 $yazilar = get_posts($arg);
 $okunma = function ($p) { return (int) get_post_meta($p->ID, 'rb_okunma', true); };
+$faydali_toplam = 0;
+$faydasiz_toplam = 0;
+foreach ($yazilar as $p) {
+    $faydali_toplam += count(rb_oy_listesi($p->ID, 'faydali'));
+    $faydasiz_toplam += count(rb_oy_listesi($p->ID, 'faydasiz'));
+}
 usort($yazilar, function ($a, $b) use ($okunma) { return $okunma($b) <=> $okunma($a); });
 $yazarlar = [];
 foreach ($yazilar as $p) {
@@ -16,7 +22,7 @@ foreach ($yazilar as $p) {
 }
 get_header();
 echo '<div class="rb-sosyal">';
-echo '<section class="rb-kutu"><h3>'.($tumu ? 'İçerik sağlayıcıları' : 'İstatistiklerim').'</h3><ul>';
+echo '<section class="rb-kutu"><h3>'.($tumu ? 'İçerik sağlayıcıları' : 'İstatistiklerim').'</h3><p class="rb-oy-ozet"><b>Faydalı:</b> '.number_format_i18n($faydali_toplam).' <span aria-hidden="true">·</span> <b>Faydasız:</b> '.number_format_i18n($faydasiz_toplam).'</p><ul>';
 foreach ($yazarlar as $y => [$adet, $okuma, $yorum]) {
     $u = get_userdata($y);
     echo '<li><b>'.esc_html($u ? $u->display_name : 'Silinmiş üye').'</b><span>'.$adet.' yazı, '.number_format_i18n($okuma).' okunma, '.number_format_i18n($yorum).' yorum</span></li>';
@@ -36,6 +42,10 @@ if ($tumu) {
     echo '</section>';
 }
 echo '<section class="rb-kutu"><h3>Yazılar</h3><ul>';
-foreach ($yazilar as $p) echo '<li id="rb-yazi-'.(int) $p->ID.'"><a href="'.esc_url(get_permalink($p)).'">'.esc_html(wp_strip_all_tags(get_the_title($p))).'</a><span>'.number_format_i18n($okunma($p)).' okunma, '.(int) $p->comment_count.' yorum</span></li>';
+foreach ($yazilar as $p) {
+    $faydali = count(rb_oy_listesi($p->ID, 'faydali'));
+    $faydasiz = count(rb_oy_listesi($p->ID, 'faydasiz'));
+    echo '<li id="rb-yazi-'.(int) $p->ID.'"><a href="'.esc_url(get_permalink($p)).'">'.esc_html(wp_strip_all_tags(get_the_title($p))).'</a><span>'.number_format_i18n($okunma($p)).' okunma, '.(int) $p->comment_count.' yorum · Faydalı: '.number_format_i18n($faydali).' · Faydasız: '.number_format_i18n($faydasiz).'</span></li>';
+}
 echo '</ul></section></div>';
 get_footer();
