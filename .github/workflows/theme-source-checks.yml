@@ -1,0 +1,42 @@
+name: Theme source checks
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - '**.php'
+      - '**.js'
+      - '.github/workflows/theme-source-checks.yml'
+  pull_request:
+    branches:
+      - master
+    paths:
+      - '**.php'
+      - '**.js'
+      - '.github/workflows/theme-source-checks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out theme source
+        uses: actions/checkout@v4
+      - name: Check PHP syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            php -l "$file"
+          done < <(find . -type f -name '*.php' -not -path './.git/*' -print0)
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            node --check "$file"
+          done < <(find assets -type f -name '*.js' -print0)
