@@ -38,6 +38,7 @@
     <?php endif; ?>
     <?php if (has_post_thumbnail() && !$resim_var) the_post_thumbnail('large', ['class' => 'rb-one']); ?>
     <div class="rb-icerik" data-cevir="i" data-id="<?php the_ID(); ?>"><?php echo $icerik; wp_link_pages(); ?></div>
+    <?php if ($yazi_mi && function_exists('jetpack_likes')) jetpack_likes(); ?>
     <?php if ($yazi_mi): ?>
     <div class="rb-alt-sag">
       <?php echo rb_oy_kutusu(get_the_ID()); ?>
