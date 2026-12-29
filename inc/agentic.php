@@ -128,6 +128,7 @@ function rb_agentic_ard_manifest() {
         ],
         'entries' => [
             [
+                '@context' => 'https://agenticresourcediscovery.org/context/v1',
                 'identifier' => 'urn:air:rbarut33.lxi.be:public-site',
                 'displayName' => 'RBarut33 herkese açık web sitesi',
                 'type' => 'text/html',
@@ -142,6 +143,7 @@ function rb_agentic_ard_manifest() {
                 'tags' => ['RBarut33', 'yazılım', 'teknoloji', 'oyunlar', 'eğitim', 'kişisel yazılar'],
             ],
             [
+                '@context' => 'https://agenticresourcediscovery.org/context/v1',
                 'identifier' => 'urn:air:rbarut33.lxi.be:llms-txt',
                 'displayName' => 'RBarut33 yapay zekâ içerik rehberi',
                 'type' => 'text/markdown',
@@ -174,7 +176,7 @@ add_action('template_redirect', function () {
     $resource = get_query_var('rb_agent_resource');
     if ($resource === 'llms') {
         status_header(200);
-        header('Content-Type: text/plain; charset=UTF-8');
+        header('Content-Type: text/markdown; charset=UTF-8');
         header('Cache-Control: public, max-age=3600, s-maxage=86400');
         header('X-Content-Type-Options: nosniff');
         echo rb_agentic_llms_text();
