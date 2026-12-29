@@ -2642,50 +2642,6 @@ html body.rb-tema .rb-yazar-sag-grup .rb-yazar-paylas svg{
 }
 
 
-/* YouTube sohbet girişi: içerik kartı kaldırılır, kayan video görselleri arka planda görünür kalır. */
-html body.rb-giris-sayfa:has(.rb-akis) .rb-giris{
-  position:relative!important;
-  z-index:1!important;
-  border:0!important;
-  outline:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
-}
-html body.rb-giris-sayfa:has(.rb-akis) .rb-giris>.rb-uye-kutu,
-html body.rb-giris-sayfa:has(.rb-akis) .rb-giris .rb-uye-kutu{
-  border:0!important;
-  outline:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-}
-html body.rb-giris-sayfa:has(.rb-akis) .rb-giris>.rb-uye-kutu{
-  padding:0!important;
-}
-html body.rb-giris-sayfa:has(.rb-akis) .rb-kare{
-  border:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-}
-html body.rb-giris-sayfa:has(.rb-akis) .rb-akis{
-  opacity:.9!important;
-}
-html body.rb-giris-sayfa:has(.rb-akis) .rb-serit{
-  opacity:.58!important;
-}
-html body.rb-giris-sayfa:has(.rb-akis) .rb-giris>img{
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-}
-html body.rb-giris-sayfa:has(.rb-akis) .rb-giris h2,
-html body.rb-giris-sayfa:has(.rb-akis) .rb-giris h3,
-html body.rb-giris-sayfa:has(.rb-akis) .rb-giris>p{
-  text-shadow:0 1px 3px rgba(251,244,216,.9),0 0 8px rgba(251,244,216,.7);
-}
-
-
 /* YouTube giriş: yalnızca animasyonun önündeki opak paneli kaldır; animasyonları koru. */
 html body.rb-giris-sayfa:has(.rb-akis) .rb-giris{
   width:min(420px,calc(100vw - 32px))!important;
@@ -2698,7 +2654,13 @@ html body.rb-giris-sayfa:has(.rb-akis) .rb-giris{
   backdrop-filter:none!important;
   -webkit-backdrop-filter:none!important;
 }
-html body.rb-giris-sayfa:has(.rb-akis) .rb-giris>.rb-uye-kutu,
+html body.rb-giris-sayfa:has(.rb-akis) .rb-giris>.rb-uye-kutu{
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
 /* Kayan video görsellerinin kendi görünümü korunur; kartları silme. */
 html body.rb-giris-sayfa:has(.rb-akis) .rb-kare{
   border:1px solid rgba(142,14,43,.22)!important;
