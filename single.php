@@ -41,10 +41,15 @@
         </span>
       </div>
       <?php $bagis = rb_bagis_url($yazar_id); ?>
-      <a class="rb-bagis" id="rb-destek-ust" href="<?php echo esc_url($bagis); ?>" target="_blank" rel="noopener" title="Bağış yap" aria-label="Bağış yap"><?php echo rb_ikon('bagis'); ?></a>
+      <?php if ($bagis && $bagis !== '#'): ?>
+        <a class="rb-bagis" id="rb-destek-ust" href="<?php echo esc_url($bagis); ?>" target="_blank" rel="noopener" title="Bağış yap" aria-label="Bağış yap"><?php echo rb_ikon('bagis'); ?></a>
+      <?php else: ?>
+        <span class="rb-bagis" id="rb-destek-ust" aria-hidden="true" title="Bağış bağlantısı ayarlanmamış"><?php echo rb_ikon('bagis'); ?></span>
+      <?php endif; ?>
     </div>
     <?php endif; ?>
   <article <?php post_class('rb-yazi'); ?>>
+    <?php if ($yazi_mi): ?><h1 class="screen-reader-text"><?php the_title(); ?></h1><?php endif; ?>
     <?php if (!$yazi_mi): ?><div class="rb-baslik-satir"><h1 data-cevir="b" data-id="<?php the_ID(); ?>"><?php the_title(); ?></h1></div><?php endif; ?>
     <?php if ($yazi_mi): ?>
     <div class="rb-baslik-alt">
@@ -53,6 +58,7 @@
       </div></div>
     </div>
     <?php endif; ?>
+    <?php if ($yazi_mi): ?><h2 class="screen-reader-text">Yazı içeriği</h2><?php endif; ?>
     <div class="rb-icerik" data-cevir="i" data-id="<?php the_ID(); ?>"><?php echo $icerik; wp_link_pages(); ?></div>
     <?php if ($yazi_mi && function_exists('jetpack_likes')) jetpack_likes(); ?>
     <?php if ($yazi_mi): ?>
