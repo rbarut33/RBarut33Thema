@@ -15,6 +15,7 @@ on:
     paths:
       - '**.php'
       - '**.js'
+      - '**.css'
       - '.github/workflows/theme-source-checks.yml'
   workflow_dispatch:
 
