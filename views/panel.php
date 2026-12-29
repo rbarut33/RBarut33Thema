@@ -118,7 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 /* ---- Görünüm ---- */
-$sekmeler = ['profil' => 'Profilim'];
+$sekmeler = ['profil' => 'Profilim', 'oylar' => 'Oy geçmişim'];
 if ($r >= 2 && rb_onayli($ben)) {
     $sekmeler += ['uyeler' => 'Üyeler', 'cezalar' => 'Cezalar ve Af'];
     if (rb_yetki($ben, 'sil')) $sekmeler['sikayet'] = 'Şikayetler';
@@ -151,6 +151,21 @@ echo '</nav>';
 if ($sekme === 'profil') {
     rb_profil_formu($ben);
 
+    $davet_link = rb_davet_url($ben);
+    $davet_sayisi = count(get_users(['meta_key' => 'rb_davet_eden', 'meta_value' => $ben, 'number' => -1, 'fields' => 'ID']));
+    echo '<section class="rb-kutu rb-davet-kutu"><h3>Arkadaşlarını davet et</h3><p>Bu bağlantıyı paylaş. Bağlantından kayıt olan kişiler davet listene eklenir ve sana arkadaşlık isteği gönderilir.</p><div class="rb-davet-link"><input type="url" readonly value="'.esc_attr($davet_link).'" aria-label="Davet bağlantın"><button type="button" class="rb-cip" data-kopyala="'.esc_attr($davet_link).'">Bağlantıyı kopyala</button></div><p><b>'.number_format_i18n($davet_sayisi).'</b> kişi davetinle kayıt oldu.</p></section>
+    if ($yt) {
+        $acik = (int) get_option('rb_canli_elle', 0) > time();
+        echo '<div class="rb-kutu"><h3>🔔 Canlı yayın bildirimi</h3><p>'.($acik ? '🔴 Bildirim açık (en geç 6 saat sonra kapanır).' : 'Yayın otomatik algılanmazsa buradan haber ver.').'</p>';
+        rb_form('yayin', 'profil');
+        echo '<button class="rb-abone-btn" name="ac" value="1">Canlı yayındayım</button><button class="rb-cip">Yayın bitti</button></form></div>';
+        echo '<div class="rb-kutu"><h3>YouTube: canlı yayın bağlantısı</h3>';
+        rb_form('canli', 'profil');
+        echo '<input type="url" name="link" value="'.esc_attr(get_theme_mod('rb_yt_canli')).'" placeholder="https://youtube.com/watch?v=…"><button class="rb-abone-btn">Yayınla</button></form></div>';
+    }
+}
+
+if ($sekme === 'oylar') {
     /* Oy geçmişi: tek arama alanı ve tek tür filtresi. Yalnızca giriş yapan üyenin kendi kayıtları. */
     $oy_turu = sanitize_key($_GET['oy_turu'] ?? 'tumu');
     if (!in_array($oy_turu, ['tumu', 'faydali', 'faydasiz'], true)) $oy_turu = 'tumu';
@@ -186,18 +201,6 @@ if ($sekme === 'profil') {
     }
     echo '</section>';
 
-    $davet_link = rb_davet_url($ben);
-    $davet_sayisi = count(get_users(['meta_key' => 'rb_davet_eden', 'meta_value' => $ben, 'number' => -1, 'fields' => 'ID']));
-    echo '<section class="rb-kutu rb-davet-kutu"><h3>Arkadaşlarını davet et</h3><p>Bu bağlantıyı paylaş. Bağlantından kayıt olan kişiler davet listene eklenir ve sana arkadaşlık isteği gönderilir.</p><div class="rb-davet-link"><input type="url" readonly value="'.esc_attr($davet_link).'" aria-label="Davet bağlantın"><button type="button" class="rb-cip" data-kopyala="'.esc_attr($davet_link).'">Bağlantıyı kopyala</button></div><p><b>'.number_format_i18n($davet_sayisi).'</b> kişi davetinle kayıt oldu.</p></section>
-    if ($yt) {
-        $acik = (int) get_option('rb_canli_elle', 0) > time();
-        echo '<div class="rb-kutu"><h3>🔔 Canlı yayın bildirimi</h3><p>'.($acik ? '🔴 Bildirim açık (en geç 6 saat sonra kapanır).' : 'Yayın otomatik algılanmazsa buradan haber ver.').'</p>';
-        rb_form('yayin', 'profil');
-        echo '<button class="rb-abone-btn" name="ac" value="1">Canlı yayındayım</button><button class="rb-cip">Yayın bitti</button></form></div>';
-        echo '<div class="rb-kutu"><h3>YouTube: canlı yayın bağlantısı</h3>';
-        rb_form('canli', 'profil');
-        echo '<input type="url" name="link" value="'.esc_attr(get_theme_mod('rb_yt_canli')).'" placeholder="https://youtube.com/watch?v=…"><button class="rb-abone-btn">Yayınla</button></form></div>';
-    }
 }
 
 if ($sekme === 'uyeler') {
