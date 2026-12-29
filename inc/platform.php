@@ -12,7 +12,6 @@ function rb_platform_listesi() {
         'kick' => ['Kick', 'Raborneluno', 'https://kick.com/raborneluno', '296', 'takipçi', 'https://files.kick.com/images/user/19599108/profile_image/conversion/c6f33884-0027-4c8e-afa1-7a41c317a470-medium.webp', 'https://kick.com/raborneluno', 'https://kick.com/raborneluno/videos'],
         'fb' => ['Facebook', 'Facebook', 'https://www.facebook.com/922600214280150', '', 'takipçi', 'https://graph.facebook.com/922600214280150/picture?type=large', 'https://www.facebook.com/922600214280150/live', 'https://www.facebook.com/922600214280150/videos'],
         'ig' => ['Instagram', 'Instagram', '', '', 'takipçi', '', '', ''],
-        'tt' => ['TikTok', 'TikTok', '', '', 'takipçi', '', '', ''],
     ];
     $liste = [];
     $w = rb_worker();
