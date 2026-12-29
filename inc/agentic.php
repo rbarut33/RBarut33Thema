@@ -41,6 +41,15 @@ add_action('after_switch_theme', function () {
     rb_agentic_ard_manifest();
 }, 20);
 
+/* Refresh and prebuild once per theme version update, not only on theme activation. */
+add_action('init', function () {
+    if (get_option('rb_agentic_cache_v') === RB_VERSION) return;
+    rb_agentic_clear_cache();
+    rb_agentic_llms_text();
+    rb_agentic_ard_manifest();
+    update_option('rb_agentic_cache_v', RB_VERSION, false);
+}, 20);
+
 function rb_agentic_markdown_text($value) {
     $value = wp_strip_all_tags((string) $value);
     $value = preg_replace('/[\r\n\t]+/u', ' ', $value);
