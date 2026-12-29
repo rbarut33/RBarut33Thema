@@ -55,7 +55,7 @@ function rb_paylasim_bilgisi() {
         ];
         $aciklama = $aciklamalar[$sayfa] ?? $site;
     } else {
-        $baslik = is_front_page() ? $site : wp_get_document_title();
+        $baslik = $site; // wp_get_document_title() burada çağrılmaz; pre_get_document_title filtresini yeniden tetikleyerek sonsuz döngü oluşturur.
         $aciklama = get_bloginfo('description');
     }
 
