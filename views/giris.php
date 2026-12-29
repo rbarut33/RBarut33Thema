@@ -47,10 +47,10 @@ if ($yt) rb_yt_akis();
     <?php else: ?>
       <h3>Sohbete erişimin kapalı.</h3>
     <?php endif; ?>
-    <p><a class="rb-cip" href="<?php echo esc_url(rb_url('web')); ?>">Siteye dön</a> <a class="rb-cip" href="<?php echo esc_url(wp_logout_url(rb_url('chat'))); ?>">Başka hesapla gir</a></p>
+    <p><a class="rb-cip rb-giris-siteye-don" href="<?php echo esc_url(rb_url('web')); ?>">Siteye dön</a> <a class="rb-cip" href="<?php echo esc_url(wp_logout_url(rb_url('chat'))); ?>">Başka hesapla gir</a></p>
   <?php else: ?>
     <div class="rb-uye-kutu"><?php rb_uye_formu($don, $yt, $islem); ?></div>
-    <p><a class="rb-cip" href="<?php echo esc_url(rb_url('web')); ?>">Siteye dön</a></p>
+    <p><a class="rb-cip rb-giris-siteye-don" href="<?php echo esc_url(rb_url('web')); ?>">Siteye dön</a></p>
   <?php endif; ?>
 </div>
 <?php wp_footer(); ?>
