@@ -2138,3 +2138,19 @@ html body.rb-tema .rb-yazar-alani>a.rb-bagis:focus-visible{outline:3px solid #d6
  html body.rb-tema .rb-yazar-alani>a.rb-bagis svg{width:25px!important;height:25px!important}
  html body.rb-tema .rb-yazar-alani>a.rb-bagis:after{font-size:10px}
 }
+
+
+/* Sosyal medya sabit kısayolları: her platform kendi marka rengini taşır. */
+html body.rb-tema .rb-platform-kose>a.rb-p-yt{background:#c9141c!important;border:2px solid #c9141c!important;color:#fff!important}
+html body.rb-tema .rb-platform-kose>a.rb-p-fb{background:#1877f2!important;border:2px solid #1877f2!important;color:#fff!important}
+html body.rb-tema .rb-platform-kose>a.rb-p-tw{background:#6441a5!important;border:2px solid #6441a5!important;color:#fff!important}
+html body.rb-tema .rb-platform-kose>a.rb-p-kick{background:#35a800!important;border:2px solid #35a800!important;color:#fff!important}
+html body.rb-tema .rb-platform-kose>a.rb-p-ig{background:linear-gradient(135deg,#833ab4 0%,#c13584 48%,#f77737 100%)!important;border:2px solid #c13584!important;color:#fff!important}
+html body.rb-tema .rb-platform-kose>a.rb-p-tt{background:#111!important;border:2px solid #111!important;color:#fff!important;box-shadow:2px 2px 0 #25f4ee,-2px -2px 0 #fe2c55!important}
+html body.rb-tema .rb-platform-kose>a:is(.rb-p-yt,.rb-p-fb,.rb-p-tw,.rb-p-kick,.rb-p-ig,.rb-p-tt) img{border:2px solid rgba(255,255,255,.9)!important;box-shadow:0 1px 5px rgba(0,0,0,.22)!important}
+html body.rb-tema .rb-platform-kose>a.rb-p-yt:is(:hover,:focus-visible){background:#a90e16!important;border-color:#fff!important;transform:translateY(-2px) scale(1.04)!important}
+html body.rb-tema .rb-platform-kose>a.rb-p-fb:is(:hover,:focus-visible){background:#0d5fc7!important;border-color:#fff!important;transform:translateY(-2px) scale(1.04)!important}
+html body.rb-tema .rb-platform-kose>a.rb-p-tw:is(:hover,:focus-visible){background:#4b2c86!important;border-color:#fff!important;transform:translateY(-2px) scale(1.04)!important}
+html body.rb-tema .rb-platform-kose>a.rb-p-kick:is(:hover,:focus-visible){background:#267d00!important;border-color:#fff!important;transform:translateY(-2px) scale(1.04)!important}
+html body.rb-tema .rb-platform-kose>a.rb-p-ig:is(:hover,:focus-visible){background:linear-gradient(135deg,#6b2597 0%,#a82b70 48%,#d85c24 100%)!important;border-color:#fff!important;transform:translateY(-2px) scale(1.04)!important}
+html body.rb-tema .rb-platform-kose>a.rb-p-tt:is(:hover,:focus-visible){background:#000!important;border-color:#fff!important;transform:translateY(-2px) scale(1.04)!important}
