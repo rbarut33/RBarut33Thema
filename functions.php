@@ -51,7 +51,7 @@ function rb_url($s) {
 }
 
 add_action('init', function () {
-    add_rewrite_rule('^(web|chat|youtube|canli|facebook|panel|mesajlar|arkadaslar|engellenenler|uye|istatistik|arsiv|rastgele|giris|hata)/?
+    add_rewrite_rule('^(web|chat|youtube|canli|facebook|panel|mesajlar|arkadaslar|engellenenler|uye|istatistik|arsiv|rastgele|giris|hata)/?$', 'index.php?rb_sayfa=$matches[1]', 'top');
     add_rewrite_rule('^web/page/([0-9]+)/?$', 'index.php?rb_sayfa=web&paged=$matches[1]', 'top');
     if (get_option('rb_kural_v') !== RB_VERSION) {
         flush_rewrite_rules(false);
@@ -91,67 +91,6 @@ add_action('template_redirect', function () {
         exit;
     }
 
-    $anasayfa = !$s && is_front_page() && !is_search() && !is_paged();
-
-    if ($anasayfa) {
-        $adres = get_theme_mod('rb_yon_adres');
-        if (get_theme_mod('rb_yon_diger') && $adres && rb_dis_kaynak() && !rb_youtubedan_mi()) {
-            wp_redirect(esc_url_raw($adres));
-            exit;
-        }
-        $s = rb_youtubedan_mi() ? 'chat' : 'web';
-    }
-
-    if ($s === 'rastgele' && !get_theme_mod('rb_bakim_web')) rb_rastgele_git();
-    $sohbet = in_array($s, ['chat', 'canli', 'panel', 'mesajlar'], true);
-    if ($s === 'giris') {
-        nocache_headers();
-        if (is_user_logged_in()) { wp_safe_redirect(rb_giris_donus()); exit; }
-        status_header(200);
-        include get_template_directory().'/views/giris.php';
-        exit;
-    }
-    if (get_theme_mod($sohbet ? 'rb_bakim_chat' : 'rb_bakim_web') && !current_user_can('manage_options')) {
-        status_header(503);
-        nocache_headers();
-        include get_template_directory().'/views/bakim.php';
-        exit;
-    }
-
-    $gorunum = ['chat' => 'sohbet', 'canli' => 'canli', 'youtube' => 'youtube', 'facebook' => 'facebook', 'panel' => 'panel', 'mesajlar' => 'mesajlar', 'arkadaslar' => 'arkadaslar', 'istatistik' => 'istatistik', 'arsiv' => 'arsiv', 'engellenenler' => 'engellenenler', 'uye' => 'uye'];
-    if (isset($gorunum[$s])) {
-        if ($sohbet || $s === 'arkadaslar' || in_array($s, ['istatistik', 'engellenenler', 'uye'], true)) nocache_headers();
-        status_header(200);
-        include get_template_directory().'/views/'.$gorunum[$s].'.php';
-        exit;
-    }
-}, 1);
-, 'index.php?rb_sayfa=$matches[1]', 'top');
-    add_rewrite_rule('^web/page/([0-9]+)/?$', 'index.php?rb_sayfa=web&paged=$matches[1]', 'top');
-    if (get_option('rb_kural_v') !== RB_VERSION) {
-        flush_rewrite_rules(false);
-        update_option('rb_kural_v', RB_VERSION);
-    }
-});
-add_action('after_switch_theme', function () { delete_option('rb_kural_v'); });
-add_filter('query_vars', function ($v) { $v[] = 'rb_sayfa'; return $v; });
-add_filter('excerpt_length', function () { return 18; });
-add_filter('excerpt_more', function () { return '…'; });
-
-function rb_dis_kaynak() {
-    $host = isset($_SERVER['HTTP_REFERER']) ? wp_parse_url(esc_url_raw(wp_unslash($_SERVER['HTTP_REFERER'])), PHP_URL_HOST) : '';
-    return ($host && $host !== wp_parse_url(home_url(), PHP_URL_HOST)) ? $host : '';
-}
-function rb_youtubedan_mi() {
-    /* Yalnızca bilerek paylaşılan /?kaynak=youtube bağlantısı sohbeti açar; yönlendiren siteye bakılmaz. */
-    return get_theme_mod('rb_yon_youtube', 1) && isset($_GET['kaynak']) && $_GET['kaynak'] === 'youtube';
-}
-
-add_action('template_redirect', function () {
-    if (is_admin() || wp_doing_ajax() || is_feed() || is_robots()) return;
-    $s = get_query_var('rb_sayfa');
-    if (!$s && isset($_GET['chat'])) $s = 'chat';
-    if (!$s && isset($_GET['web'])) $s = 'web';
     $anasayfa = !$s && is_front_page() && !is_search() && !is_paged();
 
     if ($anasayfa) {
