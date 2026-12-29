@@ -19,7 +19,8 @@ add_action('transition_post_status', function ($yeni, $eski, $yazi) {
     $imza = $islemi_yapan ? $islemi_yapan->display_name : 'RBarut33 Yönetimi';
 
     $baslik = wp_strip_all_tags(get_the_title($yazi));
-    $adres = get_permalink($yazi);
+    // Bildirim, içerik sağlayıcısının istatistiklerindeki ilgili yazı başlığına gider.
+    $adres = add_query_arg('yazi', (int) $yazi->ID, rb_url('istatistik')) . '#rb-yazi-' . (int) $yazi->ID;
     $zaman = wp_date('d.m.Y H:i');
 
     // Site içi bildirim: mevcut zil/bildirim altyapısını kullan.
