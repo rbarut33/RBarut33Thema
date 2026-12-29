@@ -59,7 +59,7 @@ function rb_oy_gecmisi($user_id) {
         'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => -1,
         'fields' => 'ids', 'no_found_rows' => true,
         'meta_query' => ['relation' => 'OR',
-            ['key' => 'rb_faydali', 'value' => '"'.(int) $user_id.'"', 'compare' => 'LIKE'],
+            ['key' => 'rb_faydali', 'value' => 'i:'.(int) $user_id.';', 'compare' => 'LIKE'],
             ['key' => 'rb_faydasiz', 'value' => '"'.(int) $user_id.'"', 'compare' => 'LIKE']
         ]
     ]);
