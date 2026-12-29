@@ -1934,3 +1934,58 @@ html body.rb-tema .rb-yazi-duzen .rb-yeni-eski{
   padding-bottom:0!important;
   row-gap:0!important;
 }
+
+
+/* 6.24.98: sohbet odaları, defter çizgili mesaj ayracı. */
+html body.rb-tema #rb-odalar{
+  align-items:stretch!important;
+  gap:7px!important;
+  border-bottom:1px solid rgba(142,14,43,.55)!important;
+}
+html body.rb-tema #rb-odalar .rb-satir{
+  position:relative!important;
+  align-self:stretch!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0!important;
+  padding:6px 11px 7px!important;
+  border:1px solid transparent!important;
+  border-bottom:0!important;
+  border-radius:5px 5px 0 0!important;
+  background:transparent!important;
+  color:#8e0e2b!important;
+  box-shadow:none!important;
+  white-space:nowrap!important;
+}
+html body.rb-tema #rb-odalar .rb-satir.secili{
+  background:#8e0e2b!important;
+  border-color:#8e0e2b!important;
+  color:#fff!important;
+}
+html body.rb-tema #rb-odalar .rb-satir:not(.secili):is(:hover,:focus-visible){
+  background:#14532d!important;
+  border-color:#14532d!important;
+  color:#fff!important;
+}
+html body.rb-tema #rb-odalar .rb-satir.secili::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:-1px;
+  height:2px;
+  background:#8e0e2b;
+}
+html body.rb-tema #rb-mesajlar .rb-mesaj{
+  position:relative!important;
+  margin:0 0 5px!important;
+  padding:6px 6px 12px!important;
+  border-radius:0!important;
+}
+html body.rb-tema #rb-mesajlar .rb-mesaj:not(:last-child)::after{
+  content:"";
+  position:absolute;
+  left:44px;right:6px;bottom:2px;
+  height:1px;
+  background:repeating-linear-gradient(to right,rgba(20,20,20,.55) 0 3px,transparent 3px 5px);
+  pointer-events:none;
+}
