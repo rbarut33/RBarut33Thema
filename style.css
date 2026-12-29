@@ -2271,3 +2271,67 @@ html body.rb-tema .rb-yeni-eski .rb-yok{display:none!important}
  html body.rb-tema .rb-yazar-detay .rb-yazar-ozet,
  html body.rb-tema .rb-yazar-detay .rb-yazar-sosyal{gap:5px 8px!important}
 }
+
+
+/* İçindekiler listesi gezinmesi: tekil yazı gezinmesiyle aynı görünüm, sabit Yeni/Eski yazıları. */
+html body.rb-tema .rb-icerik-oklari{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin:6px 0 20px!important;
+  padding:0!important;
+  background:transparent!important;
+}
+html body.rb-tema .rb-icerik-oklari>a:not(.rb-orta-logo){
+  display:flex!important;
+  align-items:center!important;
+  gap:5px!important;
+  min-width:0!important;
+  width:100%!important;
+  min-height:28px!important;
+  height:auto!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#8e0e2b!important;
+  text-decoration:none!important;
+}
+html body.rb-tema .rb-icerik-oklari>.eski{flex-direction:row-reverse!important}
+html body.rb-tema .rb-icerik-oklari b{
+  display:inline-grid!important;
+  place-items:center!important;
+  flex:none!important;
+  width:26px!important;
+  height:28px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#8e0e2b!important;
+  font-size:22px!important;
+  line-height:1!important;
+}
+html body.rb-tema .rb-icerik-oklari .rb-sabit-etiket{
+  display:inline-block!important;
+  min-width:0!important;
+  color:#21170f!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  white-space:nowrap!important;
+  animation:none!important;
+}
+html body.rb-tema .rb-icerik-oklari>a:is(:hover,:focus-visible) b,
+html body.rb-tema .rb-icerik-oklari>a:is(:hover,:focus-visible) .rb-sabit-etiket{
+  color:#14532d!important;
+}
+html body.rb-tema .rb-icerik-oklari .rb-orta-logo{
+  display:grid!important;
+  place-items:center!important;
+  padding:0 4px!important;
+  border:0!important;
+  background:transparent!important;
+}
+html body.rb-tema .rb-icerik-oklari .rb-orta-logo img{height:22px!important;width:auto!important}
