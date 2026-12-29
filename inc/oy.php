@@ -32,6 +32,44 @@ add_action('rest_api_init', function () {
             if ($t === $tur && $secildi) $l[] = $ben;
             update_post_meta($p->ID, 'rb_'.$t, $l);
         }
+        /* Üyenin kendi oy geçmişi: yalnızca mevcut oy saklanır; değiştirme ve geri alma eşzamanlı güncellenir. */
+        $gecmis = (array) get_user_meta($ben, 'rb_oy_gecmisi', true);
+        if ($secildi) $gecmis[(string) $p->ID] = ['tur' => $tur, 'zaman' => time()];
+        else unset($gecmis[(string) $p->ID]);
+        update_user_meta($ben, 'rb_oy_gecmisi', $gecmis);
         return ['secili' => $secildi ? $tur : ''];
     }]);
 });
+
+
+/* Üyenin oy geçmişi. Eski sürümlerde zaman damgası tutulmadığından eski oylar için yazının güncellenme tarihi kullanılır. */
+function rb_oy_gecmisi($user_id) {
+    $gecmis = (array) get_user_meta($user_id, 'rb_oy_gecmisi', true);
+    $sonuc = [];
+    foreach ($gecmis as $post_id => $kayit) {
+        $post_id = absint($post_id);
+        $post = get_post($post_id);
+        $tur = sanitize_key($kayit['tur'] ?? '');
+        if (!$post || $post->post_type !== 'post' || $post->post_status !== 'publish' || !in_array($tur, ['faydali', 'faydasiz'], true)) continue;
+        if (!in_array((int) $user_id, rb_oy_listesi($post_id, $tur), true)) continue;
+        $sonuc[$post_id] = ['id' => $post_id, 'tur' => $tur, 'zaman' => absint($kayit['zaman'] ?? 0) ?: (int) get_post_timestamp($post)];
+    }
+    /* Önceki sürümlerde verilmiş, henüz geçmiş kaydı oluşmamış oyları da göster. */
+    $eski = get_posts([
+        'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => -1,
+        'fields' => 'ids', 'no_found_rows' => true,
+        'meta_query' => ['relation' => 'OR',
+            ['key' => 'rb_faydali', 'value' => '"'.(int) $user_id.'"', 'compare' => 'LIKE'],
+            ['key' => 'rb_faydasiz', 'value' => '"'.(int) $user_id.'"', 'compare' => 'LIKE']
+        ]
+    ]);
+    foreach ($eski as $post_id) {
+        if (isset($sonuc[$post_id])) continue;
+        $tur = in_array((int) $user_id, rb_oy_listesi($post_id, 'faydali'), true) ? 'faydali' : (in_array((int) $user_id, rb_oy_listesi($post_id, 'faydasiz'), true) ? 'faydasiz' : '');
+        if (!$tur) continue;
+        $post = get_post($post_id);
+        $sonuc[$post_id] = ['id' => $post_id, 'tur' => $tur, 'zaman' => (int) get_post_timestamp($post)];
+    }
+    uasort($sonuc, function ($a, $b) { return $b['zaman'] <=> $a['zaman']; });
+    return array_values($sonuc);
+}
