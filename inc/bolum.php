@@ -7,7 +7,7 @@ function rb_bolum() {
 }
 function rb_menu_ogeleri() {
     /* Sohbet, mesajlar ve rastgele yalnızca sağ üst ikonlarda; burada tekrarlanmaz. */
-    if (rb_bolum() === 'yt') return [['youtube', 'oynat', 'Videolar'], ['canli', 'canli', 'Canlı']];
+    if (rb_bolum() === 'yt') return [['web', 'liste', 'İçindekiler'], ['youtube', 'oynat', 'Videolar'], ['canli', 'canli', 'Canlı']];
     return [['web', 'liste', 'İçindekiler'], ['arsiv', 'etiket', 'Kategoriler']];
 }
 /* Logo açılmazsa yazı olarak görünür. */
