@@ -2,7 +2,7 @@
 <?php while (have_posts()): the_post();
     $icerik = apply_filters('the_content', get_the_content());
     /* İçeride fotoğraf varsa öne çıkan görsel üstte tekrar gösterilmez. */
-    $resim_var = (bool) preg_match('/<img\\b/i', $icerik);
+    $resim_var = (bool) preg_match('/<img\b/i', $icerik);
 ?>
 <div class="rb-yazi-duzen rb-tek">
   <div class="rb-yazi-sutun">
