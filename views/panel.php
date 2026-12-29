@@ -142,6 +142,7 @@ function rb_zaman($z) { return wp_date('d.m.Y H:i', $z); }
 
 get_header();
 echo '<div class="rb-yonetim"><h1>Panel <span class="rb-etiket r'.(int) $r.'">'.esc_html(RB_RUTBE[$r]).'</span></h1>';
+echo '<h2 class="screen-reader-text">Yönetim bölümleri</h2>';
 $msj = get_transient('rb_msj_'.$ben);
 if ($msj) { echo '<p class="rb-bildiri">'.esc_html($msj).'</p>'; delete_transient('rb_msj_'.$ben); }
 echo '<nav class="rb-cipler">';
