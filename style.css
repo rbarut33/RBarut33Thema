@@ -2528,7 +2528,6 @@ html body.rb-tema .rb-yazar-sag-araclar>*{
   flex:0 0 auto!important;
   margin:0!important;
 }
-html body.rb-tema .rb-yazi .rb-alt-sag>.rb-alt-sag-sag{display:none!important}
 @media(max-width:799px){
   html body.rb-tema .rb-yazar-orta>.rb-yazar-alt-bilgi{font-size:9px!important}
   html body.rb-tema .rb-yazar-orta>.rb-yazar-sag-araclar{gap:5px!important}
