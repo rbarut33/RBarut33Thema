@@ -2787,3 +2787,43 @@ html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis svg{width:30px!im
   }
   html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis svg{width:24px!important;height:24px!important}
 }
+
+
+/* Sohbet girişindeki Siteye dön bağlantısı: yüksek kontrastlı, hareketli bordo-altın düğme. */
+html body.rb-giris-sayfa .rb-giris a.rb-giris-siteye-don{
+  position:relative!important;isolation:isolate!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+  min-height:44px!important;margin:12px 4px 4px!important;padding:10px 22px!important;overflow:hidden!important;
+  border:1px solid #6f0924!important;border-radius:8px!important;
+  background:linear-gradient(115deg,#740b27 0%,#a8173d 42%,#7d0b2b 72%,#5f071e 100%)!important;
+  background-size:220% 100%!important;color:#fff9e9!important;-webkit-text-fill-color:#fff9e9!important;
+  font-size:14px!important;font-weight:750!important;letter-spacing:.2px!important;line-height:1.2!important;
+  text-decoration:none!important;text-shadow:0 1px 2px rgba(25,0,8,.65)!important;
+  box-shadow:0 4px 0 #4b0618,0 7px 18px rgba(74,5,25,.28),inset 0 1px 0 rgba(255,255,255,.25)!important;
+  transition:background-position .55s ease,transform .25s ease,box-shadow .25s ease!important;
+  animation:rb-siteye-don-isilti 5s ease-in-out infinite!important;
+}
+html body.rb-giris-sayfa .rb-giris a.rb-giris-siteye-don::before{
+  content:"↶"!important;display:inline-block!important;color:#ffe5a3!important;font-size:19px!important;
+  line-height:1!important;text-shadow:0 1px 3px rgba(0,0,0,.35)!important;
+}
+html body.rb-giris-sayfa .rb-giris a.rb-giris-siteye-don::after{
+  content:""!important;position:absolute!important;z-index:-1!important;top:-60%!important;left:-45%!important;
+  width:35%!important;height:220%!important;transform:rotate(22deg)!important;
+  background:linear-gradient(90deg,transparent,rgba(255,244,210,.34),transparent)!important;
+  animation:rb-siteye-don-tarama 3.8s ease-in-out infinite!important;pointer-events:none!important;
+}
+html body.rb-giris-sayfa .rb-giris a.rb-giris-siteye-don:hover{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;background-position:100% 0!important;
+  transform:translateY(-2px)!important;
+  box-shadow:0 6px 0 #4b0618,0 11px 24px rgba(74,5,25,.36),inset 0 1px 0 rgba(255,255,255,.3)!important;
+}
+html body.rb-giris-sayfa .rb-giris a.rb-giris-siteye-don:active{
+  transform:translateY(2px)!important;box-shadow:0 1px 0 #4b0618,0 3px 9px rgba(74,5,25,.25)!important;
+}
+@keyframes rb-siteye-don-isilti{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+@keyframes rb-siteye-don-tarama{0%,35%{left:-45%;opacity:0}48%{opacity:1}75%,100%{left:125%;opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  html body.rb-giris-sayfa .rb-giris a.rb-giris-siteye-don,
+  html body.rb-giris-sayfa .rb-giris a.rb-giris-siteye-don::after{animation:none!important;transition:none!important}
+}
