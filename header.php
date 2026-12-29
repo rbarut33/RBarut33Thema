@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fbf4d8">
+<link rel="ard" href="<?php echo esc_url(home_url('/.well-known/ard.json')); ?>">
+<link rel="ai-catalog" href="<?php echo esc_url(home_url('/.well-known/ai-catalog.json')); ?>">
 <?php if (!has_site_icon()): ?><link rel="icon" href="<?php echo esc_url(get_template_directory_uri().'/assets/profil.png'); ?>"><?php endif; ?>
 <?php wp_head(); ?>
 </head>
