@@ -2453,89 +2453,77 @@ html body.rb-tema .rb-yazar-sag-araclar>*{
 @media(max-width:600px){.rb-hata-sayfasi{margin:4px auto 24px}.rb-hata-ust{padding:16px;gap:12px}.rb-hata-isaret{width:40px;height:40px;font-size:25px}.rb-hata-icerik{padding:16px}.rb-hata-butonlar button,.rb-hata-eylemler>*{flex:1 1 100%;width:100%}}
 
 
-/* Yazar alanı: profil | bilgiler | bağış ve paylaşım araçları; tek satırda taşmasız hizalama. */
+/* Yazar alanı: profil | bilgiler | paylaşım | en sağda bağış. */
 html body.rb-tema .rb-yazi-duzen:not(.rb-tek) .rb-yazar.rb-yazar-alani{
   display:grid!important;
-  grid-template-columns:56px minmax(0,1fr) auto!important;
+  grid-template-columns:56px minmax(0,1fr) auto 56px!important;
   grid-template-rows:minmax(56px,auto)!important;
   align-items:center!important;
-  column-gap:8px!important;
+  column-gap:10px!important;
   row-gap:0!important;
   min-width:0!important;
-  overflow:hidden!important;
+  overflow:visible!important;
 }
 html body.rb-tema .rb-yazar-alani>.rb-yazar-avatar{
   grid-column:1!important;grid-row:1!important;
-  align-self:center!important;justify-self:start!important;
 }
 html body.rb-tema .rb-yazar-alani>.rb-yazar-orta{
   grid-column:2!important;grid-row:1!important;
-  min-width:0!important;width:100%!important;
-  display:flex!important;flex-direction:column!important;
-  align-items:flex-start!important;justify-content:center!important;
-  gap:4px!important;overflow:hidden!important;
+  box-sizing:border-box!important;min-width:0!important;width:100%!important;
+  padding-right:0!important;overflow:visible!important;
+}
+html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-araclar{
+  grid-column:3!important;grid-row:1!important;
+  position:static!important;transform:none!important;
+  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+  justify-content:flex-end!important;gap:3px!important;
+  width:auto!important;min-width:0!important;margin:0!important;white-space:nowrap!important;
+}
+html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-araclar>*{
+  display:inline-grid!important;place-items:center!important;flex:0 0 30px!important;
+  width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;
+  margin:0!important;padding:0!important;
+}
+html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-araclar .rb-yazar-icon svg,
+html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-araclar .rb-yazar-paylas svg{
+  width:18px!important;height:18px!important;
 }
 html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup{
-  grid-column:3!important;grid-row:1!important;
-  display:flex!important;flex-direction:row!important;
-  flex-wrap:nowrap!important;align-items:center!important;
-  justify-content:flex-end!important;gap:3px!important;
-  min-width:0!important;max-width:100%!important;
-  align-self:center!important;white-space:nowrap!important;
+  grid-column:4!important;grid-row:1!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:56px!important;height:56px!important;min-width:56px!important;
 }
 html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis{
-  position:static!important;inset:auto!important;
-  display:inline-grid!important;place-items:center!important;
-  flex:0 0 40px!important;width:40px!important;height:40px!important;
-  min-width:40px!important;min-height:40px!important;
+  display:grid!important;place-items:center!important;box-sizing:border-box!important;
+  width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important;
   margin:0!important;padding:0!important;
 }
 html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis svg{
-  width:24px!important;height:24px!important;
-}
-html body.rb-tema .rb-yazar-sag-grup>.rb-yazar-sag-araclar{
-  display:flex!important;flex-direction:row!important;
-  flex-wrap:nowrap!important;align-items:center!important;
-  justify-content:center!important;gap:2px!important;
-  width:auto!important;min-width:0!important;margin:0!important;
-}
-html body.rb-tema .rb-yazar-sag-grup>.rb-yazar-sag-araclar>*{
-  display:inline-grid!important;place-items:center!important;
-  flex:0 0 30px!important;width:30px!important;height:30px!important;
-  min-width:30px!important;min-height:30px!important;
-  margin:0!important;padding:0!important;
-}
-html body.rb-tema .rb-yazar-sag-grup .rb-yazar-icon svg,
-html body.rb-tema .rb-yazar-sag-grup .rb-yazar-paylas svg{
-  width:18px!important;height:18px!important;
+  width:30px!important;height:30px!important;
 }
 @media(max-width:799px){
   html body.rb-tema .rb-yazi-duzen:not(.rb-tek) .rb-yazar.rb-yazar-alani{
-    grid-template-columns:44px minmax(0,1fr) auto!important;
-    column-gap:5px!important;
+    grid-template-columns:44px minmax(0,1fr) auto 44px!important;
+    column-gap:6px!important;
   }
   html body.rb-tema .rb-yazar-alani>.rb-yazar-avatar,
-  html body.rb-tema .rb-yazar-alani>.rb-avatar-durum.rb-yazar-avatar{
-    width:44px!important;height:44px!important;
-  }
+  html body.rb-tema .rb-yazar-alani>.rb-avatar-durum.rb-yazar-avatar,
   html body.rb-tema .rb-yazar-alani>.rb-avatar-durum>.rb-avatar{
     width:44px!important;height:44px!important;
   }
-  html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup{gap:1px!important}
+  html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-araclar{gap:1px!important}
+  html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-araclar>*{
+    flex-basis:25px!important;width:25px!important;height:25px!important;
+    min-width:25px!important;min-height:25px!important;
+  }
+  html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup{
+    width:44px!important;height:44px!important;min-width:44px!important;
+  }
   html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis{
-    flex-basis:32px!important;width:32px!important;height:32px!important;
-    min-width:32px!important;min-height:32px!important;
+    width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
   }
   html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis svg{
-    width:20px!important;height:20px!important;
-  }
-  html body.rb-tema .rb-yazar-sag-grup>.rb-yazar-sag-araclar>*{
-    flex-basis:26px!important;width:26px!important;height:26px!important;
-    min-width:26px!important;min-height:26px!important;
-  }
-  html body.rb-tema .rb-yazar-sag-grup .rb-yazar-icon svg,
-  html body.rb-tema .rb-yazar-sag-grup .rb-yazar-paylas svg{
-    width:16px!important;height:16px!important;
+    width:24px!important;height:24px!important;
   }
 }
 
