@@ -8,7 +8,16 @@ function rb_davet_token($id) {
 }
 function rb_davet_url($id) {
     $u = get_userdata(absint($id));
-    return $u ? add_query_arg('ref', rawurlencode($u->user_login), home_url('/')) : home_url('/');
+    if (!$u) return home_url('/');
+
+    global $wp;
+    $istek = isset($wp->request) ? $wp->request : '';
+    $url = home_url('/'.ltrim($istek, '/'));
+    $sorgu = isset($_GET) ? wp_unslash($_GET) : [];
+    unset($sorgu['ref']);
+    if ($sorgu) $url = add_query_arg($sorgu, $url);
+
+    return add_query_arg('ref', $u->user_login, $url);
 }
 
 /* Yönetici istatistiklerinde davet eden üyeleri ve kayıt olan üyeleri grupla. */
@@ -42,7 +51,7 @@ add_action('init', function () {
     if (!$ham) return;
     $id = absint(explode('.', $ham, 2)[0]);
     if (is_user_logged_in() && get_current_user_id() === $id) return;
-    setcookie('rb_davet', $ham, time() + 30 * DAY_IN_SECONDS, COOKIEPATH ?: '/', COOKIE_DOMAIN, is_ssl(), true);
+    setcookie('rb_davet', $ham, time() + 10 * YEAR_IN_SECONDS, COOKIEPATH ?: '/', COOKIE_DOMAIN, is_ssl(), true);
     $_COOKIE['rb_davet'] = $ham;
 }, 1);
 
