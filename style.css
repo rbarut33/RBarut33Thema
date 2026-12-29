@@ -1994,3 +1994,29 @@ html body.rb-tema #rb-mesajlar .rb-mesaj:not(:last-child)::after{
   background:repeating-linear-gradient(to right,rgba(20,20,20,.55) 0 3px,transparent 3px 5px);
   pointer-events:none;
 }
+
+
+/* 6.24.99: üye profil menüsü sola hizalı ve sıkı aralıklı. */
+html body.rb-tema #rb-kisi{
+  align-items:stretch!important;
+  text-align:left!important;
+  gap:3px!important;
+  padding:10px!important;
+}
+html body.rb-tema #rb-kisi>img,
+html body.rb-tema #rb-kisi>.rb-avatar{
+  align-self:flex-start!important;
+  margin:0 0 3px!important;
+}
+html body.rb-tema #rb-kisi>b{
+  text-align:left!important;
+  margin:0 0 4px!important;
+}
+html body.rb-tema #rb-kisi>.rb-cip{
+  align-self:stretch!important;
+  justify-content:flex-start!important;
+  text-align:left!important;
+  margin:0!important;
+  min-height:30px!important;
+  padding:5px 8px!important;
+}
