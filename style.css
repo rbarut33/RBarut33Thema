@@ -2450,3 +2450,49 @@ html body.rb-tema .rb-yazar-alani>.rb-yazar-yazi-baslik{display:none!important}
   html body.rb-tema .rb-yazar-orta>.rb-yazar-yazi-sayisi,
   html body.rb-tema .rb-yazar-orta>.rb-yazar-gercek-zaman{font-size:9px!important}
 }
+
+
+/* 6.24.23: author controls stay in one left-aligned row; article share/message actions stay at the lower right. */
+html body.rb-tema .rb-yazar-orta>.rb-araclar{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+  min-width:0!important;
+  gap:5px!important;
+  margin:0!important;
+}
+html body.rb-tema .rb-yazar-orta>.rb-araclar>*{
+  flex:0 0 auto!important;
+}
+html body.rb-tema .rb-yazi .rb-alt-sag{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+  width:100%!important;
+}
+html body.rb-tema .rb-yazi .rb-alt-sag>.rb-alt-sag-sag{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:8px!important;
+  width:auto!important;
+  margin-left:auto!important;
+  flex:0 0 auto!important;
+}
+html body.rb-tema .rb-yazi .rb-alt-sag>.rb-alt-sag-sag>*{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+}
+@media(max-width:799px){
+  html body.rb-tema .rb-yazi .rb-alt-sag{gap:6px!important}
+  html body.rb-tema .rb-yazi .rb-alt-sag>.rb-alt-sag-sag{gap:6px!important}
+}
