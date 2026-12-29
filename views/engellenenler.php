@@ -12,6 +12,7 @@ $satir = function ($id, array $dugmeler, $link = true) {
 };
 get_header();
 echo '<h1 class="screen-reader-text">Engellenen üyeler</h1>';
+echo '<h2 class="screen-reader-text">Engellenenler listesi</h2>';
 echo '<div class="rb-sosyal">';
 foreach ([
     ['Engellenenler', 'rb_blok', ['kaldir' => 'Engeli kaldır'], 'Kimseyi engellemedin.'],
