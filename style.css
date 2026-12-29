@@ -2394,3 +2394,17 @@ html body.rb-tema .rb-yeni-eski .rb-yok>*{visibility:hidden!important}
  html body.rb-tema .rb-yazar-yazi-baslik h1{font-size:14px!important}
  html body.rb-tema .rb-yazar-yazi-sayisi{grid-column:2/4!important}
 }
+
+
+/* Yazar kutusunda yalnızca gerçek yayın ve son aktiflik zamanları. */
+html body.rb-tema .rb-yazar-gercek-zaman{
+  grid-column:2/4!important;grid-row:4!important;
+  display:flex!important;align-items:center!important;gap:5px 12px!important;
+  flex-wrap:wrap!important;min-width:0!important;margin-top:-4px!important;
+  color:#66594f!important;font-size:10px!important;line-height:1.4!important;
+}
+html body.rb-tema .rb-yazar-gercek-zaman>span{display:inline-flex!important;align-items:center!important;gap:4px!important}
+html body.rb-tema .rb-yazar-gercek-zaman .rb-durum-nokta{position:static!important;display:inline-block!important;width:7px!important;height:7px!important;flex:none!important}
+@media(max-width:799px){
+ html body.rb-tema .rb-yazar-gercek-zaman{grid-column:2/4!important;font-size:9px!important}
+}
