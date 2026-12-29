@@ -16,8 +16,7 @@ function rb_oy_kutusu($id) {
     foreach ($el as $tur => $x) {
         $liste = rb_oy_listesi($id, $tur);
         $var = $ben && in_array($ben, $liste, true);
-        $sayi = number_format_i18n(count($liste));
-        $html .= '<button type="button" class="rb-oy-'.$tur.($var ? ' secili' : '').'" data-oy="'.$tur.'" aria-pressed="'.($var ? 'true' : 'false').'" title="'.$x[0].'" aria-label="'.$x[0].'"><svg viewBox="0 -3 28 30" aria-hidden="true" fill="currentColor">'.$x[1].'</svg><span class="rb-oy-sayi" aria-live="polite">'.$sayi.'</span></button>';
+        $html .= '<button type="button" class="rb-oy-'.$tur.($var ? ' secili' : '').'" data-oy="'.$tur.'" aria-pressed="'.($var ? 'true' : 'false').'" title="'.$x[0].'" aria-label="'.$x[0].'"><svg viewBox="0 -3 28 30" aria-hidden="true" fill="currentColor">'.$x[1].'</svg></button>';
     }
     return $html.'</div>';
 }
@@ -33,6 +32,6 @@ add_action('rest_api_init', function () {
             if ($t === $tur && $secildi) $l[] = $ben;
             update_post_meta($p->ID, 'rb_'.$t, $l);
         }
-        return ['secili' => $secildi ? $tur : '', 'sayilar' => ['faydali' => count(rb_oy_listesi($p->ID, 'faydali')), 'faydasiz' => count(rb_oy_listesi($p->ID, 'faydasiz'))]];
+        return ['secili' => $secildi ? $tur : ''];
     }]);
 });
