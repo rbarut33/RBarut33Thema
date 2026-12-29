@@ -24,6 +24,7 @@ if ($yt) rb_yt_akis();
 ?>
 <div class="rb-giris">
   <?php echo rb_logo(); ?>
+  <h1 class="screen-reader-text"><?php echo esc_html($onay ? 'Hesap doğrulama' : $basliklar[$islem]); ?></h1>
   <h2><?php echo esc_html($onay ? 'Hesap Doğrulama' : $basliklar[$islem]); ?></h2>
   <?php if ($yt): ?>
   <p><a class="rb-abone-btn rb-parla" href="<?php echo esc_url(RB_YT_KANAL.'?sub_confirmation=1'); ?>" target="_blank" rel="noopener">▶ Abone ol</a></p>
