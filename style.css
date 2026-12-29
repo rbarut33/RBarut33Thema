@@ -2408,3 +2408,45 @@ html body.rb-tema .rb-yazar-gercek-zaman .rb-durum-nokta{position:static!importa
 @media(max-width:799px){
  html body.rb-tema .rb-yazar-gercek-zaman{grid-column:2/4!important;font-size:9px!important}
 }
+
+
+/* Yazar kutusu: başlık kaldırıldı; tüm yazar ve yayın bilgileri fotoğraf ile bağış arasında. */
+html body.rb-tema .rb-yazi-duzen:not(.rb-tek) .rb-yazar.rb-yazar-alani{
+  display:grid!important;
+  grid-template-columns:56px minmax(0,1fr) 56px!important;
+  align-items:center!important;
+  gap:8px!important;
+}
+html body.rb-tema .rb-yazar-alani>.rb-yazar-avatar{grid-column:1!important;grid-row:1!important}
+html body.rb-tema .rb-yazar-alani>.rb-yazar-orta{
+  grid-column:2!important;grid-row:1!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:center!important;
+  gap:5px!important;min-width:0!important;width:100%!important;
+}
+html body.rb-tema .rb-yazar-orta>.rb-yazar-ad{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  gap:5px 8px!important;min-width:0!important;width:100%!important;
+}
+html body.rb-tema .rb-yazar-orta>.rb-araclar{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  gap:4px!important;width:100%!important;min-width:0!important;
+}
+html body.rb-tema .rb-yazar-orta>.rb-yazar-yazi-sayisi,
+html body.rb-tema .rb-yazar-orta>.rb-yazar-gercek-zaman{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  gap:4px 10px!important;width:100%!important;min-width:0!important;
+  margin:0!important;font-size:10px!important;line-height:1.35!important;
+}
+html body.rb-tema .rb-yazar-alani>a.rb-bagis{grid-column:3!important;grid-row:1!important}
+html body.rb-tema .rb-yazar-alani>.rb-yazar-yazi-baslik{display:none!important}
+@media(max-width:799px){
+  html body.rb-tema .rb-yazi-duzen:not(.rb-tek) .rb-yazar.rb-yazar-alani{
+    grid-template-columns:44px minmax(0,1fr) 44px!important;gap:6px!important;
+  }
+  html body.rb-tema .rb-yazar-orta{gap:4px!important}
+  html body.rb-tema .rb-yazar-orta>.rb-araclar{gap:2px!important}
+  html body.rb-tema .rb-yazar-orta>.rb-araclar .rb-cip{width:25px!important;height:25px!important;min-width:25px!important;min-height:25px!important;padding:2px!important}
+  html body.rb-tema .rb-yazar-orta>.rb-yazar-yazi-sayisi,
+  html body.rb-tema .rb-yazar-orta>.rb-yazar-gercek-zaman{font-size:9px!important}
+}
