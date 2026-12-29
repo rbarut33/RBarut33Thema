@@ -31,6 +31,11 @@
           <button type="button" class="rb-cip" data-boyut="-1" aria-label="Yazıyı küçült">A−</button>
           <button type="button" class="rb-cip" data-boyut="1" aria-label="Yazıyı büyüt">A+</button>
           <button type="button" class="rb-cip rb-boyut-sifirla" data-boyut="0" aria-label="Yazı boyutunu normale döndür" title="Normal yazı boyutu">A↺</button>
+        </span>
+        <div class="rb-yazar-alt-bilgi">
+          <span class="rb-yazar-yayin-tarih"><?php echo esc_html(get_the_date().' · '.$sure.' dk okuma'); ?></span>
+        </div>
+        <span class="rb-yazar-sag-araclar">
           <?php echo rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), wp_strip_all_tags(get_the_title()), 'rb-yazar-icon rb-yazar-gonder'); ?>
           <button type="button" class="rb-yazar-paylas" data-paylas="<?php echo esc_url(add_query_arg('p', get_the_ID(), home_url('/'))); ?>" data-baslik="<?php echo esc_attr(wp_strip_all_tags(get_the_title())); ?>" title="Paylaş" aria-label="Yazıyı paylaş"><?php echo rb_ikon('paylas'); ?></button>
         </span>
@@ -43,7 +48,6 @@
     <?php if (!$yazi_mi): ?><div class="rb-baslik-satir"><h1 data-cevir="b" data-id="<?php the_ID(); ?>"><?php the_title(); ?></h1></div><?php endif; ?>
     <?php if ($yazi_mi): ?>
     <div class="rb-baslik-alt">
-      <small><?php echo esc_html(get_the_date().' · '.$sure.' dk okuma'); ?></small>
       <div class="rb-kategori-liste"><span class="rb-kategori-simgesi" aria-hidden="true"><?php echo rb_ikon('etiket'); ?></span><div class="rb-cipler">
         <?php foreach (array_slice((array) get_the_category(), 0, 2) as $c) echo '<a href="'.esc_url(get_category_link($c)).'">'.esc_html($c->name).'</a>'; ?>
       </div></div>
@@ -54,10 +58,7 @@
     <?php if ($yazi_mi): ?>
     <div class="rb-alt-sag">
       <?php echo rb_oy_kutusu(get_the_ID()); ?>
-      <span class="rb-alt-sag-sag">
-        <?php echo rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), wp_strip_all_tags(get_the_title()), 'rb-paylas-alt'); ?>
-        <button type="button" class="rb-yazar-paylas" data-paylas="<?php echo esc_url(add_query_arg('p', get_the_ID(), home_url('/'))); ?>" data-baslik="<?php echo esc_attr(wp_strip_all_tags(get_the_title())); ?>" title="Yazıyı paylaş" aria-label="Yazıyı paylaş"><?php echo rb_ikon('paylas'); ?></button>
-      </span>
+
     </div>
     <?php endif; ?>
   </article>
