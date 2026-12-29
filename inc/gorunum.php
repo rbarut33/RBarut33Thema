@@ -47,11 +47,18 @@ function rb_orta_logo() {
 /* Solda daha yeni, sağda daha eski konunun başlığı; ortada ana sayfa logosu. */
 function rb_yeni_eski($yeni, $eski) {
     echo '<nav class="rb-yeni-eski" aria-label="Önceki ve sonraki konu">';
-    foreach ([[$yeni, 'yeni', '‹'], [$eski, 'eski', '›']] as [$p, $sinif, $im]) {
-        if ($sinif === 'eski') echo rb_orta_logo();
-        if (!$p) continue;
-        $b = wp_strip_all_tags(get_the_title($p));
-        echo '<a class="'.$sinif.'" href="'.esc_url(get_permalink($p)).'" title="'.esc_attr($b).'" aria-label="'.esc_attr($b).'"><b>'.$im.'</b><span class="rb-pencerecik"><span class="rb-kayan" data-cevir="b" data-id="'.(int) $p->ID.'">'.esc_html($b).'</span></span></a>';
+    if ($yeni) {
+        $b = wp_strip_all_tags(get_the_title($yeni));
+        echo '<a class="yeni" href="'.esc_url(get_permalink($yeni)).'" title="'.esc_attr($b).'" aria-label="'.esc_attr($b).'"><b>‹</b><span class="rb-pencerecik"><span class="rb-kayan" data-cevir="b" data-id="'.(int) $yeni->ID.'">'.esc_html($b).'</span></span></a>';
+    } else {
+        echo '<span class="rb-yok yeni" aria-hidden="true"><b>‹</b><span class="rb-pencerecik"></span></span>';
+    }
+    echo rb_orta_logo();
+    if ($eski) {
+        $b = wp_strip_all_tags(get_the_title($eski));
+        echo '<a class="eski" href="'.esc_url(get_permalink($eski)).'" title="'.esc_attr($b).'" aria-label="'.esc_attr($b).'"><b>›</b><span class="rb-pencerecik"><span class="rb-kayan" data-cevir="b" data-id="'.(int) $eski->ID.'">'.esc_html($b).'</span></span></a>';
+    } else {
+        echo '<span class="rb-yok eski" aria-hidden="true"><b>›</b><span class="rb-pencerecik"></span></span>';
     }
     echo '</nav>';
 }
