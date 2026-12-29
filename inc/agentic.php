@@ -12,6 +12,19 @@ add_filter('query_vars', function ($vars) {
     return $vars;
 });
 
+/* Fallback path mapping for hosts where rewrite-rule refresh is delayed. */
+add_filter('request', function ($query_vars) {
+    if (!empty($query_vars['rb_agent_resource'])) return $query_vars;
+    global $wp;
+    $request = isset($wp->request) ? trim((string) $wp->request, '/') : '';
+    if ($request === 'llms.txt') {
+        $query_vars['rb_agent_resource'] = 'llms';
+    } elseif (in_array($request, ['.well-known/ard.json', '.well-known/ai-catalog.json'], true)) {
+        $query_vars['rb_agent_resource'] = 'ard';
+    }
+    return $query_vars;
+}, 0);
+
 function rb_agentic_clear_cache() {
     delete_transient('rb_agentic_llms');
     delete_transient('rb_agentic_ard');
@@ -20,6 +33,13 @@ add_action('save_post', 'rb_agentic_clear_cache');
 add_action('created_category', 'rb_agentic_clear_cache');
 add_action('edited_category', 'rb_agentic_clear_cache');
 add_action('delete_category', 'rb_agentic_clear_cache');
+
+/* Build the public discovery documents when the theme is activated, so the first audit request is fast. */
+add_action('after_switch_theme', function () {
+    rb_agentic_clear_cache();
+    rb_agentic_llms_text();
+    rb_agentic_ard_manifest();
+}, 20);
 
 function rb_agentic_markdown_text($value) {
     $value = wp_strip_all_tags((string) $value);
