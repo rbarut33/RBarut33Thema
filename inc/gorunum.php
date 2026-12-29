@@ -49,7 +49,7 @@ function rb_yeni_eski($yeni, $eski) {
     echo '<nav class="rb-yeni-eski" aria-label="Önceki ve sonraki konu">';
     foreach ([[$yeni, 'yeni', '‹'], [$eski, 'eski', '›']] as [$p, $sinif, $im]) {
         if ($sinif === 'eski') echo rb_orta_logo();
-        if (!$p) { echo '<span class="'.$sinif.' rb-yok"><b>'.$im.'</b></span>'; continue; }
+        if (!$p) continue;
         $b = wp_strip_all_tags(get_the_title($p));
         echo '<a class="'.$sinif.'" href="'.esc_url(get_permalink($p)).'" title="'.esc_attr($b).'" aria-label="'.esc_attr($b).'"><b>'.$im.'</b><span class="rb-pencerecik"><span class="rb-kayan" data-cevir="b" data-id="'.(int) $p->ID.'">'.esc_html($b).'</span></span></a>';
     }
