@@ -2229,3 +2229,45 @@ html body.rb-tema .rb-yazar-alani>a.rb-bagis svg{width:28px!important;height:28p
   html body.rb-tema .rb-yazar-alani>.rb-araclar .rb-cip{width:25px!important;height:25px!important;min-width:25px!important;min-height:25px!important}
   html body.rb-tema .rb-yazar-alani>a.rb-bagis svg{width:23px!important;height:23px!important}
 }
+
+
+/* Tekil yazı: yazar profil bilgileri, sosyal işlemler ve konu listesi. */
+html body.rb-tema .rb-yazar-alani>.rb-yazar-detay{
+  grid-column:1/-1!important;
+  grid-row:2!important;
+  min-width:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:7px!important;
+  padding-top:9px!important;
+  border-top:1px solid #8e0e2b!important;
+  color:#000!important;
+  font-size:13px!important;
+}
+html body.rb-tema .rb-yazar-detay .rb-yazar-ozet,
+html body.rb-tema .rb-yazar-detay .rb-yazar-sosyal{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:6px 12px!important;
+}
+html body.rb-tema .rb-yazar-detay .rb-yazar-ozet>*,
+html body.rb-tema .rb-yazar-detay .rb-yazar-sosyal>*{
+  margin:0!important;
+}
+html body.rb-tema .rb-yazar-detay .rb-yazar-hakkinda{margin:0!important;line-height:1.5!important}
+html body.rb.tema .rb-yazar-detay .rb-yazar-konu-listesi{min-width:0}
+html body.rb-tema .rb-yazar-detay .rb-yazar-konu-listesi>b{display:block;margin-bottom:3px}
+html body.rb-tema .rb-yazar-detay .rb-yazar-konu-listesi ul{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;padding:0;list-style:none}
+html body.rb-tema .rb-yazar-detay .rb-yazar-konu-listesi li{margin:0;padding:0}
+html body.rb-tema .rb-yazar-detay .rb-yazar-konu-listesi a,
+html body.rb-tema .rb-yazar-detay .rb-yazar-ozet a,
+html body.rb-tema .rb-yazar-detay .rb-yazar-sosyal a{color:#173b73!important;text-decoration:underline}
+html body.rb-tema .rb-yazar-detay .rb-yazar-sosyal form{display:inline-flex;margin:0}
+html body.rb-tema .rb-yazar-detay .rb-yazar-sosyal button{padding:4px 8px!important;border:1px solid #8e0e2b!important;border-radius:0!important;background:#fbf4d8!important;color:#8e0e2b!important;font-size:12px!important}
+html body.rb-tema .rb-yeni-eski .rb-yok{display:none!important}
+@media(max-width:799px){
+ html body.rb-tema .rb-yazar-alani>.rb-yazar-detay{font-size:12px!important}
+ html body.rb-tema .rb-yazar-detay .rb-yazar-ozet,
+ html body.rb-tema .rb-yazar-detay .rb-yazar-sosyal{gap:5px 8px!important}
+}
