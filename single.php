@@ -36,17 +36,18 @@
           <span class="rb-yazar-yayin-tarih"><?php echo esc_html(get_the_date().' · '.$sure.' dk okuma'); ?></span>
         </div>
       </div>
+        <span class="rb-yazar-sag-araclar">
+          <?php echo rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), wp_strip_all_tags(get_the_title()), 'rb-yazar-icon rb-yazar-gonder'); ?>
+          <button type="button" class="rb-yazar-paylas" data-paylas="<?php echo esc_url(add_query_arg('p', get_the_ID(), home_url('/'))); ?>" data-baslik="<?php echo esc_attr(wp_strip_all_tags(get_the_title())); ?>" title="Paylaş" aria-label="Yazıyı paylaş"><?php echo rb_ikon('paylas'); ?></button>
+        </span>
+      </div>
       <div class="rb-yazar-sag-grup">
-        <?php $bagis = rb_bagis_url($yazar_id); ?>
+<?php $bagis = rb_bagis_url($yazar_id); ?>
         <?php if ($bagis && $bagis !== '#'): ?>
           <a class="rb-bagis" id="rb-destek-ust" href="<?php echo esc_url($bagis); ?>" target="_blank" rel="noopener" title="Bağış yap" aria-label="Bağış yap"><?php echo rb_ikon('bagis'); ?></a>
         <?php else: ?>
           <span class="rb-bagis" id="rb-destek-ust" aria-hidden="true" title="Bağış bağlantısı ayarlanmamış"><?php echo rb_ikon('bagis'); ?></span>
         <?php endif; ?>
-        <span class="rb-yazar-sag-araclar">
-          <?php echo rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), wp_strip_all_tags(get_the_title()), 'rb-yazar-icon rb-yazar-gonder'); ?>
-          <button type="button" class="rb-yazar-paylas" data-paylas="<?php echo esc_url(add_query_arg('p', get_the_ID(), home_url('/'))); ?>" data-baslik="<?php echo esc_attr(wp_strip_all_tags(get_the_title())); ?>" title="Paylaş" aria-label="Yazıyı paylaş"><?php echo rb_ikon('paylas'); ?></button>
-        </span>
       </div>
     </div>
     <?php endif; ?>
