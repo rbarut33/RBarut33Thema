@@ -109,7 +109,7 @@ function rb_rastgele_git() {
     exit;
 }
 function rb_konu_listesi($baslik, $yazilar, $birim) {
-    echo '<section class="rb-kutu"><h3>'.esc_html($baslik).'</h3><ol class="rb-sirali">';
+    echo '<section class="rb-kutu"><h2>'.esc_html($baslik).'</h2><ol class="rb-sirali">';
     foreach ($yazilar as $p) {
         $n = $birim === 'yorum' ? (int) $p->comment_count : (int) get_post_meta($p->ID, 'rb_okunma', true);
         echo '<li><a href="'.esc_url(get_permalink($p)).'">'.esc_html(wp_strip_all_tags(get_the_title($p))).'</a><small>'.esc_html(number_format_i18n($n).' '.$birim).'</small></li>';
@@ -139,7 +139,7 @@ function rb_kesfet() {
     echo '<div class="rb-kesfet">';
     rb_konu_listesi('🔥 Popüler konular', get_posts(['numberposts' => 5, 'meta_key' => 'rb_okunma', 'orderby' => 'meta_value_num']), 'okunma');
     rb_konu_listesi('💬 En çok yorumlanan', array_filter(get_posts(['numberposts' => 5, 'orderby' => 'comment_count']), function ($p) { return $p->comment_count > 0; }), 'yorum');
-    echo '<section class="rb-kutu"><h3>🏆 En Aktif Yorumcular</h3><ol class="rb-sirali">';
+    echo '<section class="rb-kutu"><h2>🏆 En Aktif Yorumcular</h2><ol class="rb-sirali">';
     $i = 0;
     foreach (rb_en_iyi_uyeler() as $id => $n) {
         $u = get_userdata($id);
