@@ -13,6 +13,7 @@ $sayfa_url = function ($no) use ($taban, $bolum) { return add_query_arg(['istati
 
 get_header();
 echo '<h1 class="screen-reader-text">İstatistikler</h1>';
+echo '<h2 class="screen-reader-text">İstatistik bölümleri</h2>';
 echo '<div class="rb-sosyal rb-istatistik">';
 echo '<nav class="rb-istatistik-sekmeler" aria-label="İstatistik bölümleri">';
 echo '<a'.($bolum === 'yazilar' ? ' class="secili" aria-current="page"' : '').' href="'.esc_url($sekme_url('yazilar')).'">Yazı istatistikleri</a>';
