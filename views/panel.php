@@ -153,7 +153,12 @@ if ($sekme === 'profil') {
     rb_profil_formu($ben);
 
     $davet_link = rb_davet_url($ben);
-    $davet_sayisi = count(get_users(['meta_key' => 'rb_davet_eden', 'meta_value' => $ben, 'number' => -1, 'fields' => 'ID']));
+    global $wpdb;
+    $davet_sayisi = (int) $wpdb->get_var($wpdb->prepare(
+        "SELECT COUNT(DISTINCT user_id) FROM {$wpdb->usermeta} WHERE meta_key = %s AND meta_value = %s",
+        'rb_davet_eden',
+        (string) $ben
+    ));
     echo '<section class="rb-kutu rb-davet-kutu"><h3>Arkadaşlarını davet et</h3><p>Bu bağlantıyı paylaş. Bağlantından kayıt olan kişiler davet listene eklenir ve sana arkadaşlık isteği gönderilir.</p><div class="rb-davet-link"><input type="url" readonly value="'.esc_attr($davet_link).'" aria-label="Davet bağlantın"><button type="button" class="rb-cip" data-kopyala="'.esc_attr($davet_link).'">Bağlantıyı kopyala</button></div><p><b>'.number_format_i18n($davet_sayisi).'</b> kişi davetinle kayıt oldu.</p></section>';
     if ($yt) {
         $acik = (int) get_option('rb_canli_elle', 0) > time();
