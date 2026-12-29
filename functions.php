@@ -1,6 +1,6 @@
 <?php
 if (!defined('ABSPATH')) exit;
-define('RB_VERSION', '6.24.104');
+define('RB_VERSION', '6.24.105');
 require get_template_directory().'/inc/ayarlar.php';
 require get_template_directory().'/inc/social-meta.php';
 require get_template_directory().'/inc/app-install.php';
@@ -22,6 +22,7 @@ require get_template_directory().'/inc/arkadaslik.php';
 require get_template_directory().'/inc/davet.php';
 require get_template_directory().'/inc/etiket.php';
 require get_template_directory().'/inc/takip.php';
+require get_template_directory().'/inc/yayin-bildirimi.php';
 require get_template_directory().'/inc/update-checker.php';
 
 add_action('after_setup_theme', function () {
