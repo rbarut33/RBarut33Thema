@@ -20,12 +20,25 @@
         <?php echo rb_gonder_dugmesi(add_query_arg('p', get_the_ID(), home_url('/')), wp_strip_all_tags(get_the_title()), 'rb-yazar-icon rb-yazar-gonder'); ?>
         <button type="button" class="rb-yazar-paylas" data-paylas="<?php echo esc_url(add_query_arg('p', get_the_ID(), home_url('/'))); ?>" data-baslik="<?php echo esc_attr(wp_strip_all_tags(get_the_title())); ?>" title="Paylaş" aria-label="Yazıyı paylaş"><?php echo rb_ikon('paylas'); ?></button>
       </span>
-      <?php $rb_yazi_sayisi = (int) count_user_posts($yazar_id, 'post', true); ?>
+      <?php
+      $rb_yazi_sayisi = (int) count_user_posts($yazar_id, 'post', true);
+      $rb_son_aktif = (int) get_user_meta($yazar_id, 'rb_son', true);
+      $rb_durum_yazar = function_exists('rb_durum') ? rb_durum($yazar_id) : '';
+      $rb_yayin_zamani = (int) get_post_time('U', true, get_post());
+      ?>
       <div class="rb-yazar-yazi-baslik">
         <h1 data-cevir="b" data-id="<?php the_ID(); ?>"><?php the_title(); ?></h1>
         <?php echo rb_liste_dugmesi(get_the_ID(), 'rb-listeye rb-mini'); ?>
       </div>
       <div class="rb-yazar-yazi-sayisi"><span><?php echo esc_html(number_format_i18n($rb_yazi_sayisi)); ?></span><small>yayınlanmış yazı</small></div>
+      <div class="rb-yazar-gercek-zaman">
+        <span class="rb-yayin-zamani">Bu yazıyı <?php echo esc_html(human_time_diff($rb_yayin_zamani, current_time('timestamp'))); ?> önce yayınladı.</span>
+        <?php if ($rb_durum_yazar === 'online'): ?>
+          <span class="rb-son-aktif"><i class="rb-durum-nokta rb-durum-online" aria-hidden="true"></i> Şu an çevrim içi</span>
+        <?php elseif ($rb_son_aktif > 0): ?>
+          <span class="rb-son-aktif"><?php echo $rb_durum_yazar === 'dnd' ? 'Rahatsız etmeyin · ' : 'Çevrimdışı · '; ?><?php echo esc_html(human_time_diff($rb_son_aktif, current_time('timestamp'))); ?> önce aktifti</span>
+        <?php endif; ?>
+      </div>
       <?php $bagis = rb_bagis_url($yazar_id); ?>
       <a class="rb-bagis" id="rb-destek-ust" href="<?php echo esc_url($bagis); ?>" target="_blank" rel="noopener" title="Bağış yap" aria-label="Bağış yap"><?php echo rb_ikon('bagis'); ?></a>
     </div>
