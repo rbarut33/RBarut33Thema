@@ -10,7 +10,7 @@ elseif ($ben && rb_blok_var($kisi, $ben)) echo '<section class="rb-s-uyari"><h1>
 elseif ($ben && rb_blok_var($ben, $kisi)) echo '<section class="rb-s-uyari"><h1>Bu kişiyi engellediniz</h1><a href="'.esc_url(rb_url('engellenenler')).'">Engeli kaldırmak için Engellenenler sayfasına git</a></section>';
 else {
     $gorur = rb_profil_gorur($kisi, $ben);
-    echo '<section class="rb-s-kart">'.rb_avatar_img(rb_foto($kisi), 'rb-buyuk').'<h1>'.esc_html($u->display_name).'</h1><p><b>'.esc_html(rb_rol_adi($kisi)).'</b></p>';
+    echo '<section class="rb-s-kart">'.rb_avatar_img(rb_foto($kisi), 'rb-buyuk').'<h1>'.esc_html($u->display_name).'</h1><h2 class="screen-reader-text">Profil bilgileri</h2><p><b>'.esc_html(rb_rol_adi($kisi)).'</b></p>';
     echo '<p>'.esc_html($gorur ? $u->description : 'Bu profil herkese açık değil.').'</p><div class="rb-s-sira">';
     if (!$ben) echo '<a href="'.esc_url(wp_login_url(rb_uye_url($kisi))).'">👤+ Arkadaş eklemek için oturum aç</a>';
     elseif ($ben !== $kisi) {
