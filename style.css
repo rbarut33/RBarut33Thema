@@ -3243,3 +3243,17 @@ html body.rb-tema .rb-yazar-sag-grup>.rb-yazar-sag-araclar .rb-yazar-paylas,
 html body.rb-tema .rb-yazar-sag-grup>.rb-yazar-sag-araclar .rb-yazar-gonder{
   color:#800020!important;
 }
+
+
+/* Yazar alanındaki bağış/destek simgesi 72 × 72 px. */
+html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis{
+  flex:0 0 72px!important;
+  width:72px!important;
+  height:72px!important;
+  min-width:72px!important;
+  min-height:72px!important;
+}
+html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis svg{
+  width:32px!important;
+  height:32px!important;
+}
