@@ -3039,17 +3039,37 @@ html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis svg{width:23px!im
   html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis svg{width:19px!important;height:19px!important}
 }
 
-/* Giriş sayfasındaki arka plan görünümü: aynı pastel geçiş ve bordo yıldız alanı. */
-html body.rb-tema{
-  background:
-    radial-gradient(1.7px 1.7px at 7% 13%,rgba(142,14,43,.72) 48%,transparent 55%),
-    radial-gradient(2px 2px at 18% 72%,rgba(142,14,43,.55) 48%,transparent 55%),
-    radial-gradient(1.5px 1.5px at 29% 31%,rgba(122,16,32,.62) 48%,transparent 55%),
-    radial-gradient(2px 2px at 43% 84%,rgba(142,14,43,.58) 48%,transparent 55%),
-    radial-gradient(1.5px 1.5px at 57% 18%,rgba(142,14,43,.66) 48%,transparent 55%),
-    radial-gradient(2px 2px at 68% 61%,rgba(122,16,32,.52) 48%,transparent 55%),
-    radial-gradient(1.5px 1.5px at 79% 28%,rgba(142,14,43,.65) 48%,transparent 55%),
-    radial-gradient(2px 2px at 92% 78%,rgba(142,14,43,.58) 48%,transparent 55%),
-    linear-gradient(160deg,#fde8ec 0%,#fdf3e3 35%,#f7ecd7 60%,#e9e4fb 100%) !important;
-  background-attachment:fixed !important;
+/* ZIP içindeki giriş tasarımının arka planı ve yıldız animasyonu */
+html body.rb-tema.rb-giris-sayfa{
+  min-height:100dvh;
+  background:linear-gradient(160deg,#fde8ec 0%,#fdf3e3 35%,#f7ecd7 60%,#e9e4fb 100%)!important;
+  background-attachment:fixed!important;
+  color:#5c0a14;
+}
+html body.rb-tema.rb-giris-sayfa .rb-giris{
+  position:relative;z-index:2;width:min(420px,calc(100% - 32px));
+  min-height:100dvh;margin:0 auto;padding:clamp(24px,7vh,76px) 0 36px;
+  display:flex;flex-direction:column;align-items:stretch;justify-content:center;
+  text-align:center;color:#5c0a14;
+}
+.rb33-stars{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
+html body.rb-tema.rb-giris-sayfa .rb-giris>img,
+html body.rb-tema.rb-giris-sayfa .rb-giris>.rb-logo{width:min(260px,76%);height:auto;max-width:100%;margin:0 auto 8px;filter:drop-shadow(0 6px 14px rgba(161,18,44,.25))}
+html body.rb-tema.rb-giris-sayfa .rb-giris h2{font-size:26px;margin:2px 0 4px;color:#5c0a14}
+html body.rb-tema.rb-giris-sayfa .rb-giris p{color:#7a5a52}
+html body.rb-tema.rb-giris-sayfa .rb-uye-kutu{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body.rb-tema.rb-giris-sayfa .rb-giris input:not([type=checkbox]):not([type=submit]){
+  width:100%;min-height:44px;margin-top:4px;padding:10px 15px;
+  border:1px solid #d9b8b0;border-radius:16px;background:rgba(255,255,255,.78);
+  color:#5c0a14;box-shadow:0 4px 14px rgba(161,18,44,.08)
+}
+html body.rb-tema.rb-giris-sayfa .rb-giris input[type=submit],
+html body.rb-tema.rb-giris-sayfa .rb-giris button[type=submit]{
+  background:linear-gradient(90deg,#a1122c,#5c0a14);color:#fff7ea;border:0;
+  border-radius:999px;padding:13px 28px;box-shadow:0 12px 28px rgba(109,13,26,.35)
+}
+html body.rb-tema.rb-giris-sayfa .rb-giris a{color:#6d0d1a}
+html body.rb-tema.rb-giris-sayfa .rb-kor{display:none}
+@media(max-width:520px){
+ html body.rb-tema.rb-giris-sayfa .rb-giris{width:calc(100% - 30px);padding-top:28px;padding-bottom:28px}
 }
