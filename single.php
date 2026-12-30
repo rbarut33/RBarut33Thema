@@ -10,6 +10,7 @@
 <div class="rb-yazi-duzen<?php echo $yazi_mi ? '' : ' rb-tek'; ?>">
 <div class="rb-yazi-sutun">
     <?php if ($yazi_mi): ?>
+    <section class="rb-kapsayici rb-kapsayici-yazar" aria-label="Yazar bilgileri">
     <?php $yazar_id = (int) get_the_author_meta('ID'); ?>
     <div class="rb-yazar rb-yazar-alani"><span class="rb-avatar-durum rb-yazar-avatar"><?php echo rb_avatar_img(rb_foto($yazar_id)).rb_durum_html($yazar_id); ?></span>
       <?php
@@ -50,9 +51,11 @@
         <?php endif; ?>
       </div>
     </div>
+    </section>
     <?php endif; ?>
+  <section class="rb-kapsayici rb-kapsayici-icerik" aria-label="İçerik">
   <article <?php post_class('rb-yazi'); ?>>
-    <?php if ($yazi_mi): ?><h1 class="screen-reader-text"><?php the_title(); ?></h1><?php endif; ?>
+    <h1 class="rb-icerik-baslik"><?php the_title(); ?></h1>
     <?php if (!$yazi_mi): ?><div class="rb-baslik-satir"><h1 data-cevir="b" data-id="<?php the_ID(); ?>"><?php the_title(); ?></h1></div><?php endif; ?>
     <?php if ($yazi_mi): ?>
     <div class="rb-baslik-alt">
@@ -74,6 +77,7 @@
     </div>
     <?php endif; ?>
   </article>
+  </section>
   <?php if ($yazi_mi) rb_yeni_eski($sonraki, $onceki); ?>
   <?php if ($yazi_mi) comments_template(); ?>
 </div>
