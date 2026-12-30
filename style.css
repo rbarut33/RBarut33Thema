@@ -2873,3 +2873,10 @@ html body.rb-giris-sayfa .rb-giris a.rb-giris-siteye-don:active{
  .rb-profil-tetik{width:36px;height:36px}
  .rb-profil-tetik img.rb-avatar{width:32px;height:32px}
 }
+
+/* Sabit üst çubuk ve menü; içerik alanı kendi içinde kayar. */
+.rb-ana{height:calc(100dvh - var(--ust));overflow-y:auto;overscroll-behavior:contain}
+.rb-durum-online{background:#27a85b}
+.rb-durum-dnd{background:#d34b54}
+.rb-durum-offline{background:#929292}
+@media(max-width:1100px){.rb-ana{height:calc(100dvh - var(--ust));overflow-y:auto}}
