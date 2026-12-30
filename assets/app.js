@@ -2,16 +2,16 @@
   var q = function (s) { return document.querySelector(s); };
   var btn = q('#rb-menu-btn'), perde = q('#rb-perde'), b = document.body;
   var dar = function () { return window.matchMedia('(max-width:1100px)').matches; };
-  function kapat() { b.classList.remove('rb-acik'); perde.hidden = true; }
+  function kapat() {
+    b.classList.remove('rb-acik');
+    if (perde) perde.hidden = true;
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
   if (btn) btn.onclick = function () {
-    if (dar()) {
-      var acik = b.classList.toggle('rb-acik');
-      perde.hidden = !acik;
-      btn.setAttribute('aria-expanded', acik);
-    } else {
-      var mini = b.classList.toggle('rb-mini');
-      try { localStorage.setItem('rb_mini', mini ? '1' : '0'); } catch (e) {}
-    }
+    if (!dar()) return;
+    var acik = b.classList.toggle('rb-acik');
+    if (perde) perde.hidden = !acik;
+    btn.setAttribute('aria-expanded', acik ? 'true' : 'false');
   };
   if (perde) perde.onclick = kapat;
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') kapat(); });
