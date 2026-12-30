@@ -99,7 +99,7 @@ add_action('template_redirect', function () {
             wp_redirect(esc_url_raw($adres));
             exit;
         }
-        $s = rb_youtubedan_mi() ? 'chat' : 'web';
+        $s = rb_youtubedan_mi() ? 'chat' : 'giris';
     }
 
     if ($s === 'rastgele' && !get_theme_mod('rb_bakim_web')) rb_rastgele_git();
