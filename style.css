@@ -2880,3 +2880,47 @@ html body.rb-giris-sayfa .rb-giris a.rb-giris-siteye-don:active{
 .rb-durum-dnd{background:#d34b54}
 .rb-durum-offline{background:#929292}
 @media(max-width:1100px){.rb-ana{height:calc(100dvh - var(--ust));overflow-y:auto}}
+
+
+/* Sağ menüde sosyal platform bağlantıları: mevcut platform kartlarıyla aynı ölçü ve hizalama. */
+.rb-yan-sosyal .rb-platform-liste{
+  display:grid;
+  gap:2px;
+  width:100%;
+}
+.rb-yan-sosyal .rb-platform-liste>a{
+  display:grid;
+  grid-template-columns:30px minmax(0,1fr) auto;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  padding:7px 10px;
+  color:var(--yazi);
+  text-decoration:none;
+}
+.rb-yan-sosyal .rb-platform-liste>a img{
+  display:block;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  object-fit:cover;
+}
+.rb-yan-sosyal .rb-platform-liste>a>span{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.rb-yan-sosyal .rb-platform-liste>a>small{
+  color:var(--soluk);
+  font-size:10px;
+  white-space:nowrap;
+}
+.rb-yan-sosyal .rb-platform-liste>a:is(:hover,:focus-visible){
+  background:#14532d;
+  color:#fff;
+}
+.rb-yan-sosyal .rb-platform-liste>a:is(:hover,:focus-visible)>small{color:#fff}
+@media(max-width:1100px){
+  .rb-yan-sosyal .rb-platform-liste>a{padding:8px 10px}
+}
