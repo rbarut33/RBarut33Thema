@@ -41,40 +41,79 @@
   </div>
 </header>
 <?php
+/* Ana içerik ve topluluk bölümleri: her bağlantı mevcut gerçek şablonuna gider. */
 $rb_menu = [
   ['web', 'liste', 'İçindekiler'],
+  ['arsiv', 'etiket', 'Kategoriler'],
   ['chat', 'sohbet', 'Sohbet'],
-  ['panel', 'kisi', 'Profil'],
-  ['arkadaslar', 'kisi', 'Arkadaşlar'],
-  ['mesajlar', 'posta', 'Mesajlar'],
-  ['youtube', 'oynat', 'YouTube'],
-  ['facebook', 'paylas', 'Sosyal medya'],
+  ['youtube', 'oynat', 'YouTube videoları'],
+  ['canli', 'canli', 'Canlı yayın'],
 ];
-$rb_yasal = [
-  ['kvkk', 'KVKK ve Gizlilik'],
-  ['cerez-politikasi', 'Çerez Politikası'],
-  ['kullanim-sartlari', 'Kullanım Şartları'],
-];
+$rb_yasal_sayfalar = ['kvkk' => [], 'cerez' => [], 'kullanim' => []];
+$rb_diger_sayfalar = [];
+$rb_sayfalar = get_pages(['post_status' => 'publish', 'sort_column' => 'menu_order,post_title', 'sort_order' => 'ASC']);
+foreach ($rb_sayfalar as $rb_sayfa_obj) {
+    if (is_front_page($rb_sayfa_obj->ID)) continue;
+    $rb_kimlik = sanitize_title($rb_sayfa_obj->post_name.' '.$rb_sayfa_obj->post_title);
+    $rb_eslesme = '';
+    foreach ([
+        'kvkk' => ['kvkk', 'gizlilik', 'privacy', 'kisisel-verilerin-korunmasi'],
+        'cerez' => ['cerez', 'cookie'],
+        'kullanim' => ['kullanim', 'kosullar', 'terms'],
+    ] as $rb_tur => $rb_anahtarlar) {
+        foreach ($rb_anahtarlar as $rb_anahtar) {
+            if (strpos($rb_kimlik, $rb_anahtar) !== false) { $rb_eslesme = $rb_tur; break 2; }
+        }
+    }
+    if ($rb_eslesme) $rb_yasal_sayfalar[$rb_eslesme][] = $rb_sayfa_obj;
+    else $rb_diger_sayfalar[] = $rb_sayfa_obj;
+}
 ?>
 <aside class="rb-yan" id="rb-sidebar" aria-label="Ana menü">
   <nav class="rb-yan-icerik">
     <?php foreach ($rb_menu as $o): ?>
       <a class="<?php echo $aktif === $o[0] ? 'secili' : ''; ?>" href="<?php echo esc_url(rb_url($o[0])); ?>"><?php echo rb_ikon($o[1]); ?><span><?php echo esc_html($o[2]); ?></span></a>
     <?php endforeach; ?>
+
+    <div class="rb-grup rb-yan-sosyal">
+      <h4>Sosyal medya</h4>
+      <div class="rb-platform-liste"><?php echo rb_platformlar(); ?></div>
+    </div>
+
     <?php if ($ben): ?>
       <div class="rb-grup"><h4>Hesap</h4>
-        <a href="<?php echo esc_url(rb_url('engellenenler')); ?>"><?php echo rb_ikon('kisi'); ?><span>Engellenenler</span></a>
-        <?php if (current_user_can('edit_posts')): ?><a href="<?php echo esc_url(rb_url('istatistik')); ?>"><?php echo rb_ikon('liste'); ?><span>İstatistikler</span></a><?php endif; ?>
+        <a class="<?php echo $aktif === 'panel' ? 'secili' : ''; ?>" href="<?php echo esc_url(rb_url('panel')); ?>"><?php echo rb_ikon('kisi'); ?><span>Profilim</span></a>
+        <a class="<?php echo $aktif === 'arkadaslar' ? 'secili' : ''; ?>" href="<?php echo esc_url(rb_url('arkadaslar')); ?>"><?php echo rb_ikon('kisi'); ?><span>Arkadaşlar</span></a>
+        <a class="<?php echo $aktif === 'mesajlar' ? 'secili' : ''; ?>" href="<?php echo esc_url(rb_url('mesajlar')); ?>"><?php echo rb_ikon('posta'); ?><span>Özel mesajlar</span></a>
+        <a class="<?php echo $aktif === 'engellenenler' ? 'secili' : ''; ?>" href="<?php echo esc_url(rb_url('engellenenler')); ?>"><?php echo rb_ikon('kisi'); ?><span>Engellenenler</span></a>
+        <?php if (current_user_can('edit_posts')): ?><a class="<?php echo $aktif === 'istatistik' ? 'secili' : ''; ?>" href="<?php echo esc_url(rb_url('istatistik')); ?>"><?php echo rb_ikon('liste'); ?><span>İstatistikler</span></a><?php endif; ?>
         <?php if (rb_rutbe($ben) >= 2): ?><a href="<?php echo esc_url(add_query_arg('sekme', 'uyeler', rb_url('panel'))); ?>"><?php echo rb_ikon('yazi'); ?><span>Yönetim paneli</span></a><?php endif; ?>
         <?php if (current_user_can('manage_options')): ?><a href="<?php echo esc_url(admin_url()); ?>"><?php echo rb_ikon('menu'); ?><span>WordPress paneli</span></a><?php endif; ?>
         <a href="<?php echo esc_url(wp_logout_url(rb_url('web'))); ?>"><?php echo rb_ikon('kisi'); ?><span>Güvenli çıkış</span></a>
       </div>
+    <?php else: ?>
+      <div class="rb-grup"><h4>Üyelik</h4>
+        <a href="<?php echo esc_url(wp_login_url(rb_url('panel'))); ?>"><?php echo rb_ikon('kisi'); ?><span>Giriş / Profil</span></a>
+        <a href="<?php echo esc_url(wp_login_url(rb_url('arkadaslar'))); ?>"><?php echo rb_ikon('kisi'); ?><span>Arkadaşlar</span></a>
+        <a href="<?php echo esc_url(wp_login_url(rb_url('mesajlar'))); ?>"><?php echo rb_ikon('posta'); ?><span>Özel mesajlar</span></a>
+      </div>
     <?php endif; ?>
-    <div class="rb-grup"><h4>Bilgilendirme</h4>
-      <?php foreach ($rb_yasal as $y): $sayfa = get_page_by_path($y[0]); if ($sayfa): ?>
-        <a href="<?php echo esc_url(get_permalink($sayfa)); ?>"><?php echo rb_ikon('yazi'); ?><span><?php echo esc_html($y[1]); ?></span></a>
-      <?php endif; endforeach; ?>
-    </div>
+
+    <?php if (array_filter($rb_yasal_sayfalar)): ?>
+      <div class="rb-grup"><h4>Bilgilendirme ve yasal metinler</h4>
+        <?php foreach ($rb_yasal_sayfalar as $rb_tur => $rb_liste): foreach ($rb_liste as $rb_sayfa_obj): ?>
+          <a class="<?php echo is_page($rb_sayfa_obj->ID) ? 'secili' : ''; ?>" href="<?php echo esc_url(get_permalink($rb_sayfa_obj)); ?>"><?php echo rb_ikon('yazi'); ?><span><?php echo esc_html(get_the_title($rb_sayfa_obj)); ?></span></a>
+        <?php endforeach; endforeach; ?>
+      </div>
+    <?php endif; ?>
+
+    <?php if ($rb_diger_sayfalar): ?>
+      <div class="rb-grup"><h4>Diğer sayfalar</h4>
+        <?php foreach ($rb_diger_sayfalar as $rb_sayfa_obj): ?>
+          <a class="<?php echo is_page($rb_sayfa_obj->ID) ? 'secili' : ''; ?>" href="<?php echo esc_url(get_permalink($rb_sayfa_obj)); ?>"><?php echo rb_ikon('yazi'); ?><span><?php echo esc_html(get_the_title($rb_sayfa_obj)); ?></span></a>
+        <?php endforeach; ?>
+      </div>
+    <?php endif; ?>
   </nav>
 </aside>
 <?php if (!$ben): ?>
