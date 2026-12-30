@@ -36,7 +36,9 @@
       <span class="rb-avatar-durum"><?php echo rb_avatar_img(rb_foto($ben)); ?><?php echo rb_durum_html($ben); ?></span>
     </button>
     <?php else: ?>
-      <a class="rb-yuvarlak" id="rb-uye-ac" href="<?php echo esc_url(wp_login_url(rb_url($bolum === 'yt' ? 'chat' : 'web'))); ?>" title="Oturum aç"><?php echo rb_ikon('kisi'); ?></a>
+    <button type="button" class="rb-profil-tetik" id="rb-menu-btn" aria-label="Menüyü aç" aria-expanded="false">
+      <span class="rb-avatar-durum"><?php echo rb_avatar_img(rb_foto(0)); ?></span>
+    </button>
     <?php endif; ?>
   </div>
 </header>
@@ -53,7 +55,7 @@ $rb_yasal_sayfalar = ['kvkk' => [], 'cerez' => [], 'kullanim' => []];
 $rb_diger_sayfalar = [];
 $rb_sayfalar = get_pages(['post_status' => 'publish', 'sort_column' => 'menu_order,post_title', 'sort_order' => 'ASC']);
 foreach ($rb_sayfalar as $rb_sayfa_obj) {
-    if (is_front_page($rb_sayfa_obj->ID)) continue;
+    if ((int) $rb_sayfa_obj->ID === (int) get_option('page_on_front')) continue;
     $rb_kimlik = sanitize_title($rb_sayfa_obj->post_name.' '.$rb_sayfa_obj->post_title);
     $rb_eslesme = '';
     foreach ([
@@ -77,7 +79,7 @@ foreach ($rb_sayfalar as $rb_sayfa_obj) {
 
     <div class="rb-grup rb-yan-sosyal">
       <h4>Sosyal medya</h4>
-      <div class="rb-platform-liste"><?php echo rb_platformlar(); ?></div>
+      <div class="rb-platform-liste"><?php echo rb_platformlar(['yt']); ?></div>
     </div>
 
     <?php if ($ben): ?>
@@ -93,9 +95,10 @@ foreach ($rb_sayfalar as $rb_sayfa_obj) {
       </div>
     <?php else: ?>
       <div class="rb-grup"><h4>Üyelik</h4>
-        <a href="<?php echo esc_url(wp_login_url(rb_url('panel'))); ?>"><?php echo rb_ikon('kisi'); ?><span>Giriş / Profil</span></a>
-        <a href="<?php echo esc_url(wp_login_url(rb_url('arkadaslar'))); ?>"><?php echo rb_ikon('kisi'); ?><span>Arkadaşlar</span></a>
-        <a href="<?php echo esc_url(wp_login_url(rb_url('mesajlar'))); ?>"><?php echo rb_ikon('posta'); ?><span>Özel mesajlar</span></a>
+        <a href="<?php echo esc_url(rb_url('giris')); ?>"><?php echo rb_ikon('kisi'); ?><span>Giriş yap / Üye ol</span></a>
+        <a href="<?php echo esc_url(add_query_arg('islem', 'kayit', rb_url('giris'))); ?>"><?php echo rb_ikon('yazi'); ?><span>Üyelik oluştur</span></a>
+        <a href="<?php echo esc_url(rb_url('arkadaslar')); ?>"><?php echo rb_ikon('kisi'); ?><span>Arkadaşlar</span></a>
+        <a href="<?php echo esc_url(rb_url('mesajlar')); ?>"><?php echo rb_ikon('posta'); ?><span>Özel mesajlar</span></a>
       </div>
     <?php endif; ?>
 
@@ -116,13 +119,5 @@ foreach ($rb_sayfalar as $rb_sayfa_obj) {
     <?php endif; ?>
   </nav>
 </aside>
-<?php if (!$ben): ?>
-<dialog class="rb-uye-pencere rb-uye-kutu" id="rb-uye-pencere" aria-label="Üyelik">
-  <button type="button" class="rb-kapat" data-kapat aria-label="Kapat">✕</button>
-  <?php $yt_mi = $bolum === 'yt'; rb_uye_formu(rb_url($yt_mi ? 'chat' : 'web'), $yt_mi); ?>
-</dialog>
-<?php endif; ?>
-
-
 <div id="rb-perde" hidden></div>
 <main class="rb-ana">
