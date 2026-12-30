@@ -3093,3 +3093,118 @@ html body.rb-tema.rb-giris-sayfa .rb-kor{display:none}
   line-height:1.3;
   overflow-wrap:anywhere;
 }
+
+
+/* Yazar kartı: fotoğraf solda, kimlik ve tarihler yanında, destek simgesi sağda */
+html body.rb-tema .rb-yazar-kart{
+  display:grid!important;
+  grid-template-columns:72px minmax(0,1fr) auto!important;
+  grid-template-rows:auto!important;
+  align-items:center!important;
+  gap:8px 12px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0 0 14px!important;
+  padding:12px 14px!important;
+  box-sizing:border-box!important;
+  border:1px solid rgba(128,0,32,.22)!important;
+  border-radius:12px!important;
+  background:rgba(128,0,32,.055)!important;
+}
+html body.rb-tema .rb-yazar-kart>.rb-yazar-avatar{
+  grid-column:1!important;grid-row:1!important;
+  width:72px!important;height:72px!important;
+  position:relative!important;display:inline-grid!important;
+}
+html body.rb-tema .rb-yazar-kart>.rb-yazar-avatar>.rb-avatar{
+  width:72px!important;height:72px!important;
+  display:block!important;object-fit:cover!important;
+  border-radius:50%!important;
+}
+html body.rb-tema .rb-yazar-kart>.rb-yazar-avatar>.rb-durum-nokta{
+  right:1px!important;bottom:1px!important;
+  width:15px!important;height:15px!important;
+  border:2px solid #fbf4d8!important;
+}
+html body.rb-tema .rb-yazar-kart>.rb-yazar-orta{
+  grid-column:2!important;grid-row:1!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:center!important;
+  gap:5px!important;min-width:0!important;width:100%!important;
+}
+html body.rb-tema .rb-yazar-kart .rb-yazar-ad{
+  display:flex!important;flex-wrap:wrap!important;
+  align-items:baseline!important;gap:3px 8px!important;
+  min-width:0!important;line-height:1.3!important;
+}
+html body.rb-tema .rb-yazar-kart .rb-yazar-ad>b{
+  font-size:16px!important;font-weight:800!important;
+  color:var(--yazi,#211)!important;
+}
+html body.rb-tema .rb-yazar-kart .rb-yazar-kullanici{
+  font-size:12px!important;color:var(--soluk)!important;
+  overflow-wrap:anywhere!important;
+}
+html body.rb-tema .rb-yazar-kart .rb-yazar-gercek-zaman,
+html body.rb-tema .rb-yazar-kart .rb-yazar-alt-bilgi{
+  display:flex!important;flex-wrap:wrap!important;
+  align-items:center!important;gap:4px 12px!important;
+  font-size:11px!important;line-height:1.4!important;
+  color:var(--soluk)!important;
+}
+html body.rb-tema .rb-yazar-kart .rb-yazar-aktiflik{
+  display:inline-flex!important;align-items:center!important;gap:5px!important;
+}
+html body.rb-tema .rb-yazar-kart .rb-yazar-aktiflik .rb-durum-nokta{
+  position:static!important;display:inline-block!important;
+  width:8px!important;height:8px!important;flex:none!important;
+  border:0!important;
+}
+html body.rb-tema .rb-yazar-kart .rb-yazar-yazi-sayisi{
+  font-size:10px!important;color:var(--soluk)!important;
+}
+html body.rb.tema .rb-yazar-kart .rb-araclar{display:flex!important}
+html body.rb-tema .rb-yazar-kart>.rb-araclar{margin-top:2px!important}
+html body.rb-tema .rb-yazar-kart .rb-araclar .rb-cip{
+  min-width:28px!important;width:28px!important;height:28px!important;
+  padding:0!important;border:0!important;border-radius:50%!important;
+  background:transparent!important;color:#800020!important;
+}
+html body.rb-tema .rb-yazar-kart>.rb-yazar-sag-grup{
+  grid-column:3!important;grid-row:1!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  gap:5px!important;min-width:36px!important;
+}
+html body.rb-tema .rb-yazar-kart>.rb-yazar-sag-grup>.rb-bagis{
+  display:grid!important;place-items:center!important;
+  width:42px!important;height:42px!important;min-width:42px!important;
+  border:1px solid #800020!important;border-radius:50%!important;
+  background:transparent!important;color:#800020!important;
+}
+html body.rb-tema .rb-yazar-kart>.rb-yazar-sag-grup>.rb-bagis svg{width:24px!important;height:24px!important}
+html body.rb-tema .rb-yazar-kart .rb-yazar-sag-grup .rb-yazar-icon,
+html body.rb.tema .rb-yazar-kart .rb-yazar-sag-grup .rb-yazar-paylas{
+  width:30px!important;height:30px!important;min-width:30px!important;
+}
+html body.rb-tema .rb-yazar-kart .rb-yazar-sag-grup :is(a,button):is(:hover,:focus-visible){
+  color:#14532d!important;background:rgba(20,83,45,.09)!important;
+}
+@media(max-width:520px){
+  html body.rb-tema .rb-yazar-kart{
+    grid-template-columns:58px minmax(0,1fr) 34px!important;
+    gap:6px 8px!important;padding:9px!important;
+  }
+  html body.rb-tema .rb-yazar-kart>.rb-yazar-avatar,
+  html body.rb-tema .rb-yazar-kart>.rb-yazar-avatar>.rb-avatar{
+    width:58px!important;height:58px!important;
+  }
+  html body.rb-tema .rb-yazar-kart .rb-yazar-ad>b{font-size:14px!important}
+  html body.rb-tema .rb-yazar-kart .rb-yazar-gercek-zaman,
+  html body.rb-tema .rb-yazar-kart .rb-yazar-alt-bilgi{font-size:10px!important}
+  html body.rb-tema .rb-yazar-kart>.rb-yazar-sag-grup{min-width:30px!important;gap:3px!important}
+  html body.rb-tema .rb-yazar-kart>.rb-yazar-sag-grup>.rb-bagis{
+    width:32px!important;height:32px!important;min-width:32px!important;
+  }
+  html body.rb-tema .rb-yazar-kart>.rb-yazar-sag-grup>.rb-bagis svg{width:19px!important;height:19px!important}
+}
