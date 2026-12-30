@@ -3208,3 +3208,38 @@ html body.rb-tema .rb-yazar-kart .rb-yazar-sag-grup :is(a,button):is(:hover,:foc
   }
   html body.rb-tema .rb-yazar-kart>.rb-yazar-sag-grup>.rb-bagis svg{width:19px!important;height:19px!important}
 }
+
+
+/* Yazar paylaşım araçları: uygulamada paylaş ve mesajla gönder, bağışın solunda dikey. */
+html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup{
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:7px!important;
+}
+html body.rb-tema .rb-yazar-sag-grup>.rb-yazar-sag-araclar{
+  display:flex!important;
+  flex-direction:column!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:3px!important;
+  width:32px!important;
+  min-width:32px!important;
+  margin:0!important;
+}
+html body.rb-tema .rb-yazar-sag-grup>.rb-yazar-sag-araclar>*{
+  display:inline-grid!important;
+  place-items:center!important;
+  flex:0 0 29px!important;
+  width:29px!important;
+  height:29px!important;
+  min-width:29px!important;
+  min-height:29px!important;
+  margin:0!important;
+  padding:0!important;
+}
+html body.rb-tema .rb-yazar-sag-grup>.rb-yazar-sag-araclar .rb-yazar-paylas,
+html body.rb-tema .rb-yazar-sag-grup>.rb-yazar-sag-araclar .rb-yazar-gonder{
+  color:#800020!important;
+}
