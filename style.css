@@ -3038,3 +3038,18 @@ html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis svg{width:23px!im
   html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}
   html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis svg{width:19px!important;height:19px!important}
 }
+
+/* Giriş sayfasındaki arka plan görünümü: aynı pastel geçiş ve bordo yıldız alanı. */
+html body.rb-tema{
+  background:
+    radial-gradient(1.7px 1.7px at 7% 13%,rgba(142,14,43,.72) 48%,transparent 55%),
+    radial-gradient(2px 2px at 18% 72%,rgba(142,14,43,.55) 48%,transparent 55%),
+    radial-gradient(1.5px 1.5px at 29% 31%,rgba(122,16,32,.62) 48%,transparent 55%),
+    radial-gradient(2px 2px at 43% 84%,rgba(142,14,43,.58) 48%,transparent 55%),
+    radial-gradient(1.5px 1.5px at 57% 18%,rgba(142,14,43,.66) 48%,transparent 55%),
+    radial-gradient(2px 2px at 68% 61%,rgba(122,16,32,.52) 48%,transparent 55%),
+    radial-gradient(1.5px 1.5px at 79% 28%,rgba(142,14,43,.65) 48%,transparent 55%),
+    radial-gradient(2px 2px at 92% 78%,rgba(142,14,43,.58) 48%,transparent 55%),
+    linear-gradient(160deg,#fde8ec 0%,#fdf3e3 35%,#f7ecd7 60%,#e9e4fb 100%) !important;
+  background-attachment:fixed !important;
+}
