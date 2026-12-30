@@ -3073,3 +3073,23 @@ html body.rb-tema.rb-giris-sayfa .rb-kor{display:none}
 @media(max-width:520px){
  html body.rb-tema.rb-giris-sayfa .rb-giris{width:calc(100% - 30px);padding-top:28px;padding-bottom:28px}
 }
+
+
+/* Yazı sayfası: yazar ve içerik için ayrı, alt alta kapsayıcılar */
+.rb-kapsayici-yazar,
+.rb-kapsayici-icerik{
+  display:block;
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+.rb-kapsayici-yazar{margin:0 0 14px}
+.rb-kapsayici-icerik{margin:0}
+.rb-kapsayici-icerik .rb-icerik-baslik{
+  display:block;
+  margin:0 0 16px;
+  padding:0;
+  font-size:clamp(1.35rem,2.5vw,2rem);
+  line-height:1.3;
+  overflow-wrap:anywhere;
+}
