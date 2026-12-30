@@ -20,6 +20,17 @@
       <?php if ($tam && !$mesaj_modu): ?><div id="rb-odalar"></div><?php endif; ?>
       <span>
         <button type="button" class="rb-kucuk" id="rb-ses-<?php echo $mesaj_modu ? 'ozel' : 'sohbet'; ?>"></button>
+        <?php if ($tam && is_user_logged_in()): $rb_aktiflik = get_user_meta(get_current_user_id(), 'rb_durum', true) ?: 'oto'; ?>
+        <details class="rb-mesaj-ayar rb-aktiflik-ayar"><summary>Ayarlar</summary>
+          <label>Aktiflik durumu
+            <select id="rb-aktiflik" aria-label="Aktiflik durumu">
+              <option value="oto"<?php selected($rb_aktiflik, 'oto'); ?>>Otomatik çevrim içi</option>
+              <option value="dnd"<?php selected($rb_aktiflik, 'dnd'); ?>>Rahatsız etmeyin</option>
+              <option value="offline"<?php selected($rb_aktiflik, 'offline'); ?>>Çevrimdışı görün</option>
+            </select>
+          </label>
+        </details>
+        <?php endif; ?>
         <?php if ($tam) echo rb_dil_secici(); ?>
         <?php if ($tam && !$mesaj_modu): ?><button type="button" class="rb-cip" data-ac="kisiler">Üyeler</button><?php endif; ?>
       </span>
