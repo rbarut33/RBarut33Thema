@@ -549,7 +549,15 @@
   if (aktiflikSec) {
     aktiflikSec.addEventListener('change', function () {
       api('durum', 'POST', { durum: aktiflikSec.value }).then(function (j) {
-        if (j.durum) C.durum = j.durum;
+        if (j.durum) {
+          C.durum = j.durum;
+          var nokta = document.querySelector('.rb-profil-tetik .rb-durum-nokta');
+          if (nokta) {
+            nokta.classList.remove('rb-durum-online', 'rb-durum-offline', 'rb-durum-dnd');
+            nokta.classList.add('rb-durum-' + j.durum);
+            nokta.setAttribute('aria-label', j.durum === 'dnd' ? 'Rahatsız etmeyin' : j.durum === 'online' ? 'Çevrim içi' : 'Çevrimdışı');
+          }
+        }
         durum('Aktiflik tercihin kaydedildi.');
       }).catch(function (e) { hata(e); });
     });
