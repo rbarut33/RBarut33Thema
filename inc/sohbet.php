@@ -133,10 +133,17 @@ function rb_kisiler($ids) { return array_values(array_filter(array_map('rb_kisi'
 
 add_action('rest_api_init', function () {
     $uye = function () { return is_user_logged_in() && rb_onayli(get_current_user_id()); };
-    $yol = ['yukle' => ['POST', 'rb_api_yukle'], 'kisiler' => ['GET', 'rb_api_kisiler'], 'akis' => ['GET', 'rb_api_akis'], 'mesaj' => ['POST', 'rb_api_yaz'], 'konusma' => ['POST', 'rb_api_konusma'], 'arkadas' => ['POST', 'rb_api_arkadas'], 'yonet' => ['POST', 'rb_api_yonet'], 'sikayet' => ['POST', 'rb_api_sikayet'], 'yoksay' => ['POST', 'rb_api_yoksay']];
+    $yol = ['yukle' => ['POST', 'rb_api_yukle'], 'kisiler' => ['GET', 'rb_api_kisiler'], 'akis' => ['GET', 'rb_api_akis'], 'mesaj' => ['POST', 'rb_api_yaz'], 'konusma' => ['POST', 'rb_api_konusma'], 'arkadas' => ['POST', 'rb_api_arkadas'], 'yonet' => ['POST', 'rb_api_yonet'], 'sikayet' => ['POST', 'rb_api_sikayet'], 'durum' => ['POST', 'rb_api_durum'], 'yoksay' => ['POST', 'rb_api_yoksay']];
     foreach ($yol as $ad => $v) register_rest_route('rb/v1', '/'.$ad, ['methods' => $v[0], 'callback' => $v[1], 'permission_callback' => $uye]);
     register_rest_route('rb/v1', '/sil/(?P<id>\d+)', ['methods' => 'POST', 'callback' => 'rb_api_sil', 'permission_callback' => $uye]);
 });
+
+function rb_api_durum(WP_REST_Request $q) {
+    $durum = sanitize_key((string) $q->get_param('durum'));
+    if (!in_array($durum, ['oto', 'dnd', 'offline'], true)) return rb_hata('Geçersiz aktiflik durumu.', 400);
+    update_user_meta(get_current_user_id(), 'rb_durum', $durum);
+    return ['ok' => true, 'tercih' => $durum, 'durum' => rb_durum(get_current_user_id())];
+}
 
 function rb_api_akis(WP_REST_Request $q) {
     global $wpdb;
