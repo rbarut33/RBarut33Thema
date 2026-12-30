@@ -29,37 +29,54 @@
     <button type="submit" aria-label="Ara"><?php echo rb_ikon('ara'); ?></button>
   </form>
   <div class="rb-ust-sag">
-    <?php if ($bolum === 'web'): ?>
-      <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('rastgele')); ?>" title="Rastgele konu" aria-label="Rastgele konu"><?php echo rb_ikon('zar'); ?></a>
-    <?php else: ?>
-    <?php endif; ?>
     <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('chat')); ?>" title="Sohbet" aria-label="Sohbet"><?php echo rb_ikon('sohbet'); ?></a>
-    <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('mesajlar')); ?>" title="Mesajlar" aria-label="Mesajlar"><?php echo rb_ikon('posta'); ?><em class="rb-sayac" data-rozet="mesajlar" hidden></em></a>
     <?php if ($ben): ?>
-    <details class="rb-zil-panel" id="rb-zil"><summary class="rb-yuvarlak" aria-label="Bildirimler"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22a2.5 2.5 0 002.5-2.5h-5A2.5 2.5 0 0012 22zm7-6v-5a7 7 0 00-5.5-6.8V3a1.5 1.5 0 00-3 0v1.2A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><em class="rb-sayac" hidden></em></summary><div><b>Bildirimler</b><ul></ul><a href="<?php echo esc_url(rb_url('arkadaslar')); ?>">Arkadaşlar</a></div></details>
-    <?php endif; ?>
-    <?php if ($ben): $r = rb_rutbe($ben); ?>
-    <details class="rb-profil">
-      <summary aria-label="Hesabım"><?php echo rb_avatar_img(rb_foto($ben)); ?></summary>
-      <div class="rb-profil-kutu">
-        <div class="rb-profil-bas"><?php echo rb_avatar_img(rb_foto($ben)); ?><div><b><?php echo esc_html(wp_get_current_user()->display_name); ?></b><small><?php echo esc_html(RB_RUTBE[$r]); ?></small></div></div>
-        <a href="<?php echo esc_url(rb_url('arkadaslar')); ?>">👥 Arkadaşlar</a>
-        <a href="<?php echo esc_url(rb_url('engellenenler')); ?>">🚫 Engellenenler</a>
-        <?php if (current_user_can('edit_posts')): ?><a href="<?php echo esc_url(rb_url('istatistik')); ?>">📊 İstatistikler</a><?php endif; ?>
-        <?php if ($r >= 2): ?><a href="<?php echo esc_url(add_query_arg('sekme', 'uyeler', rb_url('panel'))); ?>">🛡 Yönetim paneli</a><?php endif; ?>
-        <?php if (current_user_can('manage_options')): ?>
-          <a href="<?php echo esc_url(admin_url()); ?>">⚙ WordPress paneli</a>
-          <a href="<?php echo esc_url(admin_url('customize.php')); ?>">🎨 Özelleştir</a>
-          <a href="<?php echo esc_url(add_query_arg('onizle', '1', rb_url('chat'))); ?>">🔑 Sohbet giriş ekranını gör</a>
-        <?php endif; ?>
-        <a href="<?php echo esc_url(wp_logout_url(rb_url('web'))); ?>">↩ Güvenli çıkış</a>
-      </div>
-    </details>
+    <details class="rb-zil-panel" id="rb-zil"><summary class="rb-yuvarlak" aria-label="Bildirimler"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22a2.5 2.5 0 002.5-2.5h-5A2.5 2.5 0 0012 22zm7-6v-5a7 7 0 00-5.5-6.8V3a1.5 1.5 0 00-3 0v1.2A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><em class="rb-sayac" hidden></em></summary><div><b>Bildirimler</b><ul></ul></div></details>
+    <button type="button" class="rb-profil-tetik" id="rb-menu-btn" aria-label="Menüyü aç" aria-expanded="false">
+      <span class="rb-avatar-durum"><?php echo rb_avatar_img(rb_foto($ben)); ?><?php echo rb_durum_html($ben); ?></span>
+    </button>
     <?php else: ?>
       <a class="rb-yuvarlak" id="rb-uye-ac" href="<?php echo esc_url(wp_login_url(rb_url($bolum === 'yt' ? 'chat' : 'web'))); ?>" title="Oturum aç"><?php echo rb_ikon('kisi'); ?></a>
     <?php endif; ?>
   </div>
 </header>
+<?php
+$rb_menu = [
+  ['web', 'liste', 'İçindekiler'],
+  ['chat', 'sohbet', 'Sohbet'],
+  ['panel', 'kisi', 'Profil'],
+  ['arkadaslar', 'kisi', 'Arkadaşlar'],
+  ['mesajlar', 'posta', 'Mesajlar'],
+  ['youtube', 'oynat', 'YouTube'],
+  ['facebook', 'paylas', 'Sosyal medya'],
+];
+$rb_yasal = [
+  ['kvkk', 'KVKK ve Gizlilik'],
+  ['cerez-politikasi', 'Çerez Politikası'],
+  ['kullanim-sartlari', 'Kullanım Şartları'],
+];
+?>
+<aside class="rb-yan" id="rb-sidebar" aria-label="Ana menü">
+  <nav class="rb-yan-icerik">
+    <?php foreach ($rb_menu as $o): ?>
+      <a class="<?php echo $aktif === $o[0] ? 'secili' : ''; ?>" href="<?php echo esc_url(rb_url($o[0])); ?>"><?php echo rb_ikon($o[1]); ?><span><?php echo esc_html($o[2]); ?></span></a>
+    <?php endforeach; ?>
+    <?php if ($ben): ?>
+      <div class="rb-grup"><h4>Hesap</h4>
+        <a href="<?php echo esc_url(rb_url('engellenenler')); ?>"><?php echo rb_ikon('kisi'); ?><span>Engellenenler</span></a>
+        <?php if (current_user_can('edit_posts')): ?><a href="<?php echo esc_url(rb_url('istatistik')); ?>"><?php echo rb_ikon('liste'); ?><span>İstatistikler</span></a><?php endif; ?>
+        <?php if (rb_rutbe($ben) >= 2): ?><a href="<?php echo esc_url(add_query_arg('sekme', 'uyeler', rb_url('panel'))); ?>"><?php echo rb_ikon('yazi'); ?><span>Yönetim paneli</span></a><?php endif; ?>
+        <?php if (current_user_can('manage_options')): ?><a href="<?php echo esc_url(admin_url()); ?>"><?php echo rb_ikon('menu'); ?><span>WordPress paneli</span></a><?php endif; ?>
+        <a href="<?php echo esc_url(wp_logout_url(rb_url('web'))); ?>"><?php echo rb_ikon('kisi'); ?><span>Güvenli çıkış</span></a>
+      </div>
+    <?php endif; ?>
+    <div class="rb-grup"><h4>Bilgilendirme</h4>
+      <?php foreach ($rb_yasal as $y): $sayfa = get_page_by_path($y[0]); if ($sayfa): ?>
+        <a href="<?php echo esc_url(get_permalink($sayfa)); ?>"><?php echo rb_ikon('yazi'); ?><span><?php echo esc_html($y[1]); ?></span></a>
+      <?php endif; endforeach; ?>
+    </div>
+  </nav>
+</aside>
 <?php if (!$ben): ?>
 <dialog class="rb-uye-pencere rb-uye-kutu" id="rb-uye-pencere" aria-label="Üyelik">
   <button type="button" class="rb-kapat" data-kapat aria-label="Kapat">✕</button>
