@@ -545,6 +545,16 @@
     ciz();
   });
 
+  var aktiflikSec = $('rb-aktiflik');
+  if (aktiflikSec) {
+    aktiflikSec.addEventListener('change', function () {
+      api('durum', 'POST', { durum: aktiflikSec.value }).then(function (j) {
+        if (j.durum) C.durum = j.durum;
+        durum('Aktiflik tercihin kaydedildi.');
+      }).catch(function (e) { hata(e); });
+    });
+  }
+
   /* ---- Özel mesaj eklentileri ---- */
   function hazir() { if (!ozel || metin.disabled) { durum('Önce bir konuşma seç.'); return false; } return true; }
   function dosyaGonder(adres, kime) {
