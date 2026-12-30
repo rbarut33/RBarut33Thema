@@ -416,7 +416,6 @@ body.rb-tema .rb-arama input{width:100%!important;height:34px!important;margin:0
 body.rb-tema .rb-arama button{flex:none;width:44px!important;height:34px!important;margin:0!important;padding:0!important}
 @media(max-width:700px){.rb-ara-acik .rb-arama{box-sizing:border-box}}
 
-body.rb-chat :is(.rb-yan,#rb-menu-btn,#rb-perde),body.rb-mesajlar :is(.rb-yan,#rb-menu-btn,#rb-perde){display:none!important}
 body:is(.rb-chat,.rb-mesajlar) .rb-ana{display:flex;flex-direction:column;margin:0!important;padding:var(--ust) 0 0!important;height:100dvh}
 body.admin-bar:is(.rb-chat,.rb-mesajlar) .rb-ana{height:calc(100dvh - 32px)}
 body:is(.rb-chat,.rb-mesajlar) .rb-sohbet{flex:1;height:auto;min-height:0;gap:0;grid-template-rows:minmax(0,1fr)}
@@ -2923,4 +2922,119 @@ html body.rb-giris-sayfa .rb-giris a.rb-giris-siteye-don:active{
 .rb-yan-sosyal .rb-platform-liste>a:is(:hover,:focus-visible)>small{color:#fff}
 @media(max-width:1100px){
   .rb-yan-sosyal .rb-platform-liste>a{padding:8px 10px}
+}
+
+
+/* 6.24.202: Sohbet ve özel mesaj ekranlarında da mobil profil menüsü kullanılabilir. */
+@media(max-width:1100px){
+  html body.rb-tema #rb-menu-btn{
+    display:grid!important;visibility:visible!important;opacity:1!important;
+    position:relative!important;z-index:110!important;flex:none!important;
+    width:40px!important;height:40px!important;min-width:40px!important;
+    margin:0 0 0 2px!important;padding:2px!important;
+  }
+  html body.rb-tema #rb-menu-btn .rb-avatar-durum{display:inline-flex!important;visibility:visible!important}
+  html body.rb-tema #rb-menu-btn img.rb-avatar{
+    display:block!important;visibility:visible!important;opacity:1!important;
+    width:34px!important;height:34px!important;min-width:34px!important;
+    border-radius:50%!important;object-fit:cover!important;
+  }
+  html body.rb-tema #rb-perde{display:block!important}
+  html body.rb-tema .rb-yan{
+    display:block!important;visibility:visible!important;
+    z-index:105!important;
+  }
+}
+@media(min-width:1101px){
+  html body.rb-tema #rb-menu-btn,
+  html body.rb-tema #rb-perde{display:none!important}
+  html body.rb-tema .rb-yan{display:block!important;visibility:visible!important}
+}
+
+/* Yazar alanı: fotoğraf, yazar bilgileri, yazı araçları ve destek bağlantısı net gruplar. */
+html body.rb-tema .rb-yazi-duzen:not(.rb-tek) .rb-yazar.rb-yazar-alani{
+  display:grid!important;
+  grid-template-columns:68px minmax(0,1fr) auto auto!important;
+  grid-template-rows:auto!important;
+  align-items:center!important;
+  gap:8px 12px!important;
+  width:100%!important;min-width:0!important;
+  margin:0 0 14px!important;padding:10px 0 14px!important;
+  border:0!important;border-bottom:1px solid var(--cizgi)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body.rb-tema .rb-yazar-alani>.rb-yazar-avatar{
+  grid-column:1!important;grid-row:1!important;
+  display:inline-grid!important;place-items:center!important;
+  width:64px!important;height:64px!important;min-width:64px!important;
+}
+html body.rb-tema .rb-yazar-alani>.rb-yazar-avatar>.rb-avatar,
+html body.rb-tema .rb-yazar-alani>.rb-yazar-avatar>.rb-avatar-durum>.rb-avatar{
+  display:block!important;width:64px!important;height:64px!important;
+  object-fit:cover!important;border:2px solid #8e0e2b!important;border-radius:50%!important;
+}
+html body.rb-tema .rb-yazar-alani>.rb-yazar-orta{
+  grid-column:2!important;grid-row:1!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;gap:4px 10px!important;min-width:0!important;
+}
+html body.rb-tema .rb-yazar-orta>.rb-yazar-ad{grid-column:1!important;grid-row:1!important;display:flex!important;align-items:center!important;gap:7px!important;min-width:0!important}
+html body.rb-tema .rb-yazar-orta>.rb-yazar-ad>b{font-size:16px!important;line-height:1.25!important;overflow-wrap:anywhere}
+html body.rb-tema .rb-yazar-orta>.rb-yazar-yazi-sayisi{grid-column:2!important;grid-row:1!important;display:flex!important;align-items:baseline!important;gap:4px!important;white-space:nowrap!important}
+html body.rb-tema .rb-yazar-orta>.rb-yazar-yazi-sayisi>span{font-weight:750!important;color:#8e0e2b!important}
+html body.rb-tema .rb-yazar-orta>.rb-yazar-yazi-sayisi>small,
+html body.rb-tema .rb-yazar-orta>.rb-yazar-gercek-zaman,
+html body.rb-tema .rb-yazar-orta>.rb-yazar-alt-bilgi{font-size:11px!important;color:var(--soluk)!important;line-height:1.35!important}
+html body.rb-tema .rb-yazar-orta>.rb-yazar-gercek-zaman{grid-column:1/-1!important;grid-row:2!important;display:flex!important;flex-wrap:wrap!important;gap:3px 10px!important}
+html body.rb-tema .rb-yazar-orta>.rb-yazar-alt-bilgi{grid-column:1!important;grid-row:3!important;min-width:0!important}
+html body.rb-tema .rb-yazar-orta>.rb-araclar{grid-column:2!important;grid-row:3!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:3px!important;width:auto!important;margin:0!important}
+html body.rb-tema .rb-yazar-orta>.rb-araclar .rb-cip{
+  display:inline-grid!important;place-items:center!important;
+  width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;
+  padding:0!important;border:1px solid #8e0e2b!important;border-radius:50%!important;
+  background:transparent!important;color:#8e0e2b!important;font-size:11px!important;
+}
+html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-araclar{
+  grid-column:3!important;grid-row:1!important;
+  display:flex!important;align-items:center!important;gap:3px!important;
+  width:auto!important;min-width:0!important;
+}
+html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-araclar>*{
+  display:inline-grid!important;place-items:center!important;
+  width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
+  padding:0!important;border:0!important;background:transparent!important;color:#8e0e2b!important;
+}
+html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-araclar svg{width:19px!important;height:19px!important}
+html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup{
+  grid-column:4!important;grid-row:1!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:42px!important;height:42px!important;min-width:42px!important;
+}
+html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis{
+  display:grid!important;place-items:center!important;
+  width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+  padding:0!important;border:1px solid #8e0e2b!important;border-radius:50%!important;
+  background:transparent!important;color:#8e0e2b!important;
+}
+html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis svg{width:23px!important;height:23px!important}
+@media(max-width:600px){
+  html body.rb-tema .rb-yazi-duzen:not(.rb-tek) .rb-yazar.rb-yazar-alani{
+    grid-template-columns:48px minmax(0,1fr) auto auto!important;
+    gap:6px!important;padding:8px 0 10px!important;
+  }
+  html body.rb-tema .rb-yazar-alani>.rb-yazar-avatar,
+  html body.rb-tema .rb-yazar-alani>.rb-yazar-avatar>.rb-avatar,
+  html body.rb-tema .rb-yazar-alani>.rb-yazar-avatar>.rb-avatar-durum>.rb-avatar{
+    width:46px!important;height:46px!important;min-width:46px!important;
+  }
+  html body.rb-tema .rb-yazar-alani>.rb-yazar-orta{gap:3px 5px!important}
+  html body.rb-tema .rb-yazar-orta>.rb-yazar-ad>b{font-size:14px!important}
+  html body.rb-tema .rb-yazar-orta>.rb-yazar-yazi-sayisi>small{font-size:9px!important}
+  html body.rb-tema .rb-yazar-orta>:is(.rb-yazar-gercek-zaman,.rb-yazar-alt-bilgi){font-size:10px!important}
+  html body.rb-tema .rb-yazar-orta>.rb-araclar .rb-cip{width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important}
+  html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-araclar{flex-direction:column!important;gap:0!important}
+  html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-araclar>*{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important}
+  html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup,
+  html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}
+  html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis svg{width:19px!important;height:19px!important}
 }
