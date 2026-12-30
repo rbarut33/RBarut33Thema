@@ -14,6 +14,7 @@
     btn.setAttribute('aria-expanded', acik ? 'true' : 'false');
   };
   if (perde) perde.onclick = kapat;
+  window.addEventListener('resize', function () { if (!dar()) kapat(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') kapat(); });
 
 
