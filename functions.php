@@ -1,6 +1,6 @@
 <?php
 if (!defined('ABSPATH')) exit;
-define('RB_VERSION', '6.24.204');
+define('RB_VERSION', '6.24.205');
 require get_template_directory().'/inc/ayarlar.php';
 require get_template_directory().'/inc/social-meta.php';
 require get_template_directory().'/inc/agentic.php';
