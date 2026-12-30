@@ -10,7 +10,7 @@ $uye = is_user_logged_in() && !$onizle;
 <?php wp_head(); ?>
 </head>
 <body <?php body_class('rb-giris-sayfa'); ?>>
-<div class="rb-kor" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas class="rb33-stars" aria-hidden="true"></canvas>
 <?php
 $bu = get_query_var('rb_sayfa');
 $don = rb_giris_donus();
