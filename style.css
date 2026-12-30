@@ -1,6 +1,6 @@
 /*
 Theme Name: RBarut33
-Version: 6.24.211
+Version: 6.24.212
 Description: Krem, bordo ve altın sarısı, video platformu düzeninde site, YouTube bölümü ve üyelere özel sohbet.
 Text Domain: rbarut33
 Update URI: https://github.com/rbarut33/RBarut33Thema
@@ -3256,4 +3256,64 @@ html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis{
 html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis svg{
   width:32px!important;
   height:32px!important;
+}
+
+
+/* Mobil yazar kartı: avatar, bilgiler ve sağ araçlar tek yatay satırda kalsın. */
+@media(max-width:799px){
+  html body.rb-tema .rb-yazi-duzen:not(.rb-tek) .rb-yazar.rb-yazar-alani{
+    display:grid!important;
+    grid-template-columns:44px minmax(0,1fr) 108px!important;
+    grid-template-rows:minmax(72px,auto)!important;
+    align-items:center!important;
+    column-gap:5px!important;
+    row-gap:0!important;
+    width:100%!important;
+    min-width:0!important;
+    overflow:hidden!important;
+  }
+  html body.rb-tema .rb-yazar-alani>.rb-yazar-avatar{
+    grid-column:1!important;grid-row:1!important;
+    width:44px!important;height:44px!important;
+    align-self:center!important;
+  }
+  html body.rb-tema .rb-yazar-alani>.rb-yazar-orta{
+    grid-column:2!important;grid-row:1!important;
+    min-width:0!important;width:100%!important;
+    overflow:hidden!important;
+    gap:2px!important;
+  }
+  html body.rb-tema .rb-yazar-alani .rb-yazar-ad,
+  html body.rb-tema .rb-yazar-alani .rb-yazar-gercek-zaman,
+  html body.rb-tema .rb-yazar-alani .rb-yazar-alt-bilgi{
+    min-width:0!important;max-width:100%!important;
+    white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  html body.rb-tema .rb-yazar-alani .rb-yazar-ad b,
+  html body.rb-tema .rb-yazar-alani .rb-yazar-kullanici{
+    display:inline-block!important;max-width:100%!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;vertical-align:middle!important;
+  }
+  html body.rb-tema .rb-yazar-alani .rb-araclar{display:none!important}
+  html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup{
+    grid-column:3!important;grid-row:1!important;
+    width:108px!important;min-width:108px!important;max-width:108px!important;
+    display:flex!important;flex-direction:row!important;
+    align-items:center!important;justify-content:flex-end!important;
+    gap:4px!important;overflow:visible!important;
+  }
+  html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-yazar-sag-araclar{
+    width:32px!important;min-width:32px!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;
+    gap:3px!important;
+  }
+  html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-yazar-sag-araclar>*{
+    flex:0 0 29px!important;width:29px!important;height:29px!important;
+    min-width:29px!important;min-height:29px!important;
+  }
+  html body.rb-tema .rb-yazar-alani>.rb-yazar-sag-grup>.rb-bagis{
+    flex:0 0 72px!important;width:72px!important;height:72px!important;
+    min-width:72px!important;min-height:72px!important;
+  }
 }
