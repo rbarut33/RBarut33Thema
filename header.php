@@ -30,7 +30,7 @@
       <a id="rb-canli-rozet" href="<?php echo esc_url(rb_url('canli')); ?>" hidden><span class="rb-zil">🔔</span><i>▶</i> CANLI</a>
       <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('web')); ?>" title="Web sitesi" aria-label="Web sitesi"><?php echo rb_ikon('ev'); ?></a>
     <?php endif; ?>
-    <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('chat')); ?>" title="Sohbet" aria-label="Sohbet"><?php echo rb_ikon('sohbet'); ?></a>
+    <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('chat')); ?>" title="Sohbet Et" aria-label="Sohbet Et"><?php echo rb_ikon('sohbet'); ?></a>
     <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('mesajlar')); ?>" title="Mesajlar" aria-label="Mesajlar"><?php echo rb_ikon('posta'); ?><em class="rb-sayac" data-rozet="mesajlar" hidden></em></a>
     <?php if ($ben): $r = rb_rutbe($ben); $profil_foto = ($bolum === 'yt' && current_user_can('manage_options')) ? rb_kanal_foto() : rb_foto($ben); ?>
     <details class="rb-profil">
