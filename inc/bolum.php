@@ -7,8 +7,8 @@ function rb_bolum() {
 }
 function rb_menu_ogeleri() {
     /* Sohbet, mesajlar ve rastgele yalnızca sağ üst ikonlarda; burada tekrarlanmaz. */
-    if (rb_bolum() === 'yt') return [['youtube', 'oynat', 'Videolar'], ['canli', 'canli', 'Canlı']];
-    return [['web', 'ev', 'Ana sayfa']];
+    if (rb_bolum() === 'yt') return [['chat', 'sohbet', 'Sohbet Et'], ['youtube', 'oynat', 'Videolar'], ['canli', 'canli', 'Canlı']];
+    return [['web', 'ev', 'İçindekiler']];
 }
 
 /* Sohbet içindeki maddi destek paneli için sayfanın yalnızca içerik bölümünü sun. */
