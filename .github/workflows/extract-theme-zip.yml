@@ -1,0 +1,35 @@
+name: Extract theme ZIP
+on:
+  push:
+    branches:
+      - gelistirmeler-6-1
+    paths:
+      - .github/workflows/extract-theme-zip.yml
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gelistirmeler-6-1
+          fetch-depth: 1
+      - name: Fetch source ZIP
+        run: |
+          git fetch --no-tags origin rbarut33-patch-1
+          git show FETCH_HEAD:"rbarut33-tema-tam (11).zip" > /tmp/rbarut33-tema-tam-11.zip
+      - name: Extract into separate folder
+        run: |
+          mkdir -p /tmp/rbarut33-extract
+          unzip -q /tmp/rbarut33-tema-tam-11.zip -d /tmp/rbarut33-extract
+          mkdir -p rbarut33-tema-tam-11
+          cp -R /tmp/rbarut33-extract/rbarut33-tema/. rbarut33-tema-tam-11/
+      - name: Commit extracted files and remove temporary workflow
+        run: |
+          rm -f .github/workflows/extract-theme-zip.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rbarut33-tema-tam-11 .github/workflows/extract-theme-zip.yml
+          git commit -m "Extract theme ZIP into folder"
+          git push origin gelistirmeler-6-1
