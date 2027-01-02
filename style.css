@@ -3,7 +3,7 @@ Theme Name: Galaxy Bordo
 Theme URI: https://rbarut33.com
 Author: Ramazan Barut
 Description: Galaxy Bordo topluluk teması. Ana sayfa yazı listesi, yazı sayfası, sohbet, profil, bildirim, mesajlar ve ayarlar bölümleri WordPress verisinden beslenir.
-Version: 1.28.0
+Version: 1.29.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -741,28 +741,8 @@ body.sohbet-acik .giris{position:static}
 .chip{display:inline-block;font-size:11px;line-height:1;padding:3px 7px;border:1px solid var(--vurgu);color:var(--vurgu);background:transparent}
 .chip.dolu{background:var(--vurgu);color:#fff}
 
-/* ---------- Geçici okuma listesi: sol kenar sekmesi ---------- */
-.okuma-panel{position:fixed;left:0;top:64px;z-index:1500;display:flex;align-items:flex-start}
-.okuma-sekme{display:flex;flex-direction:column;align-items:center;gap:4px;width:30px;padding:8px 0;border:0;background:var(--vurgu);color:#fff;border-radius:0 8px 8px 0;box-shadow:2px 2px 8px rgba(0,0,0,.2)}
-.okuma-sekme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
-.okuma-sekme span{font-size:11px;font-weight:700}
-.okuma-govde{display:none;flex-direction:column;width:min(300px,86vw);max-height:calc(100vh - 140px);background:var(--kutu);border:1px solid var(--cizgi);border-left:0;border-top:3px solid var(--vurgu);box-shadow:4px 4px 16px rgba(0,0,0,.18)}
-.okuma-panel.acik .okuma-govde{display:flex}
-.okuma-ust{display:grid;grid-template-columns:34px minmax(0,1fr) 34px 34px;align-items:center;gap:4px;padding:6px;background:var(--vurgu);color:#fff}
-.okuma-ust b{font-size:13px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.okuma-ust button{height:30px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:15px}
-.okuma-ust button:disabled{opacity:.35}
-.okuma-liste{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1 1 auto}
-.okuma-satir{display:grid;grid-template-columns:18px minmax(0,1fr) 22px auto 26px 26px;align-items:center;gap:6px;padding:8px 6px;border-bottom:1px solid var(--cizgi);background:var(--kutu)}
-.okuma-tut{cursor:grab;color:var(--soluk);font-size:16px;text-align:center;user-select:none}
-.okuma-satir a{color:var(--metin);text-decoration:none;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
-.okuma-satir a:hover{color:var(--vurgu)}
-.okuma-goz{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#9a9a9a;color:#fff}
-.okuma-goz.tam{background:#3f8f5f}
-.okuma-goz svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
-.okuma-yuzde{font-size:11px;font-weight:700;color:#fff;padding:2px 6px;white-space:nowrap}
-.okuma-tik{width:26px;height:26px;border:1px solid var(--cizgi);background:var(--kutu);color:var(--soluk);font-size:13px;line-height:1}
-.okuma-tik.on{background:var(--vurgu);border-color:var(--vurgu);color:#fff}
+/* Okuma listesi paneli: asagidaki v1.29 blogu (sag kenar) kullanilir. */
+
 .okuma-sil{width:26px;height:26px;border:1px solid var(--vurgu);background:var(--kutu);color:var(--vurgu);font-size:15px;line-height:1}
 
 /* Misafir abonelik kutusu: E-posta eklentisiyle aynı renkler (krem #F7F1E5, altın #D6B66A, bordo #800020) */
@@ -898,3 +878,39 @@ video.mesaj-medya{max-height:360px}
 .oda-sahip-satir{display:flex;align-items:center;gap:6px;margin-bottom:6px}
 .oda-sahip-ad{flex:1;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .oda-yok{font-size:12px;color:var(--soluk)}
+
+/* v1.29: abonelik sayfasi, okuma paneli sag kenar + sessiz tik, masaustunde profil gizli, ayarlar kategorili alt alta, sifreli oda */
+@media(min-width:901px){.bas-sag .profil-kare{display:none}}
+/* Okuma listesi: SAG kenar, tam kenar tutamaci, kayarak acilir; varsayilan gizli */
+.okuma-panel{position:fixed;top:120px;right:0;z-index:70;display:flex;align-items:flex-start}
+.okuma-panel .okuma-sekme{flex:none;width:34px;min-height:52px;border:1px solid var(--vurgu);border-right:0;border-radius:8px 0 0 8px;background:var(--vurgu);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 2px;cursor:pointer}
+.okuma-panel .okuma-sekme svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8}
+.okuma-panel .okuma-sekme span{font-size:11px;font-weight:700;line-height:1}
+.okuma-panel .okuma-govde{width:300px;max-width:82vw;background:var(--kutu);border:1px solid var(--cizgi);border-right:0;border-radius:10px 0 0 10px;box-shadow:-6px 6px 18px rgba(43,27,31,.18);overflow:hidden;transform:translateX(105%);transition:transform .35s ease;max-height:70vh;display:flex;flex-direction:column}
+.okuma-panel.acik .okuma-govde{transform:translateX(0)}
+.okuma-panel .okuma-ust{display:flex;align-items:center;gap:6px;padding:9px 10px;border-bottom:1px solid var(--cizgi);background:rgba(138,31,54,.06);font-size:13px}
+.okuma-panel .okuma-ust b{flex:1;font-size:13px}
+.okuma-panel .okuma-ust button{background:none;border:1px solid var(--cizgi);border-radius:6px;width:28px;height:28px;cursor:pointer;color:var(--vurgu);font-size:15px;line-height:1}
+.okuma-panel .okuma-liste{list-style:none;margin:0;padding:6px;overflow-y:auto}
+.okuma-satir{display:flex;align-items:center;gap:6px;padding:6px 4px;border-bottom:1px solid var(--cizgi);font-size:13px}
+.okuma-satir:last-child{border-bottom:0}
+.okuma-satir a{flex:1;min-width:0;color:var(--metin);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.okuma-satir .okuma-tut{cursor:grab;color:var(--soluk);flex:none}
+.okuma-goz{display:inline-flex;flex:none;color:#b7a3a9}
+.okuma-goz svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
+.okuma-goz.tam{color:var(--vurgu)}
+.okuma-yuzde{flex:none;font-size:10px;font-weight:700;color:#fff;border-radius:8px;padding:2px 6px;line-height:1.4}
+.okuma-tik{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--cizgi);background:#fff;color:#cbb9bf;cursor:pointer;font-size:13px;line-height:1;padding:0}
+.okuma-tik.on{background:var(--vurgu);border-color:var(--vurgu);color:#fff}
+.okuma-sil{flex:none;background:none;border:0;color:var(--soluk);cursor:pointer;font-size:16px;line-height:1;padding:2px}
+/* Kartlardaki liste-ekle butonu: tik durumu sessizce gosterilir */
+.ust-ikon.tik-on{background:var(--vurgu);color:#fff;border-color:var(--vurgu)}
+.kart-oku-isaret{display:inline-flex;align-items:center;gap:6px;margin-left:8px;vertical-align:middle}
+/* Ayarlar: kategoriler alt alta, sola hizali; yan yana YOK */
+#bildirimForm,#gizlilikForm,#veriForm{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+#bildirimForm .secenek-kutusu,#veriForm .secenek-kutusu{display:flex}
+#gizlilikForm label{display:flex;flex-direction:column;gap:4px;font-size:14px;width:min(420px,100%)}
+.otomatik-not{font-size:12px;color:var(--soluk)}
+/* Oda kurma: Odalarim icinde yan yana blok */
+.odalarim .oda-kur-form{display:flex;flex-direction:column;gap:6px;margin:8px 0 12px}
+.oda-kur-form input[type=password]{width:100%;box-sizing:border-box}

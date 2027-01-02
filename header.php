@@ -36,7 +36,7 @@ if (!defined('ABSPATH')) exit;
         <a class="ikon zil" href="<?php echo esc_url(rb_sayfa_url('bildirim')); ?>" aria-label="Bildirim"><span class="zil-simge"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><?php if (is_user_logged_in()) : ?><span class="zil-badge" data-rozet="bildirimler"<?php echo rb_okunmamis_bildirim(get_current_user_id()) ? '' : ' style="display:none"'; ?>><?php echo (int) rb_okunmamis_bildirim(get_current_user_id()); ?></span><?php endif; ?></span></a>
         <?php endif; ?>
         <?php if (is_user_logged_in()) : ?>
-          <a class="profil-kare" href="<?php echo esc_url(rb_sayfa_url('profil')); ?>" id="profilBtn" aria-label="Profilin"><?php
+          <a class="profil-kare" href="<?php echo esc_url(rb_sayfa_url('profil')); ?>" id="profilBtn" aria-label="Profilin" aria-expanded="false"><?php
             // Profil fotoğrafı: özel fotoğraf varsa o, yoksa rol bazlı varsayılan;
             // kırık dosyada onerror ile profil.png'ye düşer (boş kare görünmez).
             echo rb_avatar_img(get_current_user_id(), 40);

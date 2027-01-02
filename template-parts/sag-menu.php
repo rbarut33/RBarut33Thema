@@ -35,6 +35,13 @@ $rb_mevcut = get_current_user_id();
   </div>
 
   <div class="grup">
+    <a class="ana" href="<?php echo esc_url(add_query_arg('sekme', 'arkadas', rb_sayfa_url('profil'))); ?>">
+      <span class="ust"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg> Arkadaşlar</span>
+      <small>Arkadaşların, istekler ve üye arama</small>
+    </a>
+  </div>
+
+  <div class="grup">
     <a class="ana" href="<?php echo esc_url(rb_sayfa_url('mesajlar')); ?>">
       <span class="ust"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Mesajlar</span>
       <small>Özel mesajların ve yanıtların</small>

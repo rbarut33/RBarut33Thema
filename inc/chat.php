@@ -135,6 +135,10 @@ function rb_ajax_mesaj_gonder() {
     if ($kalan > 0) wp_send_json_error(array('mesaj' => 'Susturuldun. Kalan süre: ' . $kalan . ' dakika.'));
 
     $oda_id = (int) ($_POST['oda_id'] ?? 0);
+    if (function_exists('rb_oda_sifre_gerekli')) {
+        $rb_kontrol_oda = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$wpdb->prefix}rb_oda WHERE id = %d", $oda_id));
+        if ($rb_kontrol_oda && rb_oda_sifre_gerekli($rb_kontrol_oda)) wp_send_json_error(array('mesaj' => 'Bu oda şifreli. Önce şifreyi gir.', 'sifreli' => 1));
+    }
     $metin = trim(sanitize_textarea_field($_POST['metin'] ?? ''));
     $ust_id = (int) ($_POST['ust_id'] ?? 0);
     if ($metin === '') wp_send_json_error(array('mesaj' => 'Boş mesaj gönderilemez.'));
@@ -211,6 +215,10 @@ function rb_ajax_yeni_mesajlar() {
     rb_nonce_dogrula();
     global $wpdb;
     $oda_id = (int) ($_POST['oda_id'] ?? 0);
+    if (function_exists('rb_oda_sifre_gerekli')) {
+        $rb_kontrol_oda2 = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$wpdb->prefix}rb_oda WHERE id = %d", $oda_id));
+        if ($rb_kontrol_oda2 && rb_oda_sifre_gerekli($rb_kontrol_oda2)) wp_send_json_success(array('mesajlar' => array(), 'yazanlar' => array(), 'sifreli' => 1));
+    }
     $son_id = (int) ($_POST['son_id'] ?? 0);
     $karsi_id = (int) ($_POST['karsi_id'] ?? 0);
     $me = get_current_user_id();

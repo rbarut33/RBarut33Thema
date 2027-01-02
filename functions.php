@@ -5,11 +5,12 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('RB_THEME_VERSION', '1.28.0');
+define('RB_THEME_VERSION', '1.29.0');
 define('RB_THEME_DIR', get_template_directory());
 
 require_once RB_THEME_DIR . '/inc/helpers.php';
 require_once RB_THEME_DIR . '/inc/eposta-sistemi.php';
+require_once RB_THEME_DIR . '/inc/abonelik-sistemi.php';
 require_once RB_THEME_DIR . '/inc/customizer.php';
 require_once RB_THEME_DIR . '/inc/auth.php';
 require_once RB_THEME_DIR . '/inc/ek-eposta.php';
@@ -53,6 +54,7 @@ function rb_gerekli_sayfalar_olustur() {
         'profil'           => array('Profil', 'page-profil.php'),
         'bildirim'         => array('Bildirimler', 'page-bildirim.php'),
         'ayarlar'          => array('Ayarlar', 'page-ayarlar.php'),
+        'abonelik'         => array('Abonelik', 'page-abonelik.php'),
         'youtube'          => array('YouTube', 'page-youtube.php'),
         'canli'            => array('Canlı Yayın', 'page-canli.php'),
         'facebook'         => array('Facebook', 'page-facebook.php'),

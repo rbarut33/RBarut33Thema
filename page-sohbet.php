@@ -35,16 +35,17 @@ foreach ($rb_kullanicilar as $rb_u) {
             <div class="odalar">
               <button class="ikon uye-ac" type="button" id="uyeAc" aria-label="Üyeleri aç"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
               <?php foreach ($rb_odalar as $rb_i => $rb_oda) : ?>
-                <button class="oda<?php echo (int) $rb_oda->id === $rb_ilk_oda ? ' secili' : ''; ?>" type="button" data-oda-id="<?php echo (int) $rb_oda->id; ?>"><?php echo esc_html($rb_oda->ad); ?></button>
+                <button class="oda<?php echo (int) $rb_oda->id === $rb_ilk_oda ? ' secili' : ''; ?>" type="button" data-oda-id="<?php echo (int) $rb_oda->id; ?>" data-sifreli="<?php echo (!empty($rb_oda->sifre)) ? '1' : '0'; ?>"><?php echo (!empty($rb_oda->sifre)) ? '🔒 ' : ''; ?><?php echo esc_html($rb_oda->ad); ?></button>
               <?php endforeach; ?>
               <?php if ($rb_izinli) : ?>
-              <form class="oda-kur-form" id="odaKurForm">
-                <input type="text" name="ad" placeholder="Yeni oda adı" maxlength="30" required aria-label="Yeni oda adı">
-                <input type="text" name="duyuru" placeholder="Oda tanıtımı" maxlength="300" aria-label="Oda tanıtımı">
-                <button class="dugme" type="submit">+ Yeni oda aç</button>
-              </form>
               <div class="odalarim">
                 <h3>Odalarım</h3>
+                <form class="oda-kur-form" id="odaKurForm">
+                  <input type="text" name="ad" placeholder="Yeni oda adı" maxlength="30" required aria-label="Yeni oda adı">
+                  <input type="text" name="duyuru" placeholder="Oda tanıtımı" maxlength="300" aria-label="Oda tanıtımı">
+                  <input type="password" name="sifre" placeholder="Oda şifresi (boş = şifresiz)" maxlength="40" autocomplete="new-password" aria-label="Oda şifresi (isteğe bağlı)">
+                  <button class="dugme" type="submit">+ Yeni oda aç</button>
+                </form>
                 <?php $rb_benim_odalar = rb_uye_odalari(get_current_user_id()); ?>
                 <?php if (!$rb_benim_odalar) : ?>
                   <p class="oda-yok">Henüz oda kurmadın.</p>

@@ -225,18 +225,14 @@
   }
   function uyeAcik(a) { if (uyeler) uyeler.classList.toggle('acik', a); }
   function kapatHepsi() { sagAc(false); uyeAcik(false); if (perde) perde.classList.remove('acik'); }
-  if (profil && profil.classList.contains('hamburger-btn')) profil.addEventListener('click', function () {
-    /* Misafir: mobilde hamburger cekmeceyi acar. Girisli kullanicida profil fotografi dogrudan profile gider (buton degil baglanti). */
-    if (mobil()) sagAc(!sag.classList.contains('acik'));
-  });
-  if (el('menuBtn')) el('menuBtn').addEventListener('click', function () {
-    if (mobil()) sagAc(!sag.classList.contains('acik'));
-  });
-  if (uyeAc) uyeAc.addEventListener('click', function () {
-    var ac = !uyeler.classList.contains('acik');
-    if (sag) sag.classList.remove('acik');
-    uyeAcik(ac);
-    if (!ac && perde) perde.classList.remove('acik');
+  if (profil) profil.addEventListener('click', function (e) {
+    /* Mobilde profil fotografi simgesi hamburger yerine gecer: sag cekmeceyi acar
+       (icinde Profilim + Arkadaslar secenekleri var). Masaustunde profil fotografi
+       gizli (CSS); gorunse bile dogrudan profile gider. */
+    if (window.innerWidth <= 900) {
+      e.preventDefault();
+      sagAc(!sag.classList.contains('acik'));
+    }
   });
   if (perde) perde.addEventListener('click', kapatHepsi);
   $$('[data-ac]').forEach(function (b) {
@@ -483,8 +479,11 @@
   /* ---------------- Tercih / arkadaş ekleme formları ---------------- */
   function tercihFormBagla(id, alanlar) {
     var f = el(id); if (!f) return;
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
+    /* Otomatik kaydetme: tik/select degisince aninda kaydedilir, ayrica kaydet butonu yoktur. */
+    var not = f.querySelector('.otomatik-not');
+    if (!not) { not = document.createElement('small'); not.className = 'otomatik-not'; f.appendChild(not); }
+    var zaman = null;
+    function kaydet() {
       var v = {};
       alanlar.forEach(function (k) {
         var inp = f.querySelector('[name="' + k + '"]');
@@ -492,8 +491,15 @@
         if (inp.type === 'checkbox') v[k] = inp.checked ? 1 : 0;
         else v[k] = inp.value;
       });
-      post('rb_tercih_kaydet', v).then(function (r) { bilgi(r.success ? 'Ayarlar' : 'Hata', r.data.mesaj || 'Kaydedildi.'); });
-    });
+      post('rb_tercih_kaydet', v).then(function (r) {
+        not.textContent = r.success ? 'Kaydedildi ✓' : (r.data.mesaj || 'Kaydedilemedi.');
+        not.style.color = r.success ? 'var(--cevrimici, #3f8f5f)' : 'var(--vurgu)';
+        clearTimeout(zaman);
+        zaman = setTimeout(function () { not.textContent = ''; }, 2500);
+      });
+    }
+    f.addEventListener('change', kaydet);
+    f.addEventListener('submit', function (e) { e.preventDefault(); kaydet(); });
   }
   tercihFormBagla('tercihForm', ['arkadas_kim', 'mesaj_kim', 'takip_kim']);
   tercihFormBagla('gizlilikForm', ['arkadas_kim', 'mesaj_kim', 'takip_kim']);
@@ -654,15 +660,50 @@
     var tasinan = l.splice(k, 1)[0]; l.splice(h, 0, tasinan);
     okumaKaydet(l); okumaCiz();
   });
+  function okumaButonGuncelle() {
+    var l = okumaListe();
+    $$('[data-liste-ekle]').forEach(function (b) {
+      var id = b.getAttribute('data-liste-ekle');
+      var varmi = l.some(function (x) { return x.id === id; });
+      b.classList.toggle('tik-on', varmi);
+      b.textContent = varmi ? '✓' : '+';
+      b.setAttribute('aria-pressed', varmi ? 'true' : 'false');
+      b.setAttribute('aria-label', varmi ? 'Listeden çıkar' : 'Listeye ekle');
+      b.title = varmi ? 'Listeden çıkar' : 'Listeye ekle';
+    });
+    /* Konu kartlarinda goruldu gozu + okuma yuzdesi */
+    $$('.kart').forEach(function (kart) {
+      var b = kart.querySelector('[data-liste-ekle]');
+      var isaret = kart.querySelector('.kart-oku-isaret');
+      if (!b) return;
+      var id = b.getAttribute('data-liste-ekle');
+      var y = okumaYuzde(id), g = okumaGoruldu(id);
+      if (!g && y <= 0) { if (isaret) isaret.remove(); return; }
+      if (!isaret) {
+        isaret = document.createElement('span');
+        isaret.className = 'kart-oku-isaret';
+        var baslik = kart.querySelector('h2');
+        if (baslik) baslik.appendChild(isaret);
+      }
+      isaret.innerHTML = '<span class="okuma-goz' + (g ? ' tam' : '') + '"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>' +
+        '<span class="okuma-yuzde" style="background:' + okumaRenk(y) + '">%' + y + '</span>';
+    });
+  }
   $$('[data-liste-ekle]').forEach(function (b) {
     b.addEventListener('click', function () {
+      /* Sessiz toggle: uyari popup'i YOK. Tik = listede, tekrar bas = listeden cikar.
+         Ekleme arka planda yapilir; panel goze sokulmaz, sag kenardaki tutamacta sayi artar. */
       var kart = b.closest('.kart'), a = kart && kart.querySelector('h2 a');
       if (!a) return;
       var id = b.getAttribute('data-liste-ekle'), l = okumaListe();
-      if (!l.some(function (x) { return x.id === id; })) l.push({ id: id, url: a.href, baslik: a.textContent.trim() });
+      if (l.some(function (x) { return x.id === id; })) {
+        l = l.filter(function (x) { return x.id !== id; });
+      } else {
+        l.push({ id: id, url: a.href, baslik: a.textContent.trim() });
+      }
       okumaKaydet(l);
       okumaCiz();
-      bilgi('Liste', 'Yazı okuma listene eklendi.');
+      okumaButonGuncelle();
     });
   });
 
@@ -685,12 +726,13 @@
         else { f.style.display = 'none'; yorumNot.style.display = ''; yorumNot.textContent = 'Yorum yapabilmek için bu yazıyı %100 okumanız gerekmektedir. Şu an: %' + y; }
       }
       var l = okumaListe(), k = l.findIndex(function (x) { return x.id === oku_id; });
-      if (k > -1 && (l[k].okunma !== y || l[k].gor !== okumaGoruldu(oku_id))) { l[k].okunma = y; l[k].gor = okumaGoruldu(oku_id); okumaKaydet(l); okumaCiz(); }
+      if (k > -1 && (l[k].okunma !== y || l[k].gor !== okumaGoruldu(oku_id))) { l[k].okunma = y; l[k].gor = okumaGoruldu(oku_id); okumaKaydet(l); okumaCiz(); okumaButonGuncelle(); }
     };
     window.addEventListener('scroll', okumaGuncelle, { passive: true });
     okumaGuncelle();
   }
   okumaCiz();
+  okumaButonGuncelle();
 
   /* ---------------- Misafir yorum formu: gönder yalnızca ad, geçerli e-posta ve yorum doluyken açılır ---------------- */
   var mf = el('misafirForm');
@@ -1007,6 +1049,7 @@
       if (!liste) return;
       post('rb_yeni_mesajlar', { oda_id: aktifOda, son_id: sonId, karsi_id: karsiId }).then(function (r) {
         if (!r.success) { if (r.data && r.data.mesaj) bilgi('Sohbet', r.data.mesaj); return; }
+        if (r.data.sifreli) { if (liste) liste.innerHTML = '<p style="padding:14px;font-size:14px">🔒 Bu oda şifrelidir. Odaya tıklayıp şifreni gir.</p>'; return; }
         r.data.mesajlar.forEach(function (m) {
           if (m.id > sonId) {
             sonId = m.id;
@@ -1028,16 +1071,28 @@
        Özel konuşma burada AÇILMAZ; üye tıklaması ve "Mesaj gönder"
        kullanıcıyı Mesajlar sayfasına götürür (mesajlar?kime=ID).
        Genel sohbet ile özel mesajlar kesinlikle karıştırılmaz. */
+    function odaSec(o, sifreSorulmadan) {
+      $$('.oda').forEach(function (x) { x.classList.remove('secili'); });
+      o.classList.add('secili');
+      aktifOda = o.getAttribute('data-oda-id');
+      karsiId = 0; sonId = 0;
+      if (liste) liste.innerHTML = '';
+      var kisiAd = el('kisiAd');
+      if (kisiAd) kisiAd.textContent = o.textContent.replace('🔒', '').trim() + ' sohbet';
+      yeniMesajlariCek();
+    }
     $$('.oda').forEach(function (o) {
       o.addEventListener('click', function () {
-        $$('.oda').forEach(function (x) { x.classList.remove('secili'); });
-        o.classList.add('secili');
-        aktifOda = o.getAttribute('data-oda-id');
-        karsiId = 0; sonId = 0;
-        if (liste) liste.innerHTML = '';
-        var kisiAd = el('kisiAd');
-        if (kisiAd) kisiAd.textContent = o.textContent.trim() + ' sohbet';
-        yeniMesajlariCek();
+        if (o.getAttribute('data-sifreli') === '1') {
+          var sifre = prompt('Bu oda şifrelidir. Oda şifresini gir:');
+          if (!sifre) return;
+          post('rb_oda_sifre', { oda_id: o.getAttribute('data-oda-id'), sifre: sifre }).then(function (r) {
+            if (r.success) odaSec(o);
+            else bilgi('Sohbet', r.data.mesaj || 'Şifre yanlış.');
+          });
+          return;
+        }
+        odaSec(o);
       });
     });
     $$('.uye').forEach(function (u) {

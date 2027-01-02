@@ -22,6 +22,7 @@ if (!defined('ABSPATH')) exit;
       <span>Copyright</span>
       <a href="<?php echo esc_url(rb_sayfa_url('gizlilik')); ?>">Gizlilik şartları</a>
       <a href="<?php echo esc_url(rb_sayfa_url('kullanim-sartlari')); ?>">Kullanım şartları</a>
+      <a href="<?php echo esc_url(rb_sayfa_url('abonelik')); ?>">Abonelik</a>
       <span class="sag-ayak"><?php echo esc_html(get_theme_mod('rb_ayak_sag', 'RBarut33')); ?></span>
     </footer>
 

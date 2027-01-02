@@ -97,7 +97,7 @@ $rb_tercihler = function_exists('rb_tercihler') ? rb_tercihler() : array();
               foreach ($rb_bildirim_secenekleri as $rb_bk => $rb_bl) : ?>
               <label class="secenek-kutusu"><input type="checkbox" name="<?php echo esc_attr($rb_bk); ?>" value="1"<?php checked(!empty($rb_tercihler[$rb_bk])); ?>> <span><?php echo esc_html($rb_bl); ?></span></label>
               <?php endforeach; ?>
-              <div class="dugmeler" style="justify-content:flex-start"><button class="dugme" type="submit">Bildirim ayarlarını kaydet</button></div>
+              <small class="otomatik-not">Tik kaldırıp koyunca otomatik kaydedilir.</small>
             </form>
             <?php else : ?>
             <p style="font-size:14px">Bildirim ayarları için <a href="<?php echo esc_url(wp_login_url(get_permalink())); ?>">giriş yap</a>.</p>
@@ -106,7 +106,7 @@ $rb_tercihler = function_exists('rb_tercihler') ? rb_tercihler() : array();
 
           <div class="spane<?php echo $rb_acik_id === 'st-gizlilik' ? ' acik' : ''; ?>" id="st-gizlilik">
             <?php if (is_user_logged_in()) : ?>
-            <form class="iletisim-form" id="gizlilikForm">
+            <form class="iletisim-form ayar-form-sol" id="gizlilikForm">
               <label>Kimler bana arkadaşlık isteği gönderebilir?
                 <select name="arkadas_kim">
                   <option value="herkes"<?php selected($rb_tercihler['arkadas_kim'] ?? 'herkes', 'herkes'); ?>>Herkes</option>
@@ -127,7 +127,7 @@ $rb_tercihler = function_exists('rb_tercihler') ? rb_tercihler() : array();
                   <option value="kimse"<?php selected($rb_tercihler['takip_kim'] ?? '', 'kimse'); ?>>Kimse</option>
                 </select>
               </label>
-              <div class="dugmeler" style="justify-content:flex-start"><button class="dugme" type="submit">Gizlilik ayarlarını kaydet</button></div>
+              <small class="otomatik-not">Seçim değiştirince otomatik kaydedilir.</small>
             </form>
             <?php else : ?>
             <p style="font-size:14px">Gizlilik ayarları için <a href="<?php echo esc_url(wp_login_url(get_permalink())); ?>">giriş yap</a>.</p>
@@ -137,7 +137,7 @@ $rb_tercihler = function_exists('rb_tercihler') ? rb_tercihler() : array();
             <?php if (is_user_logged_in()) : ?>
             <form class="iletisim-form ayar-form-sol" id="veriForm">
               <label class="secenek-kutusu"><input type="checkbox" name="veri_tasarruf" value="1"<?php checked(!empty($rb_tercihler['veri_tasarruf'])); ?>> <span><b>Veri tasarrufu modu</b><small style="display:block;color:var(--soluk)">Büyük görseller kendiliğinden açılmasın. İstersen her görselin yerindeki <b>Göster</b> düğmesine basarsın.</small></span></label>
-              <div class="dugmeler" style="justify-content:flex-start"><button class="dugme" type="submit">Veri tasarrufu ayarını kaydet</button></div>
+              <small class="otomatik-not">Tik kaldırıp koyunca otomatik kaydedilir.</small>
             </form>
             <?php else : ?>
             <p style="font-size:14px">Veri tasarrufu için <a href="<?php echo esc_url(wp_login_url(get_permalink())); ?>">giriş yap</a>.</p>
