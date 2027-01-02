@@ -1,21 +1,18 @@
-GÜVENLİK DOSYASI BURAYA AİT — NASIL YÜKLENECEK?
+GUvenlik dosyalari buradadir. Iki katman vardir, ikisi de sunucuda durur:
 
-Dosya: rbarut33-guvenlik.php (sürüm 2.1.0)
+1) SUNUCU KATMANI (siteyi komple korur)
+   Dosya : public_html-icine-htaccess.txt
+   Nereye: public_html KOKUNE, adi .htaccess olacak
+           (wp-config.php ile ayni katman, yan yana)
+   .htaccess yoksa bu dosyayi .htaccess adiyla koy.
+   .htaccess varsa dosyanin tamaminin ustune yazma; icindeki
+   "BASLA SUNUCU GUVENLIK - BITIR SUNUCU GUVENLIK" arasini kopyalayip
+   mevcut .htaccess'in en ustune yapistir.
 
-NEREYE GİRECEK?
-Sunucuda WordPress'in içine: wp-content/mu-plugins/ klasörüne
-Yani tam yol: wp-content/mu-plugins/rbarut33-guvenlik.php
+2) WORDPRESS KATMANI (giris kilidi + kayit matematigi)
+   Dosya : rbarut33-guvenlik.php (v2.1.0)
+   Nereye: wp-content/mu-plugins/ icine
+   Kolay yol: Galaxy Bordo temasini v1.31.0'a guncelle, tema bu dosyayi
+   kendi kendine mu-plugins klasorune koyar. Elle tasimana gerek yok.
 
-Tema içine (galaxy-bordo/) GİRMEZ. Eklentiler klasörüne (wp-content/plugins/) de girmez.
-
-NASIL YÜKLEYECEĞİM?
-Seçenek 1 (önerilen, uğraşmazsın): WordPress panelinden Galaxy Bordo temasını v1.31.0'a güncelle.
-Tema bu dosyayı otomatik olarak mu-plugins klasörüne kopyalar. Elle hiçbir şey yapmana gerek yok.
-
-Seçenek 2 (elle): Hosting panelinde Dosya Yöneticisi'ni aç, sitenin ana klasöründe
-wp-content/mu-plugins/ klasörüne gir, bu dosyayı oraya yükle.
-Klasör yoksa mu-plugins adında yeni klasör aç.
-
-KONTROL: WordPress paneli > Görünüm > Yönetim paneli içinde "Güvenlik (mu-plugin): Aktif" görmelisin.
-
-NOT: Yetkili yapay zeka / API / Jetpack bağlantılarına bu güvenlik karışmaz, onları kilitlemez.
+Yetkili yapay zeka / API / Jetpack baglantilarina iki katman da karismaz.

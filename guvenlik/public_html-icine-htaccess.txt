@@ -1,0 +1,68 @@
+# ============================================================
+# Galaxy Bordo - SUNUCU GUVENLIGI (.htaccess)
+# Bu dosya public_html KOKUNE girer (wp-config.php ile ayni katman).
+# WordPress'i de, sitenin tamamini da sunucu katmaninda korur.
+#
+# KULLANIM:
+# - public_html icinde .htaccess YOKSA: bu dosyayi .htaccess adiyla koy.
+# - public_html icinde .htaccess VARSA: bu dosyadaki "# BASLA SUNUCU
+#   GUVENLIK" ile "# BITIR SUNUCU GUVENLIK" arasindaki bolumu kopyala,
+#   mevcut .htaccess'in EN USTUNE yapistir. Dosyanin tamamini ustune yazma!
+#
+# Not: Bu sunucu (Apache/LiteSpeed) icindir. Nginx ise bu dosyayi gormez.
+# Jetpack / REST API / yapay zeka baglantilari burada ENGELLENMEZ.
+# ============================================================
+
+# BASLA SUNUCU GUVENLIK
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Yazar kesfi engeli (?author=123 taramasi)
+RewriteCond %{QUERY_STRING} (^|&)author=[0-9]+(&|$)
+RewriteRule .* - [R=302,L]
+
+# Hassas dosyalar: dogrudan erisim yasak
+RewriteRule ^wp-config\.php$ - [F,L]
+RewriteRule ^readme\.html$ - [F,L]
+RewriteRule ^license\.txt$ - [F,L]
+RewriteRule ^\.env(\..*)?$ - [F,L]
+RewriteRule ^debug\.log$ - [F,L]
+RewriteRule ^\.git(/|$) - [F,L]
+
+# Yuklenen dosyalarda PHP calistirma yasak (uploads/cache icine script atilamaz)
+RewriteRule ^wp-content/uploads/.*\.php$ - [F,L]
+RewriteRule ^wp-content/cache/.*\.php$ - [F,L]
+RewriteRule ^wp-content/backups?/.*\.php$ - [F,L]
+</IfModule>
+
+# Hassas dosyalari ikinci kez kilitle
+<FilesMatch "(^\.ht|wp-config\.php|debug\.log|readme\.html|\.env)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Guvenlik basliklari
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+# BITIR SUNUCU GUVENLIK
+
+# BEGIN WordPress
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+# END WordPress
