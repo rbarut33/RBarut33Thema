@@ -1,123 +1,48 @@
-<!doctype html>
+<?php
+/**
+ * Üst bilgi: yıldızlı arka plan, başlık çubuğu (logo, arama, sohbet/bildirim
+ * düğmeleri, profil karesi) ve sayfa iskeleti.
+ */
+if (!defined('ABSPATH')) exit;
+?><!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
 <meta charset="<?php bloginfo('charset'); ?>">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#fbf4d8">
-<link rel="ard" href="<?php echo esc_url(home_url('/.well-known/ard.json')); ?>">
-<link rel="ai-catalog" href="<?php echo esc_url(home_url('/.well-known/ai-catalog.json')); ?>">
-<?php if (!has_site_icon()): ?><link rel="icon" href="<?php echo esc_url(get_template_directory_uri().'/assets/profil.png'); ?>"><?php endif; ?>
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <?php wp_head(); ?>
 </head>
-<?php $bolum = rb_bolum(); $aktif = rb_aktif_sayfa(); $ben = get_current_user_id(); ?>
-<body <?php body_class(['rb-'.($aktif ?: 'ic'), 'rb-bolum-'.$bolum]); ?>>
-<?php wp_body_open(); ?>
-<header class="rb-ust">
-  <div class="rb-ust-sol">
-    <a class="rb-logo" href="<?php echo esc_url(rb_url($bolum === 'yt' ? 'youtube' : 'web')); ?>"><?php echo rb_logo(); ?></a>
-  </div>
-  <?php
-  /* Arama her bölümde aynı yerde; neyi arayacağı sayfaya göre değişir. */
-  $uye_ara = $aktif === 'panel' && $ben && rb_rutbe($ben) >= 2;
-  $yerinde = ['youtube' => 'Videolarda ara', 'canli' => 'Videolarda ara', 'chat' => 'Sohbette ara', 'mesajlar' => 'Kişi ara'][$aktif] ?? '';
-  ?>
-  <form class="rb-arama" role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>"<?php if ($yerinde) echo ' data-yerinde'; ?>>
-    <?php if ($uye_ara): ?><input type="hidden" name="rb_sayfa" value="panel"><input type="hidden" name="sekme" value="uyeler"><?php endif; ?>
-    <?php $alan = $uye_ara ? 'ara' : 's'; $yazi = $yerinde ?: ($uye_ara ? 'Üye ara' : 'Yazılarda ara'); ?>
-    <input type="search" name="<?php echo $alan; ?>" placeholder="Ara" title="<?php echo esc_attr($yazi); ?>" aria-label="<?php echo esc_attr($yazi); ?>" value="<?php echo esc_attr($uye_ara ? sanitize_text_field(wp_unslash($_GET['ara'] ?? '')) : get_search_query(false)); ?>">
-    <button type="submit" aria-label="Ara"><?php echo rb_ikon('ara'); ?></button>
-  </form>
-  <div class="rb-ust-sag">
-    <a class="rb-yuvarlak" href="<?php echo esc_url(rb_url('chat')); ?>" title="Sohbet" aria-label="Sohbet"><?php echo rb_ikon('sohbet'); ?></a>
-    <?php if ($ben): ?>
-    <details class="rb-zil-panel" id="rb-zil"><summary class="rb-yuvarlak" aria-label="Bildirimler"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22a2.5 2.5 0 002.5-2.5h-5A2.5 2.5 0 0012 22zm7-6v-5a7 7 0 00-5.5-6.8V3a1.5 1.5 0 00-3 0v1.2A7 7 0 005 11v5l-2 2v1h18v-1z"/></svg><em class="rb-sayac" hidden></em></summary><div><b>Bildirimler</b><ul></ul></div></details>
-    <button type="button" class="rb-profil-tetik" id="rb-menu-btn" aria-label="Menüyü aç" aria-expanded="false">
-      <span class="rb-avatar-durum"><?php echo rb_avatar_img(rb_foto($ben)); ?><?php echo rb_durum_html($ben); ?></span>
-    </button>
-    <?php else: ?>
-    <button type="button" class="rb-profil-tetik" id="rb-menu-btn" aria-label="Menüyü aç" aria-expanded="false">
-      <span class="rb-avatar-durum"><?php echo rb_avatar_img(rb_foto(0)); ?></span>
-    </button>
-    <?php endif; ?>
-  </div>
-</header>
-<?php
-/* Ana içerik ve topluluk bölümleri: her bağlantı mevcut gerçek şablonuna gider. */
-$rb_menu = [
-  ['web', 'liste', 'İçindekiler'],
-  ['arsiv', 'etiket', 'Kategoriler'],
-  ['chat', 'sohbet', 'Sohbet'],
-  ['youtube', 'oynat', 'YouTube videoları'],
-  ['canli', 'canli', 'Canlı yayın'],
-];
-$rb_yasal_sayfalar = ['kvkk' => [], 'cerez' => [], 'kullanim' => []];
-$rb_diger_sayfalar = [];
-$rb_sayfalar = get_pages(['post_status' => 'publish', 'sort_column' => 'menu_order,post_title', 'sort_order' => 'ASC']);
-foreach ($rb_sayfalar as $rb_sayfa_obj) {
-    if ((int) $rb_sayfa_obj->ID === (int) get_option('page_on_front')) continue;
-    $rb_kimlik = sanitize_title($rb_sayfa_obj->post_name.' '.$rb_sayfa_obj->post_title);
-    $rb_eslesme = '';
-    foreach ([
-        'kvkk' => ['kvkk', 'gizlilik', 'privacy', 'kisisel-verilerin-korunmasi'],
-        'cerez' => ['cerez', 'cookie'],
-        'kullanim' => ['kullanim', 'kosullar', 'terms'],
-    ] as $rb_tur => $rb_anahtarlar) {
-        foreach ($rb_anahtarlar as $rb_anahtar) {
-            if (strpos($rb_kimlik, $rb_anahtar) !== false) { $rb_eslesme = $rb_tur; break 2; }
+<body <?php body_class(); ?>>
+<canvas id="yildizlar" aria-hidden="true"></canvas>
+<div class="govde">
+  <div class="bas-ve-kollar">
+
+    <!-- BAŞ -->
+    <header class="bas">
+      <a class="logo" href="<?php echo esc_url(home_url('/')); ?>"><?php
+        $rb_logo_gorsel = get_theme_mod('rb_logo_gorsel', '');
+        // Özelleştir'de temanın eski (kırpık) logo dosyaları yazılıysa onlar da yok sayılır.
+        if (!$rb_logo_gorsel || preg_match('#galaxy-bordo[^/]*/assets/img/logo(-wide|-kucuk)?\.png#', $rb_logo_gorsel)) {
+            $rb_logo_gorsel = get_template_directory_uri() . '/assets/img/logo-tam.png?v=' . RB_THEME_VERSION;
         }
-    }
-    if ($rb_eslesme) $rb_yasal_sayfalar[$rb_eslesme][] = $rb_sayfa_obj;
-    else $rb_diger_sayfalar[] = $rb_sayfa_obj;
-}
-?>
-<aside class="rb-yan" id="rb-sidebar" aria-label="Ana menü">
-  <nav class="rb-yan-icerik">
-    <?php foreach ($rb_menu as $o): ?>
-      <a class="<?php echo $aktif === $o[0] ? 'secili' : ''; ?>" href="<?php echo esc_url(rb_url($o[0])); ?>"><?php echo rb_ikon($o[1]); ?><span><?php echo esc_html($o[2]); ?></span></a>
-    <?php endforeach; ?>
-
-    <div class="rb-grup rb-yan-sosyal">
-      <h4>Sosyal medya</h4>
-      <div class="rb-platform-liste"><?php echo rb_platformlar(['yt']); ?></div>
-    </div>
-
-    <?php if ($ben): ?>
-      <div class="rb-grup"><h4>Hesap</h4>
-        <a class="<?php echo $aktif === 'panel' ? 'secili' : ''; ?>" href="<?php echo esc_url(rb_url('panel')); ?>"><?php echo rb_ikon('kisi'); ?><span>Profilim</span></a>
-        <a class="<?php echo $aktif === 'arkadaslar' ? 'secili' : ''; ?>" href="<?php echo esc_url(rb_url('arkadaslar')); ?>"><?php echo rb_ikon('kisi'); ?><span>Arkadaşlar</span></a>
-        <a class="<?php echo $aktif === 'mesajlar' ? 'secili' : ''; ?>" href="<?php echo esc_url(rb_url('mesajlar')); ?>"><?php echo rb_ikon('posta'); ?><span>Özel mesajlar</span></a>
-        <a class="<?php echo $aktif === 'engellenenler' ? 'secili' : ''; ?>" href="<?php echo esc_url(rb_url('engellenenler')); ?>"><?php echo rb_ikon('kisi'); ?><span>Engellenenler</span></a>
-        <?php if (current_user_can('edit_posts')): ?><a class="<?php echo $aktif === 'istatistik' ? 'secili' : ''; ?>" href="<?php echo esc_url(rb_url('istatistik')); ?>"><?php echo rb_ikon('liste'); ?><span>İstatistikler</span></a><?php endif; ?>
-        <?php if (rb_rutbe($ben) >= 2): ?><a href="<?php echo esc_url(add_query_arg('sekme', 'uyeler', rb_url('panel'))); ?>"><?php echo rb_ikon('yazi'); ?><span>Yönetim paneli</span></a><?php endif; ?>
-        <?php if (current_user_can('manage_options')): ?><a href="<?php echo esc_url(admin_url()); ?>"><?php echo rb_ikon('menu'); ?><span>WordPress paneli</span></a><?php endif; ?>
-        <a href="<?php echo esc_url(wp_logout_url(rb_url('web'))); ?>"><?php echo rb_ikon('kisi'); ?><span>Güvenli çıkış</span></a>
+        echo '<img src="' . esc_url($rb_logo_gorsel) . '" alt="' . esc_attr(get_bloginfo('name')) . '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'\';" loading="lazy">';
+        echo '<span style="display:none">' . esc_html(get_theme_mod('rb_logo_yazi', 'LOGO')) . '</span>';
+      ?></a>
+      <form class="arama" role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>">
+        <input type="search" name="s" placeholder="Ara" aria-label="Ara" value="<?php echo esc_attr(get_search_query()); ?>">
+      </form>
+      <div class="bas-sag">
+        <?php if (is_user_logged_in()) : ?>
+        <a class="ikon" href="<?php echo esc_url(rb_sayfa_url('sohbet')); ?>" aria-label="Sohbet"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></a>
+        <a class="ikon zil" href="<?php echo esc_url(rb_sayfa_url('bildirim')); ?>" aria-label="Bildirim"><span class="zil-simge"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><?php if (is_user_logged_in()) : ?><span class="zil-badge" data-rozet="bildirimler"<?php echo rb_okunmamis_bildirim(get_current_user_id()) ? '' : ' style="display:none"'; ?>><?php echo (int) rb_okunmamis_bildirim(get_current_user_id()); ?></span><?php endif; ?></span></a>
+        <?php endif; ?>
+        <?php if (is_user_logged_in()) : ?>
+          <a class="profil-kare" href="<?php echo esc_url(rb_sayfa_url('profil')); ?>" id="profilBtn" aria-label="Profilin"><?php
+            // Profil fotoğrafı: özel fotoğraf varsa o, yoksa rol bazlı varsayılan;
+            // kırık dosyada onerror ile profil.png'ye düşer (boş kare görünmez).
+            echo rb_avatar_img(get_current_user_id(), 40);
+          ?><span class="nokta<?php echo rb_cevrimici(get_current_user_id()) ? '' : ' cevrimdisi'; ?>" id="durumNokta"></span></a>
+        <?php else : ?>
+          <button class="profil-kare hamburger-btn" type="button" id="profilBtn" aria-label="Menü" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <?php endif; ?>
       </div>
-    <?php else: ?>
-      <div class="rb-grup"><h4>Üyelik</h4>
-        <a href="<?php echo esc_url(rb_url('giris')); ?>"><?php echo rb_ikon('kisi'); ?><span>Giriş yap / Üye ol</span></a>
-        <a href="<?php echo esc_url(add_query_arg('islem', 'kayit', rb_url('giris'))); ?>"><?php echo rb_ikon('yazi'); ?><span>Üyelik oluştur</span></a>
-        <a href="<?php echo esc_url(rb_url('arkadaslar')); ?>"><?php echo rb_ikon('kisi'); ?><span>Arkadaşlar</span></a>
-        <a href="<?php echo esc_url(rb_url('mesajlar')); ?>"><?php echo rb_ikon('posta'); ?><span>Özel mesajlar</span></a>
-      </div>
-    <?php endif; ?>
-
-    <?php if (array_filter($rb_yasal_sayfalar)): ?>
-      <div class="rb-grup"><h4>Bilgilendirme ve yasal metinler</h4>
-        <?php foreach ($rb_yasal_sayfalar as $rb_tur => $rb_liste): foreach ($rb_liste as $rb_sayfa_obj): ?>
-          <a class="<?php echo is_page($rb_sayfa_obj->ID) ? 'secili' : ''; ?>" href="<?php echo esc_url(get_permalink($rb_sayfa_obj)); ?>"><?php echo rb_ikon('yazi'); ?><span><?php echo esc_html(get_the_title($rb_sayfa_obj)); ?></span></a>
-        <?php endforeach; endforeach; ?>
-      </div>
-    <?php endif; ?>
-
-    <?php if ($rb_diger_sayfalar): ?>
-      <div class="rb-grup"><h4>Diğer sayfalar</h4>
-        <?php foreach ($rb_diger_sayfalar as $rb_sayfa_obj): ?>
-          <a class="<?php echo is_page($rb_sayfa_obj->ID) ? 'secili' : ''; ?>" href="<?php echo esc_url(get_permalink($rb_sayfa_obj)); ?>"><?php echo rb_ikon('yazi'); ?><span><?php echo esc_html(get_the_title($rb_sayfa_obj)); ?></span></a>
-        <?php endforeach; ?>
-      </div>
-    <?php endif; ?>
-  </nav>
-</aside>
-<div id="rb-perde" hidden></div>
-<main class="rb-ana">
+    </header>

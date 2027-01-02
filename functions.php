@@ -1,128 +1,273 @@
 <?php
+/**
+ * RBarut33 teması — ana işlev dosyası.
+ * Tasarım özgün HTML önizlemeden birebir alınmıştır; tüm veri WordPress'ten çekilir.
+ */
 if (!defined('ABSPATH')) exit;
-define('RB_VERSION', '6.24.215');
-require get_template_directory().'/inc/ayarlar.php';
-require get_template_directory().'/inc/social-meta.php';
-require get_template_directory().'/inc/agentic.php';
-require get_template_directory().'/inc/app-install.php';
-require get_template_directory().'/inc/youtube.php';
-require get_template_directory().'/inc/platform.php';
-require get_template_directory().'/inc/foto.php';
-require get_template_directory().'/inc/yetki.php';
-require get_template_directory().'/inc/sohbet.php';
-require get_template_directory().'/inc/gorunum.php';
-require get_template_directory().'/inc/oy.php';
-require get_template_directory().'/inc/sosyal.php';
-require get_template_directory().'/inc/bolum.php';
-require get_template_directory().'/inc/giris.php';
-require get_template_directory().'/inc/kayit.php';
-require get_template_directory().'/inc/ceviri.php';
-require get_template_directory().'/inc/duzenle.php';
-require get_template_directory().'/inc/profil.php';
-require get_template_directory().'/inc/arkadaslik.php';
-require get_template_directory().'/inc/davet.php';
-require get_template_directory().'/inc/etiket.php';
-require get_template_directory().'/inc/takip.php';
-require get_template_directory().'/inc/yayin-bildirimi.php';
-require get_template_directory().'/inc/update-checker.php';
 
+define('RB_THEME_VERSION', '1.27.0');
+define('RB_THEME_DIR', get_template_directory());
+
+require_once RB_THEME_DIR . '/inc/helpers.php';
+require_once RB_THEME_DIR . '/inc/customizer.php';
+require_once RB_THEME_DIR . '/inc/auth.php';
+require_once RB_THEME_DIR . '/inc/ek-eposta.php';
+require_once RB_THEME_DIR . '/inc/odalar.php';
+require_once RB_THEME_DIR . '/inc/paylasim.php';
+require_once RB_THEME_DIR . '/inc/istatistik.php';
+require_once RB_THEME_DIR . '/inc/kadi-degistir.php';
+require_once RB_THEME_DIR . '/inc/otp.php';
+require_once RB_THEME_DIR . '/inc/etiket.php';
+require_once RB_THEME_DIR . '/inc/kullanici-adi.php';
+require_once RB_THEME_DIR . '/inc/zil.php';
+require_once RB_THEME_DIR . '/inc/profil-kart.php';
+require_once RB_THEME_DIR . '/inc/ajax.php';
+require_once RB_THEME_DIR . '/inc/chat.php';
+require_once RB_THEME_DIR . '/inc/ek.php';
+require_once RB_THEME_DIR . '/inc/worker.php';
+require_once RB_THEME_DIR . '/inc/canli.php';
+require_once RB_THEME_DIR . '/inc/davet.php';
+require_once RB_THEME_DIR . '/inc/arama.php';
+require_once RB_THEME_DIR . '/inc/pwa.php';
+require_once RB_THEME_DIR . '/inc/sosyal-ayarlar.php';
+require_once RB_THEME_DIR . '/inc/avatar-kirpma.php';
+require_once RB_THEME_DIR . '/inc/misafir.php';
+require_once RB_THEME_DIR . '/inc/guncelleme.php';
+
+/* WordPress üst yönetim çubuğu sitede kimseye gösterilmez (kullanıcılar görmez). */
+add_filter('show_admin_bar', '__return_false');
+
+/* Admin çubuğu show_admin_bar filtresiyle tamamen gizlendiği için kaydırma gerekmez. */
+
+/* ------------------------------------------------- Gerekli sayfaları otomatik oluştur */
+/**
+ * Tema etkinleşince (ve sürüm değişince) gerekli sayfaları şablonlarıyla oluşturur.
+ * Böylece Sohbet / Mesajlar / Profil gibi bölümlerin bağlantıları her zaman çalışır;
+ * kullanıcı ayrıca sayfa oluşturmak zorunda kalmaz.
+ */
+function rb_gerekli_sayfalar_olustur() {
+    $sayfalar = array(
+        'sohbet'           => array('Sohbet', 'page-sohbet.php'),
+        'mesajlar'         => array('Mesajlar', 'page-mesajlar.php'),
+        'profil'           => array('Profil', 'page-profil.php'),
+        'bildirim'         => array('Bildirimler', 'page-bildirim.php'),
+        'ayarlar'          => array('Ayarlar', 'page-ayarlar.php'),
+        'youtube'          => array('YouTube', 'page-youtube.php'),
+        'canli'            => array('Canlı Yayın', 'page-canli.php'),
+        'facebook'         => array('Facebook', 'page-facebook.php'),
+        'twitch'           => array('Twitch', 'page-platform-profil.php'),
+        'kick'             => array('Kick', 'page-platform-profil.php'),
+        'instagram'        => array('Instagram', 'page-platform-profil.php'),
+        'tiktok'           => array('TikTok', 'page-platform-profil.php'),
+        'platformlar'      => array('Platformlar', 'page-platformlar.php'),
+        'destekle'         => array('Destekle', 'page.php'),
+        'hakkinda'         => array('Hakkında', 'page.php'),
+        'iletisim'         => array('İletişim', 'page.php'),
+        'gizlilik'         => array('Gizlilik Şartları', 'page.php'),
+        'kullanim-sartlari' => array('Kullanım Şartları', 'page.php'),
+    );
+    foreach ($sayfalar as $slug => $bilgi) {
+        $mevcut = get_page_by_path($slug);
+        if ($mevcut) {
+            // Sayfa var ama şablonu yoksa/yanlışsa düzelt (boş sayfa açılmaz).
+            if (get_post_meta($mevcut->ID, '_wp_page_template', true) !== $bilgi[1]) {
+                update_post_meta($mevcut->ID, '_wp_page_template', $bilgi[1]);
+            }
+            if ($mevcut->post_status !== 'publish') {
+                wp_update_post(array('ID' => $mevcut->ID, 'post_status' => 'publish'));
+            }
+            continue;
+        }
+        $id = wp_insert_post(array(
+            'post_title'   => $bilgi[0],
+            'post_name'    => $slug,
+            'post_status'  => 'publish',
+            'post_type'    => 'page',
+            'post_content' => '',
+        ), true);
+        if (!is_wp_error($id) && $id) {
+            update_post_meta($id, '_wp_page_template', $bilgi[1]);
+        }
+    }
+}
+add_action('after_switch_theme', 'rb_gerekli_sayfalar_olustur');
+
+/* Sürüm değiştiğinde (tema güncellenince) sayfaları ve sohbet tablolarını yeniden kur.
+   Böylece kullanıcı temayı güncelleyince hiçbir bölüm kaybolmaz. */
+add_action('init', function () {
+    $kurulu = get_option('rb_galaxy_surumu', '');
+    if ($kurulu === RB_THEME_VERSION) return;
+    rb_gerekli_sayfalar_olustur();
+    if (function_exists('rb_chat_tablolari_olustur')) rb_chat_tablolari_olustur();
+    // v1.8: yönetici onayı kaldırıldı. Eski "onay bekliyor" kullanıcıları
+    // toplu olarak onaylı yapılır; kayıt yalnızca e-posta doğrulamasıyla açılır.
+    $eski = get_users(array(
+        'meta_key'   => 'rb_onay_durumu',
+        'meta_value' => 'bekliyor',
+        'fields'     => 'ID',
+        'number'     => -1,
+    ));
+    foreach ($eski as $rb_uid) {
+        update_user_meta($rb_uid, 'rb_onay_durumu', 'onayli');
+    }
+    // Worker sayısı eskiyse önbelleği yenile (sayılar Worker'dan güncel gelsin).
+    delete_transient('rb_worker_data');
+    update_option('rb_galaxy_surumu', RB_THEME_VERSION, false);
+});
+
+/* ------------------------------------------------------------------ Kurulum */
 add_action('after_setup_theme', function () {
     add_theme_support('title-tag');
     add_theme_support('post-thumbnails');
     add_theme_support('automatic-feed-links');
-    add_theme_support('html5', ['comment-list', 'comment-form', 'search-form', 'gallery', 'caption', 'style', 'script']);
+    add_theme_support('html5', array('search-form', 'comment-form', 'comment-list'));
+    add_image_size('rb-kart', 640, 360, true);
+
+    register_nav_menus(array(
+        'sag-menu' => 'Sağ menü (içindekiler altı bağlantılar) — boş bırakılırsa varsayılan bağlantılar görünür',
+    ));
+
+    // Asistan rolü: onay, mesaj/yorum silme, susturma yetkileri (bkz. inc/ajax.php)
+    if (!get_role('asistan')) {
+        add_role('asistan', 'Asistan', array(
+            'read'             => true,
+            'upload_files'     => false,
+            'moderate_comments' => true,
+            'edit_posts'       => false,
+        ));
+    }
 });
 
-add_filter('body_class', function ($c) { $c[] = 'rb-tema'; return $c; });
-
+/* ------------------------------------------------------- CSS ve JS dosyaları */
 add_action('wp_enqueue_scripts', function () {
-    $u = get_template_directory_uri();
-    wp_enqueue_style('rb', get_stylesheet_uri(), [], RB_VERSION);
-    wp_enqueue_script('rb-app', $u.'/assets/app.js', [], RB_VERSION, true);
-    wp_localize_script('rb-app', 'RB_SITE', ['oy' => esc_url_raw(add_query_arg('rest_route', '/rb/v1/oy/', home_url('/'))), 'begen' => esc_url_raw(add_query_arg('rest_route', '/rb/v1/begen/', home_url('/'))), 'nonce' => is_user_logged_in() ? wp_create_nonce('wp_rest') : '', 'giris' => esc_url_raw(wp_login_url()), 'api' => esc_url_raw(add_query_arg('rest_route', '/rb/v1/', home_url('/'))), 'yazilar' => esc_url_raw(add_query_arg('rest_route', '/wp/v2/posts', home_url('/'))), 'ana' => esc_url_raw(home_url('/')), 'dil' => is_user_logged_in() ? (string) get_user_meta(get_current_user_id(), 'rb_dil', true) : '']);
-    wp_enqueue_script('rb-liste', $u.'/assets/liste.js', ['rb-app'], RB_VERSION, true);
-    wp_register_script('rb-sohbet', $u.'/assets/sohbet.js', [], RB_VERSION, true);
-    if (is_singular() && comments_open()) wp_enqueue_script('comment-reply');
-});
+    wp_enqueue_style('rbarut33', get_stylesheet_uri(), array(), RB_THEME_VERSION);
+    wp_enqueue_script('rb-qr', get_template_directory_uri() . '/assets/js/qrcode.js', array(), RB_THEME_VERSION, true);
+    wp_enqueue_script('rbarut33', get_template_directory_uri() . '/assets/js/tema.js', array('rb-qr'), RB_THEME_VERSION, true);
 
-function rb_url($s) {
-    /* Her sunucuda açılsın diye sorgu adresi (/?rb_sayfa=chat). */
-    return add_query_arg('rb_sayfa', $s, home_url('/'));
-}
+    $rb_data = array(
+        'ajaxUrl'  => admin_url('admin-ajax.php'),
+        'nonce'    => wp_create_nonce('rb_nonce'),
+        'otpNonce' => wp_create_nonce('rb_otp'),
+        'girisli'  => is_user_logged_in(),
+        'sohbetUrl' => rb_sayfa_url('sohbet'),
+        'mesajlarUrl' => rb_sayfa_url('mesajlar'),
+        'profilUrl' => rb_sayfa_url('profil'),
+        'ayarlarUrl' => rb_sayfa_url('ayarlar'),
+        'veriTasarruf' => function_exists('rb_veri_tasarruf_acik') ? rb_veri_tasarruf_acik() : false,
+        'swUrl' => function_exists('rb_pwa_url') ? rb_pwa_url('sw') : '',
+        'temaUrl' => get_template_directory_uri(),
+        'homeUrl'  => home_url('/'),
+    );
+    wp_localize_script('rbarut33', 'rbAyar', $rb_data);
+    // Eski önizleme betiklerinin beklediği köprüler:
+    wp_add_inline_script('rbarut33', 'window.wpNonce=' . wp_json_encode(wp_create_nonce('rb_nonce')) . ';window.wpGirisli=' . (is_user_logged_in() ? 'true' : 'false') . ';', 'before');
 
-add_action('init', function () {
-    add_rewrite_rule('^(web|chat|youtube|canli|facebook|panel|mesajlar|arkadaslar|engellenenler|uye|istatistik|arsiv|rastgele|giris|hata)/?$', 'index.php?rb_sayfa=$matches[1]', 'top');
-    add_rewrite_rule('^web/page/([0-9]+)/?$', 'index.php?rb_sayfa=web&paged=$matches[1]', 'top');
-    if (get_option('rb_kural_v') !== RB_VERSION) {
-        flush_rewrite_rules(false);
-        update_option('rb_kural_v', RB_VERSION);
+    // Bildirim yoklaması (eski depo bildirim.js mantığı)
+    if (is_user_logged_in()) {
+        wp_enqueue_script('rb-bildirim', get_template_directory_uri() . '/assets/js/bildirim.js', array(), RB_THEME_VERSION, true);
+        wp_localize_script('rb-bildirim', 'RB_BILDIRIM', array(
+            'api'       => esc_url_raw(rest_url('rb/v1/durum')),
+            'nonce'     => wp_create_nonce('wp_rest'),
+            'ben'       => get_current_user_id(),
+            'canliUrl'  => rb_sayfa_url('canli'),
+            'mesajUrl'  => rb_sayfa_url('mesajlar'),
+        ));
     }
 });
-add_action('after_switch_theme', function () { delete_option('rb_kural_v'); });
-add_filter('query_vars', function ($v) { $v[] = 'rb_sayfa'; return $v; });
-add_filter('excerpt_length', function () { return 18; });
-add_filter('excerpt_more', function () { return '…'; });
 
-function rb_dis_kaynak() {
-    $host = isset($_SERVER['HTTP_REFERER']) ? wp_parse_url(esc_url_raw(wp_unslash($_SERVER['HTTP_REFERER'])), PHP_URL_HOST) : '';
-    return ($host && $host !== wp_parse_url(home_url(), PHP_URL_HOST)) ? $host : '';
-}
-function rb_youtubedan_mi() {
-    /* Yalnızca bilerek paylaşılan /?kaynak=youtube bağlantısı sohbeti açar; yönlendiren siteye bakılmaz. */
-    return get_theme_mod('rb_yon_youtube', 1) && isset($_GET['kaynak']) && $_GET['kaynak'] === 'youtube';
-}
+/* ------------------------------------------------------------- Gövde sınıfı */
+add_filter('body_class', function ($classes) {
+    if (!is_user_logged_in()) $classes[] = 'misafir';
+    if (is_page('sohbet')) $classes[] = 'sohbet-acik';
+    return $classes;
+});
 
+/* ------------------------------------------------------------------ Sayfalar */
+add_filter('template_include', function ($template) {
+    // Şifre belirleme / e-posta onay bağlantıları: ?rb=... ile gelinirse özel şablon
+    if (isset($_GET['rb']) && in_array($_GET['rb'], array('sifre-belirle', 'eposta-onayla'), true)) {
+        $ozel = locate_template('page-rbarut-ozel.php');
+        if ($ozel) return $ozel;
+    }
+    return $template;
+});
+
+/* ------------------------------------------------------- Bakım modu kontrolü */
 add_action('template_redirect', function () {
-    if (is_admin() || wp_doing_ajax() || is_feed() || is_robots()) return;
-    $s = get_query_var('rb_sayfa');
-    if (!$s && isset($_GET['chat'])) $s = 'chat';
-    if (!$s && isset($_GET['web'])) $s = 'web';
+    if (!get_option('rb_bakim_aktif')) return;
+    if (is_admin() || current_user_can('manage_options')) return;
+    if ($GLOBALS['pagenow'] === 'wp-login.php') return;
+    if (isset($_GET['rb']) && $_GET['rb'] === 'sifre-belirle') return;
 
-    /* Hata sayfası: aynı tasarım /hata adresinde ve 404 şablonunda kullanılır. */
-    if ($s === 'hata') {
-        $kod = sanitize_key(wp_unslash($_GET['neden'] ?? 'bilinmiyor'));
-        $kodlar = ['feed'=>502, 'ag'=>0, 'sunucu'=>503, 'yasak'=>403, '404'=>404, '500'=>500, '502'=>502, '503'=>503, '504'=>504];
-        $durum = $kodlar[$kod] ?? 500;
-        if ($durum > 0) status_header($durum);
-        nocache_headers();
-        get_header();
-        include get_template_directory().'/pages/hata.php';
-        get_footer();
-        exit;
-    }
-
-    $anasayfa = !$s && is_front_page() && !is_search() && !is_paged();
-
-    if ($anasayfa) {
-        $adres = get_theme_mod('rb_yon_adres');
-        if (get_theme_mod('rb_yon_diger') && $adres && rb_dis_kaynak() && !rb_youtubedan_mi()) {
-            wp_redirect(esc_url_raw($adres));
-            exit;
-        }
-        $s = rb_youtubedan_mi() ? 'chat' : 'giris';
-    }
-
-    if ($s === 'rastgele' && !get_theme_mod('rb_bakim_web')) rb_rastgele_git();
-    $sohbet = in_array($s, ['chat', 'canli', 'panel', 'mesajlar'], true);
-    if ($s === 'giris') {
-        nocache_headers();
-        if (is_user_logged_in()) { wp_safe_redirect(rb_giris_donus()); exit; }
-        status_header(200);
-        include get_template_directory().'/views/giris.php';
-        exit;
-    }
-    if (get_theme_mod($sohbet ? 'rb_bakim_chat' : 'rb_bakim_web') && !current_user_can('manage_options')) {
+    $bakim = locate_template('page-bakim.php');
+    if ($bakim) {
         status_header(503);
-        nocache_headers();
-        include get_template_directory().'/views/bakim.php';
+        include $bakim;
         exit;
     }
+});
 
-    $gorunum = ['chat' => 'sohbet', 'canli' => 'canli', 'youtube' => 'youtube', 'facebook' => 'facebook', 'panel' => 'panel', 'mesajlar' => 'mesajlar', 'arkadaslar' => 'arkadaslar', 'istatistik' => 'istatistik', 'arsiv' => 'arsiv', 'engellenenler' => 'engellenenler', 'uye' => 'uye'];
-    if (isset($gorunum[$s])) {
-        if ($sohbet || $s === 'arkadaslar' || in_array($s, ['istatistik', 'engellenenler', 'uye'], true)) nocache_headers();
-        status_header(200);
-        include get_template_directory().'/views/'.$gorunum[$s].'.php';
-        exit;
+/* ------------------------------------------------------ Yazı görüntülenme sayısı */
+add_action('wp', function () {
+    if (is_singular('post') && !is_admin()) {
+        $id = get_queried_object_id();
+        if ($id && !current_user_can('edit_post', $id)) {
+            $gor = (int) get_post_meta($id, '_rb_goruntuleme', true);
+            update_post_meta($id, '_rb_goruntuleme', $gor + 1);
+        }
     }
-}, 1);
+});
+
+/* ------------------------------------------------------------ Avatar filtresi */
+add_filter('get_avatar', function ($avatar, $id_or_email, $size, $args = array()) {
+    $uid = 0;
+    if (is_numeric($id_or_email)) $uid = (int) $id_or_email;
+    elseif ($id_or_email instanceof WP_User) $uid = $id_or_email->ID;
+    elseif (is_string($id_or_email) && is_email($id_or_email)) {
+        $u = get_user_by('email', $id_or_email);
+        if ($u) $uid = $u->ID;
+    }
+    if ($uid) {
+        // onerror: özel fotoğraf dosyası silinmişse/kırıkse varsayılan avatar görünür
+        $fallback = get_template_directory_uri() . '/assets/img/avatar.png';
+        $hata = ' onerror="this.onerror=null;this.src=\'' . esc_url($fallback) . '\'"';
+        $ozel = get_user_meta($uid, 'rb_avatar', true);
+        if ($ozel) {
+            return '<img alt="" src="' . esc_url($ozel) . '" class="avatar avatar-' . (int) $size . ' photo" height="' . (int) $size . '" width="' . (int) $size . '" loading="lazy"' . $hata . '>';
+        }
+        // Özel fotoğrafı olmayanlarda eski depodaki varsayılan avatarlar:
+        // yönetici kanal fotoğrafı, yazar/yetkili yazar avatarı, üye standart avatar.
+        $u = get_userdata($uid);
+        $varsayilan = '';
+        if ($u && in_array('administrator', (array) $u->roles, true) && function_exists('rb_kanal_foto')) {
+            $varsayilan = rb_kanal_foto();
+        } elseif ($u && (user_can($uid, 'edit_posts') || in_array('asistan', (array) $u->roles, true))) {
+            $varsayilan = get_template_directory_uri() . '/assets/img/avatar-yazar.png';
+        } else {
+            $varsayilan = get_template_directory_uri() . '/assets/img/avatar.png';
+        }
+        if ($varsayilan) {
+            return '<img alt="" src="' . esc_url($varsayilan) . '" class="avatar avatar-' . (int) $size . ' photo" height="' . (int) $size . '" width="' . (int) $size . '" loading="lazy"' . $hata . '>';
+        }
+    }
+    return $avatar;
+}, 10, 4);
+
+/* Varsayılan avatar listesine tema avatarları (Kullanıcılar > Ayarlar'da seçilebilir) */
+add_filter('avatar_defaults', function ($varsayilanlar) {
+    $base = get_template_directory_uri() . '/assets/img/';
+    $varsayilanlar[$base . 'avatar.png'] = 'Galaxy Bordo — Üye avatarı';
+    $varsayilanlar[$base . 'avatar-yazar.png'] = 'Galaxy Bordo — Yazar avatarı';
+    $varsayilanlar[$base . 'profil.png'] = 'Galaxy Bordo — Profil görseli';
+    return $varsayilanlar;
+});
+
+/* Yönetim paneli: profilden ayrı, yalnızca yöneticilere açık */
+function rb_yonetim_url() { return add_query_arg('rb_yonetim', 1, home_url('/')); }
+add_action('template_redirect', function () {
+    if (!isset($_GET['rb_yonetim'])) return;
+    if (!current_user_can('manage_options')) { wp_safe_redirect(home_url('/')); exit; }
+    nocache_headers();
+    include get_template_directory() . '/template-parts/yonetim.php';
+    exit;
+});
