@@ -2,7 +2,7 @@
 /**
  * Plugin Name: RBarut33 Hafif Güvenlik
  * Description: Otomatik giriş ve kayıt botlarına karşı hafif koruma. Jetpack, REST API ve MCP bağlantılarını engellemez.
- * Version: 2.0.0
+ * Version: 2.1.0
  * Author: RBarut33
  */
 
@@ -24,13 +24,49 @@ if ( ! function_exists( 'rbarut33_security_aktif' ) ) {
 if ( ! function_exists( 'rbarut33_security_durum' ) ) {
     function rbarut33_security_durum() {
         return array(
-            'surum'    => '2.0.0',
+            'surum'    => '2.1.0',
             'giriskoruma' => true,
             'kayitkoruma' => true,
             'yazar_kesif_korumasi' => true,
             'rest_kullanici_gizle' => true,
+            'yetkili_baglanti_muaf' => true,
+            'not' => 'Yetkili yapay zeka / API / Jetpack baglantilarina hicbir koruma uygulanmaz.',
         );
     }
+}
+
+
+/* ------------------------------------------------------------------ */
+/* 0. Guvenilir baglanti tespiti (yetkili yapay zeka / API / Jetpack)  */
+/*                                                                     */
+/* Bu istekler yetkili baglantilardir; guvenlik bunlara KESINLIKLE      */
+/* karismaz: giris kilidi uygulanmaz, kayit dogrulamasi sorulmaz,      */
+/* kullanici listesi gizlenmez. Yetkili baglanti = dogrulanmis oturum  */
+/* (Application Password / cookie oturumu) veya Jetpack baglantisi.    */
+/* ------------------------------------------------------------------ */
+function rbarut33_security_yetkili_baglanti() {
+    // Dogrulanmis oturum: Application Password, cookie veya token ile giris yapmis istek.
+    if ( function_exists( 'is_user_logged_in' ) && is_user_logged_in() ) {
+        return true;
+    }
+    // Jetpack baglantisi (WP.com uzerinden gelen yetkili istekler).
+    if ( defined( 'JETPACK__API_VERSION' ) || ( isset( $GLOBALS['jetpack'] ) && is_object( $GLOBALS['jetpack'] ) ) ) {
+        return true;
+    }
+    // REST / XML-RPC / admin-ajax gibi makine uclari: oturum yoksa bile kilit uygulanmaz;
+    // buralara girmek zaten ayri kimlik dogrulamasi ister (uygulama parolasi vb.).
+    if ( isset( $_SERVER['REQUEST_URI'] ) ) {
+        $uri = (string) $_SERVER['REQUEST_URI'];
+        if ( false !== strpos( $uri, '/wp-json/' ) || false !== strpos( $uri, 'xmlrpc.php' ) || false !== strpos( $uri, 'admin-ajax.php' ) ) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/* Guvenilir baglantida calisacak hicbir koruma uygulanmaz. */
+function rbarut33_security_atla() {
+    return rbarut33_security_yetkili_baglanti();
 }
 
 /*
@@ -50,6 +86,10 @@ function rbarut33_security_login_key( $type, $ip ) {
 }
 
 function rbarut33_security_check_login_lock( $user, $username, $password ) {
+    // Yetkili yapay zeka / API / Jetpack baglantisina kilit uygulanmaz.
+    if ( rbarut33_security_atla() ) {
+        return $user;
+    }
     // Başarılı kullanıcı nesnesine dokunma; kilitli IP'deki hatalı girişleri de kontrol et.
     if ( $user instanceof WP_User ) {
         return $user;
@@ -77,6 +117,10 @@ function rbarut33_security_check_login_lock( $user, $username, $password ) {
 add_filter( 'authenticate', 'rbarut33_security_check_login_lock', 99, 3 );
 
 function rbarut33_security_record_failed_login( $username, $error = null ) {
+    // Yetkili baglantilarin hatali denemeleri sayaca yazilmaz (yapay zekayi kilitleme).
+    if ( rbarut33_security_atla() ) {
+        return;
+    }
     $ip       = rbarut33_security_client_ip();
     $fail_key = rbarut33_security_login_key( 'fails', $ip );
     $lock_key = rbarut33_security_login_key( 'lock', $ip );
@@ -143,6 +187,10 @@ function rbarut33_security_registration_form_fields() {
 add_action( 'register_form', 'rbarut33_security_registration_form_fields' );
 
 function rbarut33_security_validate_registration( $errors, $sanitized_user_login, $user_email ) {
+    // Yetkili baglanti (yapay zeka / API) ile yapilan kayitta matematik sorulmaz.
+    if ( rbarut33_security_atla() ) {
+        return $errors;
+    }
     $honeypot = isset( $_POST['rb33_registration_website'] )
         ? trim( (string) wp_unslash( $_POST['rb33_registration_website'] ) )
         : '';
@@ -186,6 +234,9 @@ add_filter( 'registration_errors', 'rbarut33_security_validate_registration', 10
 
 /* 3. Kullanıcı numarasıyla yazar keşfini önle; normal sayfaları etkilemez. */
 function rbarut33_security_block_author_enumeration() {
+    if ( rbarut33_security_atla() ) {
+        return;
+    }
     if ( ! is_admin() && isset( $_GET['author'] ) && is_scalar( $_GET['author'] ) && preg_match( '/^[0-9]+$/', (string) wp_unslash( $_GET['author'] ) ) ) {
         wp_safe_redirect( home_url( '/' ), 302 );
         exit;
@@ -195,6 +246,9 @@ add_action( 'template_redirect', 'rbarut33_security_block_author_enumeration', 1
 
 /* Oturum açmamış ziyaretçilere kullanıcı dizinini gösterme; diğer REST uçları açık kalır. */
 function rbarut33_security_hide_rest_users( $endpoints ) {
+    if ( rbarut33_security_atla() ) {
+        return $endpoints;
+    }
     if ( ! is_user_logged_in() ) {
         foreach ( array( '/wp/v2/users', '/wp/v2/users/(?P<id>[\\d]+)' ) as $route ) {
             unset( $endpoints[ $route ] );

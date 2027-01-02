@@ -5,7 +5,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('RB_THEME_VERSION', '1.30.0');
+define('RB_THEME_VERSION', '1.31.0');
 define('RB_THEME_DIR', get_template_directory());
 
 require_once RB_THEME_DIR . '/inc/helpers.php';

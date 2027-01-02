@@ -30,6 +30,7 @@ get_header(); ?>
               <h3>Güvenlik (mu-plugin) <span class="sayac"><?php echo $rb_guv['yuklu'] ? 'aktif ✓' : 'pasif'; ?></span></h3>
               <div class="ozellik-satir"><div>Durum<small><?php echo $rb_guv['yuklu'] ? 'Güvenlik sistemi sunucuda çalışıyor (wp-content/mu-plugins). Tema değişse bile koruma sürer.' : 'Güvenlik mu-plugin yüklü değil. Tema etkinleşince otomatik kurulur; kurulmadıysa klasör yazma iznini kontrol et.'; ?></small></div><div class="dugmeler"><span class="chip<?php echo $rb_guv['yuklu'] ? ' dolu' : ''; ?>"><?php echo $rb_guv['yuklu'] ? 'Aktif' : 'Pasif'; ?></span></div></div>
               <div class="ozellik-satir"><div>Korunanlar<small>Giriş denemesi kilidi (5 hatada 30 dk), kayıt matematik doğrulaması + honeypot, yazar keşfi engeli, misafire REST kullanıcı listesi gizli, sürüm bilgisi gizli</small></div><div class="dugmeler"><span class="chip<?php echo $rb_guv['yuklu'] ? ' dolu' : ''; ?>"><?php echo $rb_guv['yuklu'] ? 'Devrede' : '—'; ?></span></div></div>
+              <div class="ozellik-satir"><div>Yetkili bağlantılar<small>Yapay zeka / API / Jetpack bağlantılarına hiçbir koruma uygulanmaz; kilitlenmezler, matematik sorulmaz, kullanıcı listesi gizlenmez</small></div><div class="dugmeler"><span class="chip dolu">Muaf ✓</span></div></div>
               <?php if (!empty($rb_guv['surum'])) : ?><div class="ozellik-satir"><div>Sürüm<small>Mu-plugin sürümü: <?php echo esc_html($rb_guv['surum']); ?></small></div></div><?php endif; ?>
             </div>
             <div class="ozellik-kutu">

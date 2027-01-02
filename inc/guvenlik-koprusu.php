@@ -39,6 +39,7 @@ function rb_guvenlik_durumu() {
     if (function_exists('rbarut33_security_durum')) {
         $durum['detay'] = rbarut33_security_durum();
     }
+    $durum['yetkili_muaf'] = !empty($durum['detay']['yetkili_baglanti_muaf']);
     return $durum;
 }
 
