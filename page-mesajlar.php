@@ -79,7 +79,7 @@ if ($rb_me) {
         <section class="sayfa" id="sayfa-mesajlar">
           <h2 style="margin:0 0 8px;font-size:18px;font-weight:500">Mesajlar</h2>
           <?php if (!$rb_me) : ?>
-            <p style="padding:12px 4px;font-size:14px">Mesajlarını görmek için <a href="<?php echo esc_url(wp_login_url(get_permalink())); ?>">giriş yap</a>.</p>
+            <p style="padding:12px 4px;font-size:14px">Mesajlarını görmek için <a href="<?php echo esc_url(add_query_arg('don', urlencode(get_permalink()), rb_sayfa_url('giris'))); ?>">giriş yap</a>.</p>
           <?php else : ?>
 
           <!-- Mobilde üstte her zaman görünen konuşma listesi düğmesi -->

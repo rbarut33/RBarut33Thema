@@ -34,7 +34,7 @@ if ($rb_me) {
             <button class="dugme" type="button" id="bildirimTemizleBtn">Tümünü temizle</button>
           </div>
           <?php if (!$rb_me) : ?>
-            <p style="padding:12px 4px;font-size:14px">Bildirimleri görmek için <a href="<?php echo esc_url(wp_login_url(get_permalink())); ?>">giriş yap</a>.</p>
+            <p style="padding:12px 4px;font-size:14px">Bildirimleri görmek için <a href="<?php echo esc_url(add_query_arg('don', urlencode(get_permalink()), rb_sayfa_url('giris'))); ?>">giriş yap</a>.</p>
           <?php else : ?>
           <div class="zil-sekme">
             <?php foreach (array('' => 'Tümü', 'Mesajlar' => 'Mesaj', 'Yorumlar' => 'Yorum', 'Canlı yayın ve videolar' => 'Yayın', 'Diğer bildirimler' => 'Diğer') as $rb_d => $rb_e) : ?>

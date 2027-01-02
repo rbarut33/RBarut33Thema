@@ -13,9 +13,13 @@ if (post_password_required()) return;
     <?php wp_list_comments(array('style' => 'div', 'avatar_size' => 44)); ?>
     </div>
   <?php endif; ?>
-  <?php comment_form(array(
-      'title_reply' => '',
-      'class_submit' => 'dugme',
-      'label_submit' => 'Gönder',
-  )); ?>
+  <?php if (is_user_logged_in()) : ?>
+    <?php comment_form(array(
+        'title_reply' => '',
+        'class_submit' => 'dugme',
+        'label_submit' => 'Gönder',
+    )); ?>
+  <?php else : ?>
+    <p style="font-size:14px">Yorum yapmak için <a href="<?php echo esc_url(add_query_arg('don', urlencode(get_permalink()), rb_sayfa_url('giris'))); ?>">giriş yap</a> ya da <a href="<?php echo esc_url(rb_sayfa_url('kayit')); ?>">kayıt ol</a>.</p>
+  <?php endif; ?>
 </div>

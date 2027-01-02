@@ -88,7 +88,7 @@ foreach ($rb_kullanicilar as $rb_u) {
 
               <?php if (!$rb_girisli) : ?>
                 <div class="mesajlar" style="padding:12px">
-                  <p style="font-size:14px"><?php echo esc_html(get_theme_mod('rb_sohbet_erisim_metni', 'Sohbete katılmak için giriş yapman ve hesabının onaylanması gerekir.')); ?> <a href="<?php echo esc_url(wp_login_url(get_permalink())); ?>">Giriş yap</a></p>
+                  <p style="font-size:14px"><?php echo esc_html(get_theme_mod('rb_sohbet_erisim_metni', 'Sohbete katılmak için giriş yapman ve hesabının onaylanması gerekir.')); ?> <a href="<?php echo esc_url(add_query_arg('don', urlencode(get_permalink()), rb_sayfa_url('giris'))); ?>">Giriş yap</a></p>
                 </div>
               <?php elseif (!$rb_izinli) : ?>
                 <div class="mesajlar" style="padding:12px">

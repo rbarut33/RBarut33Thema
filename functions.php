@@ -5,7 +5,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('RB_THEME_VERSION', '1.31.0');
+define('RB_THEME_VERSION', '1.32.0');
 define('RB_THEME_DIR', get_template_directory());
 
 require_once RB_THEME_DIR . '/inc/helpers.php';
@@ -56,6 +56,8 @@ function rb_gerekli_sayfalar_olustur() {
         'bildirim'         => array('Bildirimler', 'page-bildirim.php'),
         'ayarlar'          => array('Ayarlar', 'page-ayarlar.php'),
         'abonelik'         => array('Abonelik', 'page-abonelik.php'),
+        'giris'            => array('Giriş Yap', 'page-giris.php'),
+        'kayit'            => array('Kayıt Ol', 'page-kayit.php'),
         'youtube'          => array('YouTube', 'page-youtube.php'),
         'canli'            => array('Canlı Yayın', 'page-canli.php'),
         'facebook'         => array('Facebook', 'page-facebook.php'),
@@ -159,6 +161,8 @@ add_action('wp_enqueue_scripts', function () {
         'sohbetUrl' => rb_sayfa_url('sohbet'),
         'mesajlarUrl' => rb_sayfa_url('mesajlar'),
         'profilUrl' => rb_sayfa_url('profil'),
+        'girisUrl' => rb_sayfa_url('giris'),
+        'kayitUrl' => rb_sayfa_url('kayit'),
         'ayarlarUrl' => rb_sayfa_url('ayarlar'),
         'veriTasarruf' => function_exists('rb_veri_tasarruf_acik') ? rb_veri_tasarruf_acik() : false,
         'swUrl' => function_exists('rb_pwa_url') ? rb_pwa_url('sw') : '',

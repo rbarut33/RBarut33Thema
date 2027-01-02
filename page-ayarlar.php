@@ -36,7 +36,7 @@ $rb_tercihler = function_exists('rb_tercihler') ? rb_tercihler() : array();
               <div class="dugmeler" style="justify-content:flex-start"><button class="dugme" type="submit">Değiştir</button></div>
             </form>
             <?php else : ?>
-            <p style="font-size:14px">Şifre değiştirmek için <a href="<?php echo esc_url(wp_login_url(get_permalink())); ?>">giriş yap</a>.</p>
+            <p style="font-size:14px">Şifre değiştirmek için <a href="<?php echo esc_url(add_query_arg('don', urlencode(get_permalink()), rb_sayfa_url('giris'))); ?>">giriş yap</a>.</p>
             <?php endif; ?>
           </div>
 
@@ -69,7 +69,7 @@ $rb_tercihler = function_exists('rb_tercihler') ? rb_tercihler() : array();
               <small>“Ana yap” ve “Kaldır” için de şifreni bu kutuya yaz.</small>
             </form>
             <?php else : ?>
-            <p style="font-size:14px">E-posta değiştirmek için <a href="<?php echo esc_url(wp_login_url(get_permalink())); ?>">giriş yap</a>.</p>
+            <p style="font-size:14px">E-posta değiştirmek için <a href="<?php echo esc_url(add_query_arg('don', urlencode(get_permalink()), rb_sayfa_url('giris'))); ?>">giriş yap</a>.</p>
             <?php endif; ?>
           </div>
 
@@ -78,7 +78,7 @@ $rb_tercihler = function_exists('rb_tercihler') ? rb_tercihler() : array();
             <div class="ozellik-satir"><div>Hesabını dondur<small>Geçici olarak gizlenir, geri dönebilirsin</small></div><div class="dugmeler"><button class="dugme" type="button" data-onay="dondur">Hesabı dondur</button></div></div>
             <div class="ozellik-satir"><div>Kalıcı olarak sil<small>Bu işlem geri alınamaz</small></div><div class="dugmeler"><button class="dugme" type="button" data-onay="sil">Hesabı sil</button></div></div>
             <?php else : ?>
-            <p style="font-size:14px">Hesap işlemleri için <a href="<?php echo esc_url(wp_login_url(get_permalink())); ?>">giriş yap</a>.</p>
+            <p style="font-size:14px">Hesap işlemleri için <a href="<?php echo esc_url(add_query_arg('don', urlencode(get_permalink()), rb_sayfa_url('giris'))); ?>">giriş yap</a>.</p>
             <?php endif; ?>
           </div>
 
@@ -100,7 +100,7 @@ $rb_tercihler = function_exists('rb_tercihler') ? rb_tercihler() : array();
               <small class="otomatik-not">Tik kaldırıp koyunca otomatik kaydedilir.</small>
             </form>
             <?php else : ?>
-            <p style="font-size:14px">Bildirim ayarları için <a href="<?php echo esc_url(wp_login_url(get_permalink())); ?>">giriş yap</a>.</p>
+            <p style="font-size:14px">Bildirim ayarları için <a href="<?php echo esc_url(add_query_arg('don', urlencode(get_permalink()), rb_sayfa_url('giris'))); ?>">giriş yap</a>.</p>
             <?php endif; ?>
           </div>
 
@@ -130,7 +130,7 @@ $rb_tercihler = function_exists('rb_tercihler') ? rb_tercihler() : array();
               <small class="otomatik-not">Seçim değiştirince otomatik kaydedilir.</small>
             </form>
             <?php else : ?>
-            <p style="font-size:14px">Gizlilik ayarları için <a href="<?php echo esc_url(wp_login_url(get_permalink())); ?>">giriş yap</a>.</p>
+            <p style="font-size:14px">Gizlilik ayarları için <a href="<?php echo esc_url(add_query_arg('don', urlencode(get_permalink()), rb_sayfa_url('giris'))); ?>">giriş yap</a>.</p>
             <?php endif; ?>
           </div>
           <div class="spane<?php echo $rb_acik_id === 'st-veri' ? ' acik' : ''; ?>" id="st-veri">
@@ -140,7 +140,7 @@ $rb_tercihler = function_exists('rb_tercihler') ? rb_tercihler() : array();
               <small class="otomatik-not">Tik kaldırıp koyunca otomatik kaydedilir.</small>
             </form>
             <?php else : ?>
-            <p style="font-size:14px">Veri tasarrufu için <a href="<?php echo esc_url(wp_login_url(get_permalink())); ?>">giriş yap</a>.</p>
+            <p style="font-size:14px">Veri tasarrufu için <a href="<?php echo esc_url(add_query_arg('don', urlencode(get_permalink()), rb_sayfa_url('giris'))); ?>">giriş yap</a>.</p>
             <?php endif; ?>
           </div>
         </section>

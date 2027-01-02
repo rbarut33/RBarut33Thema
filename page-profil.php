@@ -35,7 +35,7 @@ $rb_sekme = isset($_GET['sekme']) ? sanitize_text_field(wp_unslash($_GET['sekme'
           </div>
 
           <?php if (!$rb_me) : ?>
-            <p style="padding:12px 4px;font-size:14px">Profili görmek için <a href="<?php echo esc_url(wp_login_url(get_permalink())); ?>">giriş yap</a>.</p>
+            <p style="padding:12px 4px;font-size:14px">Profili görmek için <a href="<?php echo esc_url(add_query_arg('don', urlencode(get_permalink()), rb_sayfa_url('giris'))); ?>">giriş yap</a>.</p>
           <?php else : ?>
 
           <div class="ptab<?php echo $rb_sekme === 'duzenle' ? ' acik' : ''; ?>" id="pt-duzenle">
@@ -141,7 +141,7 @@ $rb_sekme = isset($_GET['sekme']) ? sanitize_text_field(wp_unslash($_GET['sekme'
               <div class="ozellik-kutu">
                 <h3>Platformlar ve bağlantılar</h3>
                 <div class="ozellik-satir"><div>Dış bağlantı işareti<small>Dış sitelere giden bağlantılarda ↗ gösterilir</small></div><div class="dugmeler"><a class="dugme" href="https://example.com" target="_blank" rel="noopener">Örnek ↗</a></div></div>
-                <div class="ozellik-satir"><div>Giriş, kayıt ve parola ekranı<small>Ziyaretçilerin gördüğü ekran</small></div><div class="dugmeler"><a class="dugme" href="<?php echo esc_url(wp_login_url()); ?>">Gör</a></div></div>
+                <div class="ozellik-satir"><div>Giriş, kayıt ve parola ekranı<small>Ziyaretçilerin gördüğü ekran</small></div><div class="dugmeler"><a class="dugme" href="<?php echo esc_url(rb_sayfa_url('giris')); ?>">Gör</a></div></div>
               </div>
 
               <div class="ozellik-kutu">
@@ -177,7 +177,7 @@ $rb_sekme = isset($_GET['sekme']) ? sanitize_text_field(wp_unslash($_GET['sekme'
               <div class="ozellik-kutu">
                 <h3>Hesap ek işlemler</h3>
                 <div class="ozellik-satir"><div>Hesap bilgilerim<small>Kişisel bilgilerini gör</small></div><div class="dugmeler"><a class="dugme" href="<?php echo esc_url(admin_url('profile.php')); ?>">Aç</a></div></div>
-                <div class="ozellik-satir"><div>Hesap değiştir<small>Başka hesapla giriş yap</small></div><div class="dugmeler"><a class="dugme" href="<?php echo esc_url(wp_logout_url(wp_login_url())); ?>">Başka hesapla gir</a></div></div>
+                <div class="ozellik-satir"><div>Hesap değiştir<small>Başka hesapla giriş yap</small></div><div class="dugmeler"><a class="dugme" href="<?php echo esc_url(wp_logout_url(rb_sayfa_url('giris'))); ?>">Başka hesapla gir</a></div></div>
                 <div class="ozellik-satir"><div>Çıkış<small>Oturumu kapat / hesap değiştir</small></div><div class="dugmeler"><a class="dugme" href="<?php echo esc_url(wp_logout_url(home_url('/'))); ?>">Çıkış yap</a></div></div>
                 <div class="ozellik-satir"><div>Destek ol<small>Siteyi destekleme bağlantısı</small></div><div class="dugmeler"><a class="dugme" href="<?php echo esc_url(rb_sayfa_url('destekle')); ?>">Destek ol</a></div></div>
                 <div class="ozellik-satir"><div>Web sitesi<small>Ana siteye git</small></div><div class="dugmeler"><a class="dugme" href="<?php echo esc_url(home_url('/')); ?>">Git</a></div></div>

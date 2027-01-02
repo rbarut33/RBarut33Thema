@@ -296,11 +296,34 @@
           .then(function (r) { bilgi(r.success ? 'Kayıt' : 'Hata', r.data.mesaj || 'İşlem tamamlandı.'); if (r.success) uyelik(false); })
           .catch(function (err) { bilgi('Hata', 'Kayıt isteği sunucuya ulaşamadı. ' + (err && err.message ? err.message : '') + ' Sayfayı yenileyip tekrar dene; sorun sürerse site yöneticisine haber ver.'); });
       } else {
-        location.href = '/wp-login.php';
+        location.href = rbAyar.girisUrl || '/wp-login.php';
       }
     };
   }
   if (uyeForm) uyelik(true);
+
+  /* ---------------- Tekli kayit sayfasi formu (/kayit/) ---------------- */
+  var tekilKayitForm = el('tekilKayitForm');
+  if (tekilKayitForm) tekilKayitForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = el('tekilKayitBtn'), hata = el('tekilKayitHata');
+    if (hata) { hata.hidden = true; hata.textContent = ''; }
+    if (btn) { btn.disabled = true; btn.textContent = 'Gönderiliyor…'; }
+    post('rb_kayit', { ad: tekilKayitForm.ad.value, eposta: tekilKayitForm.eposta.value, rb33_registration_answer: tekilKayitForm.rb33_registration_answer ? tekilKayitForm.rb33_registration_answer.value : '', rb33_registration_website: tekilKayitForm.rb33_registration_website ? tekilKayitForm.rb33_registration_website.value : '' })
+      .then(function (r) {
+        if (r.success) {
+          tekilKayitForm.reset();
+          bilgi('Kayıt', r.data.mesaj || 'Kaydın alındı.');
+        } else if (hata) {
+          hata.textContent = r.data.mesaj || 'Kayıt tamamlanamadı. Bilgilerini kontrol edip tekrar dene.';
+          hata.hidden = false;
+        }
+      })
+      .catch(function () {
+        if (hata) { hata.textContent = 'Kayıt isteği sunucuya ulaşamadı. Sayfayı yenileyip tekrar dene; sorun sürerse site yöneticisine haber ver.'; hata.hidden = false; }
+      })
+      .then(function () { if (btn) { btn.disabled = false; btn.textContent = 'Kayıt ol'; } });
+  });
 
   /* ---------------- Onay pencereleri ve hesap işlemleri ---------------- */
   var onaylar = {
@@ -1388,6 +1411,12 @@
   $$('[data-uye-ac]').forEach(function (b) {
     b.addEventListener('click', function (e) {
       e.stopPropagation();
+      var hedef = b.getAttribute('data-uye-ac') === 'kayit' ? (rbAyar.kayitUrl || '') : (rbAyar.girisUrl || '');
+      if (hedef) {
+        var don = location.pathname + location.search + location.hash;
+        location.href = hedef + (hedef.indexOf('?') > -1 ? '&' : '?') + 'don=' + encodeURIComponent(don);
+        return;
+      }
       uyelik(b.getAttribute('data-uye-ac') === 'kayit');
       var m = el('sagMenu'), p = el('perde');
       if (m && innerWidth <= 900) { m.classList.add('acik'); if (p) p.classList.add('acik'); }

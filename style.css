@@ -3,7 +3,7 @@ Theme Name: Galaxy Bordo
 Theme URI: https://rbarut33.com
 Author: Ramazan Barut
 Description: Galaxy Bordo topluluk teması. Ana sayfa yazı listesi, yazı sayfası, sohbet, profil, bildirim, mesajlar ve ayarlar bölümleri WordPress verisinden beslenir.
-Version: 1.31.0
+Version: 1.32.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -914,3 +914,10 @@ video.mesaj-medya{max-height:360px}
 /* Oda kurma: Odalarim icinde yan yana blok */
 .odalarim .oda-kur-form{display:flex;flex-direction:column;gap:6px;margin:8px 0 12px}
 .oda-kur-form input[type=password]{width:100%;box-sizing:border-box}
+
+/* v1.32.0: tekli giris/kayit sayfalari (/giris/, /kayit/) */
+.uye-kutu{max-width:440px;margin:8px auto 24px;padding:20px 18px;border:1px solid var(--cizgi);border-radius:12px;background:var(--kutu)}
+.uye-kutu h2{margin:0 0 10px;font-size:20px}
+.uye-kutu .iletisim-form{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.uye-kutu .iletisim-form input[type=text],.uye-kutu .iletisim-form input[type=email],.uye-kutu .iletisim-form input[type=password],.uye-kutu .iletisim-form input[type=number]{width:100%;box-sizing:border-box}
+.uye-kutu .hata{color:#b3261e;background:rgba(179,38,30,.08);border:1px solid rgba(179,38,30,.3);border-radius:8px;padding:8px 10px;font-size:14px;margin:0}

@@ -52,7 +52,7 @@ $rb_ben = (int) get_current_user_id();
                 <button class="dugme<?php echo $rb_takip ? ' aktif' : ''; ?>" type="button" data-takip="<?php echo (int) $rb_uid; ?>"><?php echo $rb_takip ? 'Abonesin' : 'Abone ol'; ?></button>
                 <button class="dugme" type="button" data-sikayet="kullanici" data-id="<?php echo (int) $rb_uid; ?>">Şikayet et</button>
               <?php else : ?>
-                <a class="dugme" href="<?php echo esc_url(wp_login_url(get_permalink())); ?>">Arkadaş eklemek ve mesaj için giriş yap</a>
+                <a class="dugme" href="<?php echo esc_url(add_query_arg('don', urlencode(get_permalink()), rb_sayfa_url('giris'))); ?>">Arkadaş eklemek ve mesaj için giriş yap</a>
               <?php endif; ?>
             </div>
           </div>
