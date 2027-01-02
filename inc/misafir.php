@@ -5,27 +5,14 @@
  * - "Bu yoruma gelen yanıtları e-postayla bana bildir" seçilirse, yoruma yanıt gelince e-posta gider.
  * - E-postaya özel bir yönetim bağlantısı vardır (anahtarlı). Bağlantıyla o e-postanın yorumları listelenir.
  * - Yorum kaldırılınca yanıt aboneliği de kalkar; abonelik kaldırılınca yorum da kaldırılır (ikisi eşdeğer).
- * Gönderim ve şablonlar RB33_Mail (E-posta eklentisi) üzerinden yapılır; eklenti yoksa düz metin gider.
+ * Gönderim ve şablonlar tema içi e-posta sistemi (inc/eposta-sistemi.php) üzerinden yapılır;
+ * eski E-posta eklentisi kuruluysa onun şablonları kullanılır.
  */
 if (!defined('ABSPATH')) exit;
 
-/** Şablonlu gönderim; eklenti yoksa yedek düz metin kullanılır. */
-function rb_misafir_gonder($sablon, $vars, $alici, $yedek_konu, $yedek_govde) {
-    if (class_exists('RB33_Mail') && method_exists('RB33_Mail', 'render')) {
-        $t = RB33_Mail::tpl($sablon);
-        $konu = wp_strip_all_tags(RB33_Mail::fill($t['subject'], RB33_Mail::variables($vars)));
-        $govde = RB33_Mail::render($sablon, $vars);
-        $st = RB33_Mail::settings();
-    } else {
-        $konu = $yedek_konu;
-        $govde = $yedek_govde;
-        $st = null;
-    }
-    $basliklar = array('Content-Type: text/html; charset=UTF-8');
-    if ($st && is_email($st['from_email'])) {
-        $basliklar[] = 'From: ' . sanitize_text_field($st['from_name']) . ' <' . $st['from_email'] . '>';
-    }
-    return wp_mail($alici, $konu, $govde, $basliklar);
+/** Şablonlu gönderim (tema içi e-posta sistemi); yedek parametreler artık kullanılmıyor. */
+function rb_misafir_gonder($sablon, $vars, $alici, $yedek_konu = '', $yedek_govde = '') {
+    return rb_eposta_gonder($sablon, $alici, $vars);
 }
 
 /** Misafir yorumları onaya düşsün mü? (varsayılan: evet) */

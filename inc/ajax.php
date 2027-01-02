@@ -348,7 +348,10 @@ function rb_ajax_iletisim() {
         wp_send_json_error(array('mesaj' => 'Tüm alanları doldur ve geçerli bir e-posta yaz.'));
     }
     $alici = get_option('admin_email');
-    wp_mail($alici, 'İletişim: ' . $ad, "Gönderen: {$ad} <{$eposta}>\n\n{$mesaj}", array('Reply-To: ' . $eposta));
+    rb_eposta_gonder('admin_notice', $alici, array(
+        'kullanici_adi' => get_bloginfo('name'),
+        'mesaj' => "Gönderen: {$ad} <{$eposta}>\n\n{$mesaj}",
+    ), array('Reply-To: ' . $eposta));
     wp_send_json_success(array('mesaj' => 'Mesajın gönderildi.'));
 }
 

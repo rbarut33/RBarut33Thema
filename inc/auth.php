@@ -68,8 +68,11 @@ function rb_ajax_kayit() {
     $token = rb_token_uret('eposta-onay', $uid);
     rb_token_kaydet($token, 'eposta-onay', $uid);
     $link = add_query_arg(array('rb' => 'eposta-onayla', 'token' => $token), home_url('/'));
-    $gitti = wp_mail($eposta, 'E-postanı doğrula — ' . get_bloginfo('name'),
-        "Merhaba {$ad},\n\nHesabını doğrulamak için aşağıdaki doğrulama bağlantısına dokun:\n{$link}\n\nBu bağlantı 24 saat geçerlidir. Doğruladıktan sonra giriş yapabilirsin.\n\nE-posta gelmediyse spam klasörünü kontrol et.");
+    $gitti = rb_eposta_gonder('signup_verify', $eposta, array(
+        'kullanici_adi' => $ad,
+        'dogrulama_baglantisi' => $link,
+        'baglanti_son_gecerlilik' => wp_date('d.m.Y H:i', time() + DAY_IN_SECONDS),
+    ));
     if (!$gitti) {
         // E-posta eklentisi geçici olarak gönderemediyse kayıt yine alınır; kullanıcı bilgilendirilir.
         wp_send_json_success(array('mesaj' => 'Kaydın alındı ama doğrulama e-postası şu an gönderilemedi. Birkaç dakika sonra tekrar kayıt olmayı ya da giriş yapmayı dene. Sorun sürerse iletişim bölümünden bize yaz.'));
@@ -141,8 +144,12 @@ function rb_ajax_sifre_sifirla() {
         // Bağlantı yazılan adrese ve hesabın doğrulanmış tüm ek adreslerine gider
         $alicilar = array_unique(array_merge(array(strtolower($eposta)), rb_ek_epostalar($u->ID)));
         foreach ($alicilar as $alici) {
-            wp_mail($alici, 'Şifre sıfırlama — ' . get_bloginfo('name'),
-                "Merhaba {$u->user_login},\n\nŞifreni belirlemek için bağlantıya dokun:\n{$link}\n\nBu bağlantı 24 saat geçerlidir. Sen istemediysen bu e-postayı yok say.");
+            rb_eposta_gonder('password_reset', $alici, array(
+                'kullanici_adi' => $u->user_login,
+                'dogrulama_baglantisi' => $link,
+                'baglanti_son_gecerlilik' => wp_date('d.m.Y H:i', time() + DAY_IN_SECONDS),
+                'buton_baglantisi' => $link,
+            ));
         }
     }
     // Hesap var/yok bilgisi sızdırmamak için her durumda aynı yanıt:
@@ -184,8 +191,10 @@ function rb_ajax_sifre_degistir() {
         wp_send_json_error(array('mesaj' => 'Yeni şifre en az 8 karakter olmalı.'));
     }
     wp_set_password($yeni, $uid);
-    wp_mail($u->user_email, 'Şifren değişti — ' . get_bloginfo('name'),
-        "Merhaba {$u->user_login},\n\nHesap şifren değiştirildi. Bu sen değilsen hemen bize ulaş.");
+    rb_eposta_gonder('password_changed', $u->user_email, array(
+        'kullanici_adi' => $u->user_login,
+        'buton_baglantisi' => rb_sayfa_url('ayarlar'),
+    ));
     wp_send_json_success(array('mesaj' => 'Şifren değiştirildi. E-postana bilgilendirme gönderildi.'));
 }
 
@@ -205,10 +214,17 @@ function rb_ajax_eposta_degistir() {
     $token = rb_token_uret('eposta-degistir', $uid, $yeni);
     rb_token_kaydet($token, 'eposta-degistir', $uid, $yeni);
     $link = add_query_arg(array('rb' => 'eposta-onayla', 'token' => $token), home_url('/'));
-    wp_mail($yeni, 'Yeni e-postanı onayla — ' . get_bloginfo('name'),
-        "Merhaba {$u->user_login},\n\nYeni e-posta adresini onaylamak için bağlantıya dokun:\n{$link}\n\nOnaylayınca eski adresine de haber verilecek.");
-    wp_mail($u->user_email, 'E-posta değiştirme isteği — ' . get_bloginfo('name'),
-        "Merhaba {$u->user_login},\n\nHesabında e-posta değiştirme isteği oluştu. Yeni adrese onay bağlantısı gönderildi. Bu sen değilsen hemen bize ulaş.");
+    rb_eposta_gonder('email_verify', $yeni, array(
+        'kullanici_adi' => $u->user_login,
+        'dogrulama_baglantisi' => $link,
+        'baglanti_son_gecerlilik' => wp_date('d.m.Y H:i', time() + DAY_IN_SECONDS),
+        'buton_baglantisi' => $link,
+    ));
+    rb_eposta_gonder('security', $u->user_email, array(
+        'kullanici_adi' => $u->user_login,
+        'mesaj' => 'Hesabında e-posta değiştirme isteği oluştu. Yeni adrese onay bağlantısı gönderildi.',
+        'buton_baglantisi' => rb_sayfa_url('ayarlar'),
+    ));
     wp_send_json_success(array('mesaj' => 'Onay bağlantısı yeni adresine gönderildi. Eski adresine de haber verildi.'));
 }
 add_action('template_redirect', function () {

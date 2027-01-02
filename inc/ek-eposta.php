@@ -72,12 +72,20 @@ function rb_ajax_ek_ekle() {
     $token = rb_token_uret('ek-eposta', $u->ID, $yeni);
     rb_token_kaydet($token, 'ek-eposta', $u->ID, $yeni);
     $link = add_query_arg(array('rb' => 'ek-onayla', 'token' => $token), home_url('/'));
-    if (!wp_mail($yeni, 'Ek e-postanı doğrula — ' . get_bloginfo('name'),
-        "Merhaba {$u->user_login},\n\nBu adresi hesabına ek (kurtarma) e-postası olarak eklemek için bağlantıya dokun:\n{$link}\n\nBağlantı 24 saat geçerlidir. Sen istemediysen bu e-postayı yok say.")) {
+    if (!rb_eposta_gonder('extra_email_verify', $yeni, array(
+        'kullanici_adi' => $u->user_login,
+        'yeni_eposta' => $yeni,
+        'dogrulama_baglantisi' => $link,
+        'baglanti_son_gecerlilik' => wp_date('d.m.Y H:i', time() + DAY_IN_SECONDS),
+        'buton_baglantisi' => $link,
+    ))) {
         wp_send_json_error(array('mesaj' => 'Doğrulama e-postası gönderilemedi. Biraz sonra tekrar dene.'));
     }
-    wp_mail($u->user_email, 'Ek e-posta ekleme isteği — ' . get_bloginfo('name'),
-        "Merhaba {$u->user_login},\n\nHesabına {$yeni} adresi eklenmek isteniyor. Bu sen değilsen hemen şifreni değiştir.");
+    rb_eposta_gonder('extra_email_request', $u->user_email, array(
+        'kullanici_adi' => $u->user_login,
+        'yeni_eposta' => $yeni,
+        'buton_baglantisi' => rb_sayfa_url('ayarlar'),
+    ));
     wp_send_json_success(array('mesaj' => 'Doğrulama bağlantısı ' . $yeni . ' adresine gönderildi. Onaylayınca listeye eklenecek.'));
 }
 
@@ -116,8 +124,11 @@ add_action('wp_ajax_rb_ek_sil', function () {
     } else {
         wp_send_json_error(array('mesaj' => 'Adres bulunamadı.'));
     }
-    wp_mail($bildir, 'E-posta hesaptan kaldırıldı — ' . get_bloginfo('name'),
-        "Merhaba {$u->user_login},\n\n{$adres} adresi hesabından kaldırıldı. Bu sen değilsen hemen şifreni değiştir.");
+    rb_eposta_gonder('extra_email_removed', $bildir, array(
+        'kullanici_adi' => $u->user_login,
+        'yeni_eposta' => $adres,
+        'buton_baglantisi' => rb_sayfa_url('ayarlar'),
+    ));
     wp_send_json_success(array('mesaj' => 'Adres kaldırıldı.'));
 });
 

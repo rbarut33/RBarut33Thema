@@ -5,10 +5,11 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('RB_THEME_VERSION', '1.27.1');
+define('RB_THEME_VERSION', '1.28.0');
 define('RB_THEME_DIR', get_template_directory());
 
 require_once RB_THEME_DIR . '/inc/helpers.php';
+require_once RB_THEME_DIR . '/inc/eposta-sistemi.php';
 require_once RB_THEME_DIR . '/inc/customizer.php';
 require_once RB_THEME_DIR . '/inc/auth.php';
 require_once RB_THEME_DIR . '/inc/ek-eposta.php';

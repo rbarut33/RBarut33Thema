@@ -62,8 +62,12 @@ add_action('wp_ajax_rb_kadi_degistir', function () {
     wp_set_current_user($uid);
     wp_set_auth_cookie($uid, true);
     if (is_email($u->user_email)) {
-        wp_mail($u->user_email, 'Kullanıcı adın değişti — ' . get_bloginfo('name'),
-            "Merhaba,\n\nKullanıcı adın {$eski} yerine {$yeni} oldu. Bundan sonra bu adla giriş yap. Bu sen değilsen hemen bize ulaş.");
+        rb_eposta_gonder('username_changed', $u->user_email, array(
+            'kullanici_adi' => $yeni,
+            'eski_ad' => $eski,
+            'yeni_ad' => $yeni,
+            'buton_baglantisi' => rb_sayfa_url('profil'),
+        ));
     }
     wp_send_json_success(array('mesaj' => 'Yeni kullanıcı adın: ' . $yeni));
 });
