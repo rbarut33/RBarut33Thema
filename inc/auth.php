@@ -35,6 +35,11 @@ add_action('wp_ajax_rb_kayit', 'rb_ajax_kayit');
 add_action('wp_ajax_nopriv_rb_kayit', 'rb_ajax_kayit');
 function rb_ajax_kayit() {
     rb_nonce_dogrula();
+    // Guvenlik mu-plugin'i kuruluysa matematik + honeypot dogrulamasi uygula.
+    if (function_exists('rb_guvenlik_kayit_dogrula')) {
+        $rb_guv = rb_guvenlik_kayit_dogrula();
+        if (is_wp_error($rb_guv)) wp_send_json_error(array('mesaj' => $rb_guv->get_error_message()));
+    }
     $ad     = isset($_POST['ad']) ? rb_ad_kucult(wp_unslash($_POST['ad'])) : '';
     $eposta = isset($_POST['eposta']) ? sanitize_email(wp_unslash($_POST['eposta'])) : '';
     if (!$ad || !$eposta || !is_email($eposta)) {

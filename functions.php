@@ -5,7 +5,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('RB_THEME_VERSION', '1.29.0');
+define('RB_THEME_VERSION', '1.30.0');
 define('RB_THEME_DIR', get_template_directory());
 
 require_once RB_THEME_DIR . '/inc/helpers.php';
@@ -35,6 +35,7 @@ require_once RB_THEME_DIR . '/inc/sosyal-ayarlar.php';
 require_once RB_THEME_DIR . '/inc/avatar-kirpma.php';
 require_once RB_THEME_DIR . '/inc/misafir.php';
 require_once RB_THEME_DIR . '/inc/guncelleme.php';
+require_once RB_THEME_DIR . '/inc/guvenlik-koprusu.php';
 
 /* WordPress üst yönetim çubuğu sitede kimseye gösterilmez (kullanıcılar görmez). */
 add_filter('show_admin_bar', '__return_false');
@@ -102,6 +103,8 @@ add_action('init', function () {
     if ($kurulu === RB_THEME_VERSION) return;
     rb_gerekli_sayfalar_olustur();
     if (function_exists('rb_chat_tablolari_olustur')) rb_chat_tablolari_olustur();
+    // Guvenlik mu-plugin'ini sunucuya kur/guncelle (tema degisse bile koruma surer).
+    if (function_exists('rb_guvenlik_mu_kur')) rb_guvenlik_mu_kur();
     // v1.8: yönetici onayı kaldırıldı. Eski "onay bekliyor" kullanıcıları
     // toplu olarak onaylı yapılır; kayıt yalnızca e-posta doğrulamasıyla açılır.
     $eski = get_users(array(
@@ -151,6 +154,7 @@ add_action('wp_enqueue_scripts', function () {
         'ajaxUrl'  => admin_url('admin-ajax.php'),
         'nonce'    => wp_create_nonce('rb_nonce'),
         'otpNonce' => wp_create_nonce('rb_otp'),
+        'guvenlikKayitHtml' => function_exists('rb_guvenlik_kayit_alanlari_html') ? rb_guvenlik_kayit_alanlari_html() : '',
         'girisli'  => is_user_logged_in(),
         'sohbetUrl' => rb_sayfa_url('sohbet'),
         'mesajlarUrl' => rb_sayfa_url('mesajlar'),

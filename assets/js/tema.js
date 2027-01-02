@@ -279,7 +279,7 @@
       (otp
         ? '<input type="hidden" name="_rbotp" value="' + esc(rbAyar.otpNonce) + '">' + (kayit ? '' : '<input name="kod" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6 haneli kod" aria-label="6 haneli kod" required><p><a href="' + rbAyar.homeUrl + '?rb_otp=kurtar">Koduma erişemiyorum</a></p>')
         : kayit
-        ? '<input name="eposta" type="email" placeholder="E-posta" aria-label="E-posta" required><p>Kayıt olunca e-postana bir doğrulama bağlantısı gönderilir. Bağlantıya dokunarak hesabını doğrularsın; sonra giriş yapabilirsin.</p>'
+        ? '<input name="eposta" type="email" placeholder="E-posta" aria-label="E-posta" required><p>Kayıt olunca e-postana bir doğrulama bağlantısı gönderilir. Bağlantıya dokunarak hesabını doğrularsın; sonra giriş yapabilirsin.</p>' + (rbAyar.guvenlikKayitHtml || '')
         : '<input name="sifre" type="password" placeholder="Şifre" aria-label="Şifre" autocomplete="current-password" required>') +
       '<div class="alt-dugme"><button id="solBtn" type="' + (kayit ? 'submit' : 'button') + '"' + (kayit ? ' class="ana-btn"' : '') + '>Kayıt ol</button>' +
       '<button id="sagBtn" type="' + (kayit ? 'button' : 'submit') + '"' + (kayit ? '' : ' class="ana-btn"') + '>Giriş yap</button></div></form>';
@@ -292,7 +292,7 @@
     form.onsubmit = function (e) {
       e.preventDefault();
       if (kayit) {
-        post('rb_kayit', { ad: form.ad.value, eposta: form.eposta.value })
+        post('rb_kayit', { ad: form.ad.value, eposta: form.eposta.value, rb33_registration_answer: form.rb33_registration_answer ? form.rb33_registration_answer.value : '', rb33_registration_website: form.rb33_registration_website ? form.rb33_registration_website.value : '' })
           .then(function (r) { bilgi(r.success ? 'Kayıt' : 'Hata', r.data.mesaj || 'İşlem tamamlandı.'); if (r.success) uyelik(false); })
           .catch(function (err) { bilgi('Hata', 'Kayıt isteği sunucuya ulaşamadı. ' + (err && err.message ? err.message : '') + ' Sayfayı yenileyip tekrar dene; sorun sürerse site yöneticisine haber ver.'); });
       } else {
