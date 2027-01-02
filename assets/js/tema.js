@@ -1131,6 +1131,39 @@
       girdi.focus();
     });
 
+    /* Kendi odamı kur / düzenle / sil (sohbet bölümünden) */
+    var odaKurForm = el('odaKurForm');
+    if (odaKurForm) odaKurForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ad = odaKurForm.ad.value.trim(), duyuru = odaKurForm.duyuru.value.trim();
+      if (ad.length < 3) { bilgi('Oda', 'Oda adı en az 3 karakter olmalı.'); return; }
+      post('rb_odam', { islem: 'kur', ad: ad, duyuru: duyuru }).then(function (r) {
+        if (r.success) { bilgi('Oda', 'Odan kuruldu ve sohbet bölümüne eklendi.'); setTimeout(function () { location.reload(); }, 600); }
+        else bilgi('Oda', (r.data && r.data.mesaj) || 'Oda kurulamadı.');
+      });
+    });
+    $$('[data-oda-duzenle]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var satir = b.closest('.oda-sahip-satir');
+        var adEl = satir ? satir.querySelector('.oda-sahip-ad') : null;
+        var ad = prompt('Oda adı:', adEl ? adEl.textContent.trim() : '');
+        if (ad === null) return;
+        var duyuru = prompt('Oda tanıtımı:', '');
+        if (duyuru === null) duyuru = '';
+        post('rb_odam', { islem: 'duzenle', id: b.getAttribute('data-oda-duzenle'), ad: ad, duyuru: duyuru }).then(function (r) {
+          if (r.success) location.reload(); else bilgi('Oda', (r.data && r.data.mesaj) || 'Düzenlenemedi.');
+        });
+      });
+    });
+    $$('[data-oda-sil2]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!confirm('Oda ve içindeki mesajlar silinsin mi?')) return;
+        post('rb_odam', { islem: 'sil', id: b.getAttribute('data-oda-sil2') }).then(function (r) {
+          if (r.success) location.reload(); else bilgi('Oda', (r.data && r.data.mesaj) || 'Silinemedi.');
+        });
+      });
+    });
+
     /* Oda yönetimi düğmeleri */
     $$('[data-oda-islem]').forEach(function (b) {
       b.addEventListener('click', function () {

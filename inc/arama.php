@@ -10,7 +10,8 @@ if (!defined('ABSPATH')) exit;
 define('RB_ARAMA_DB', '1');
 define('RB_ARAMA_CALMA', 45);   // saniye: cevapsız sayılma süresi
 define('RB_ARAMA_CALAN', 45);   // çalarken arayanın sessiz kalabileceği süre
-define('RB_ARAMA_KOPMA', 900);  // arka plandaki telefon yoklamayı durdurabilir   // görüşmede bir tarafın sessiz kalabileceği süre
+define('RB_ARAMA_KOPMA', 900);
+define('RB_ARAMA_SURE_SINIR', 3600); // saniye: en uzun gorusme (1 saat)  // arka plandaki telefon yoklamayı durdurabilir   // görüşmede bir tarafın sessiz kalabileceği süre
 
 /* ------------------------------------------------------------------ Tablolar */
 add_action('init', function () {
@@ -89,8 +90,8 @@ function rb_arama_temizle() {
     $eski = $wpdb->get_col($wpdb->prepare(
         "SELECT id FROM {$wpdb->prefix}rb_arama WHERE durum <> 'bitti' AND (
             (durum = 'caliyor' AND (olusturma < %d OR arayan_gorulme < %d)) OR
-            (durum = 'aktif' AND (arayan_gorulme < %d OR aranan_gorulme < %d)))",
-        $simdi - RB_ARAMA_CALMA, $simdi - RB_ARAMA_CALAN, $simdi - RB_ARAMA_KOPMA, $simdi - RB_ARAMA_KOPMA));
+            (durum = 'aktif' AND (arayan_gorulme < %d OR aranan_gorulme < %d OR olusturma < %d)))",
+        $simdi - RB_ARAMA_CALMA, $simdi - RB_ARAMA_CALAN, $simdi - RB_ARAMA_KOPMA, $simdi - RB_ARAMA_KOPMA, $simdi - RB_ARAMA_SURE_SINIR));
     foreach ((array) $eski as $id) rb_arama_kapat($id, 'koptu');
     $wpdb->query($wpdb->prepare(
         "DELETE FROM {$wpdb->prefix}rb_arama WHERE durum = 'bitti' AND arayan_gorulme < %d AND aranan_gorulme < %d", $simdi - 300, $simdi - 300));
@@ -129,7 +130,10 @@ add_action('wp_ajax_rb_arama_baslat', function () {
     if ($cihaz === '' || !rb_arama_izinli($uid, $karsi)) wp_send_json_error(array('mesaj' => 'Bu üyeyi arayamazsın.'));
     rb_arama_temizle();
     if (rb_arama_mesgul($uid)) wp_send_json_error(array('mesaj' => 'Devam eden bir araman var.'));
-    if (rb_arama_mesgul($karsi)) wp_send_json_error(array('mesaj' => 'Üye şu an başka bir görüşmede.'));
+    if (rb_arama_mesgul($karsi)) {
+        rb_bildir($uid, ($u = get_userdata($karsi)) ? $u->display_name . ' şu an başka bir görüşmede.' : 'Üye şu an başka bir görüşmede.', rb_mesaj_url($karsi), 'mesaj');
+        wp_send_json_error(array('mesaj' => 'Üye şu an başka bir görüşmede.'));
+    }
     $simdi = time();
     $wpdb->insert($wpdb->prefix . 'rb_arama', array(
         'arayan_id' => $uid, 'aranan_id' => $karsi, 'tur' => $tur, 'arayan_cihaz' => $cihaz,
@@ -151,6 +155,8 @@ add_action('wp_ajax_rb_arama_durum', function () {
 
     // Boştayken: bana gelen, hâlâ çalan bir arama var mı?
     if (!$id) {
+        // Zaten bir gorusmedeysen yeni gelen cagri hic calmaz (mikrofonlar cakismaz).
+        if (rb_arama_mesgul($uid)) wp_send_json_success(array('gelen' => null));
         $a = $wpdb->get_row($wpdb->prepare(
             "SELECT * FROM {$wpdb->prefix}rb_arama WHERE aranan_id = %d AND durum = 'caliyor'
              AND olusturma >= %d AND arayan_gorulme >= %d ORDER BY id DESC LIMIT 1",

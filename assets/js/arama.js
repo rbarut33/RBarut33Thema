@@ -212,12 +212,39 @@
     zilDur();
     function cal() {
       if (sessiz) return;
+      zilSesi();
       if (window.RB_SES) window.RB_SES.cal('canli');
       if (navigator.vibrate) { try { navigator.vibrate([400, 200, 400]); } catch (e) {} }
     }
     cal(); zil = setInterval(cal, 2500);
   }
   function zilDur() { clearInterval(zil); zil = null; if (navigator.vibrate) { try { navigator.vibrate(0); } catch (e) {} } }
+  /* Arama sesleri: Web Audio ile uretilir (dosya gerekmez).
+     zil = gelen arama cagrisi sesi, bip = giden aramada calan ses,
+     baglandi = karsi taraf kabul edince bip, bitti = gorusme bitis sesi. */
+  var sesBaglam = null;
+  function sesTon(frekanslar, sure, aralik) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      sesBaglam = sesBaglam || new AC();
+      if (sesBaglam.state === 'suspended') sesBaglam.resume().catch(function () {});
+      var t = sesBaglam.currentTime;
+      frekanslar.forEach(function (f, i) {
+        var o = sesBaglam.createOscillator(), g = sesBaglam.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t + i * (aralik || 0));
+        g.gain.exponentialRampToValueAtTime(0.18, t + i * (aralik || 0) + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + i * (aralik || 0) + sure);
+        o.connect(g); g.connect(sesBaglam.destination);
+        o.start(t + i * (aralik || 0)); o.stop(t + i * (aralik || 0) + sure + 0.05);
+      });
+    } catch (e) {}
+  }
+  function zilSesi() { sesTon([440, 480], 0.9, 0.45); }
+  function bipSesi() { sesTon([440], 0.8, 0); }
+  function baglandiSesi() { sesTon([880], 0.25, 0); }
+  function bittiSesi() { sesTon([660, 440], 0.3, 0.22); }
 
   /* ------------------------------------------------------------ Oturum */
   function yeniOturum(v) {
@@ -333,6 +360,9 @@
   function sureYaz(s) {
     var t = Math.floor((Date.now() - s.baslangic) / 1000), dk = Math.floor(t / 60), sn = t % 60;
     yazi('Görüşme sürüyor · ' + dk + ':' + (sn < 10 ? '0' : '') + sn);
+    // En uzun gorusme 1 saat: son 5 dakikada bir hatirlat, dolunca bitir.
+    if (t >= 3600) { bitir('Görüşme süresi doldu (1 saat).'); return; }
+    if (t === 3300 && o === s) yazi('Görüşme 5 dakika içinde otomatik bitecek · ' + dk + ':' + (sn < 10 ? '0' : '') + sn);
   }
   function bekciKur(s) {
     if (s.bekci) return;
@@ -420,11 +450,12 @@
         s.hata = 0;
         if (d.durum === 'baska') return kapat(s.kabul ? 'Görüşme başka bir cihazda.' : 'Arama başka bir cihazda yanıtlandı.');
         if (d.durum === 'bitti') {
+          if (s.kabul) bittiSesi();
           return kapat({ red: 'Arama reddedildi.', iptal: 'Arama iptal edildi.', kapandi: 'Görüşme bitti.' }[d.neden]
             || (s.kabul ? 'Bağlantı koptu.' : 'Cevap yok.'));
         }
         if (d.durum === 'aktif' && s.yon === 'giden' && !s.kabul) {
-          s.kabul = true; yazi('Bağlanıyor…'); bekciKur(s); dugmeler(s);
+          s.kabul = true; baglandiSesi(); yazi('Bağlanıyor…'); bekciKur(s); dugmeler(s);
         }
         return d.sinyaller.reduce(function (z, m) {
           return z.then(function () {
@@ -451,7 +482,7 @@
     yazi('Mikrofon izni bekleniyor…');
     medyaAl(s).then(function () {
       if (o !== s) return;
-      yazi('Aranıyor…'); dugmeler(s); videoGuncelle(s);
+      yazi('Aranıyor…'); bipSesi(); dugmeler(s); videoGuncelle(s);
       return post('rb_arama_baslat', { karsi_id: b.getAttribute('data-karsi-id'), tur: s.tur }).then(function (d) {
         if (o !== s) { post('rb_arama_bitir', { arama_id: d.id }).catch(function () {}); return; }
         s.id = d.id;
@@ -485,6 +516,7 @@
       return post('rb_arama_kabul', { arama_id: s.id }).then(function (d) {
         if (o !== s) { post('rb_arama_bitir', { arama_id: s.id }).catch(function () {}); return; }
         s.kabul = true;
+        baglandiSesi();
         baglantiKur(s, d.ice);
         bekciKur(s);
         yazi('Bağlanıyor…'); dugmeler(s); videoGuncelle(s);

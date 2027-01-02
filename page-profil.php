@@ -31,7 +31,7 @@ $rb_sekme = isset($_GET['sekme']) ? sanitize_text_field(wp_unslash($_GET['sekme'
             <button type="button" class="<?php echo $rb_sekme === 'duzenle' ? 'secili' : ''; ?>" data-ptab="pt-duzenle">Profili düzenle</button>
             <button type="button" class="<?php echo $rb_sekme === 'arkadas' ? 'secili' : ''; ?>" data-ptab="pt-arkadas">Arkadaşlar</button>
             <button type="button" class="<?php echo $rb_sekme === 'engel' ? 'secili' : ''; ?>" data-ptab="pt-engel">Engellediklerim</button>
-            <button type="button" class="<?php echo $rb_sekme === 'odalar' ? 'secili' : ''; ?>" data-ptab="pt-odalar">Odalarım</button>
+            <button type="button" class="<?php echo $rb_sekme === 'odalar' ? 'secili' : ''; ?>" data-ptab="pt-odalar">Odalara sahip</button>
           </div>
 
           <?php if (!$rb_me) : ?>

@@ -10,6 +10,11 @@ get_header();
 global $wpdb;
 $rb_odalar = rb_odalar();
 $rb_ilk_oda = $rb_odalar ? (int) $rb_odalar[0]->id : 0;
+// ?oda= ile dogrudan odaya gelinirse (profilldeki "Odaya gir" baglantisi) o oda secili acilir.
+$rb_istenen_oda = isset($_GET['oda']) ? (int) $_GET['oda'] : 0;
+$rb_oda_var = false;
+foreach ($rb_odalar as $rb_o) { if ((int) $rb_o->id === $rb_istenen_oda) { $rb_oda_var = true; break; } }
+if ($rb_oda_var) $rb_ilk_oda = $rb_istenen_oda;
 $rb_mesajlar = $rb_ilk_oda ? rb_oda_mesajlari($rb_ilk_oda, 50) : array();
 $rb_girisli = is_user_logged_in();
 $rb_izinli = rb_sohbet_izinli();
@@ -30,9 +35,28 @@ foreach ($rb_kullanicilar as $rb_u) {
             <div class="odalar">
               <button class="ikon uye-ac" type="button" id="uyeAc" aria-label="Üyeleri aç"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
               <?php foreach ($rb_odalar as $rb_i => $rb_oda) : ?>
-                <button class="oda<?php echo $rb_i === 0 ? ' secili' : ''; ?>" type="button" data-oda-id="<?php echo (int) $rb_oda->id; ?>"><?php echo esc_html($rb_oda->ad); ?></button>
+                <button class="oda<?php echo (int) $rb_oda->id === $rb_ilk_oda ? ' secili' : ''; ?>" type="button" data-oda-id="<?php echo (int) $rb_oda->id; ?>"><?php echo esc_html($rb_oda->ad); ?></button>
               <?php endforeach; ?>
-              <?php if ($rb_izinli) : ?><a class="dugme" href="<?php echo esc_url(add_query_arg('sekme', 'odalar', rb_sayfa_url('profil'))); ?>">+ Oda kur</a><?php endif; ?>
+              <?php if ($rb_izinli) : ?>
+              <form class="oda-kur-form" id="odaKurForm">
+                <input type="text" name="ad" placeholder="Yeni oda adı" maxlength="30" required aria-label="Yeni oda adı">
+                <input type="text" name="duyuru" placeholder="Oda tanıtımı" maxlength="300" aria-label="Oda tanıtımı">
+                <button class="dugme" type="submit">+ Yeni oda aç</button>
+              </form>
+              <div class="odalarim">
+                <h3>Odalarım</h3>
+                <?php $rb_benim_odalar = rb_uye_odalari(get_current_user_id()); ?>
+                <?php if (!$rb_benim_odalar) : ?>
+                  <p class="oda-yok">Henüz oda kurmadın.</p>
+                <?php else : foreach ($rb_benim_odalar as $rb_bo) : ?>
+                  <div class="oda-sahip-satir" data-oda-id="<?php echo (int) $rb_bo->id; ?>">
+                    <span class="oda-sahip-ad"><?php echo esc_html($rb_bo->ad); ?></span>
+                    <button type="button" class="dugme" data-oda-duzenle="<?php echo (int) $rb_bo->id; ?>">Düzenle</button>
+                    <button type="button" class="dugme" data-oda-sil2="<?php echo (int) $rb_bo->id; ?>">Sil</button>
+                  </div>
+                <?php endforeach; endif; ?>
+              </div>
+              <?php endif; ?>
               <?php if (rb_yetki_kontrol('asistan')) : ?>
               <div class="yetkili">
                 <button type="button" data-oda-islem="ekle">Oda ekle</button>
@@ -56,7 +80,7 @@ foreach ($rb_kullanicilar as $rb_u) {
 
             <div class="sohbet-kutu">
               <div class="sohbet-ust">
-                <span class="sohbet-kisi" id="kisiAd">Genel sohbet</span>
+                <span class="sohbet-kisi" id="kisiAd"><?php $rb_secili = null; foreach ($rb_odalar as $rb_o) { if ((int) $rb_o->id === $rb_ilk_oda) { $rb_secili = $rb_o; break; } } echo $rb_secili ? esc_html($rb_secili->ad) : 'Genel sohbet'; ?></span>
                 <span style="font-size:11px;color:var(--soluk)">Herkesin yazıştığı alan · Özel konuşma için Mesajlar</span>
                 <button class="durum" type="button" id="durumBtn"><span class="nokta-kucuk" id="durumIc"></span><span id="durumYazi">Çevrimiçi</span></button>
               </div>
